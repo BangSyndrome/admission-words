@@ -1,1 +1,38 @@
-# admission-words
+# Admission Words
+
+แฟลชการ์ดศัพท์ 1,855 คำ เกมตอบเร็ว สัตว์เลี้ยง และแข่งคะแนนกับเพื่อนแบบสด
+เว็บแอป (PWA) บน GitHub Pages เก็บข้อมูลด้วย Firebase
+
+## ตั้งค่า Firebase (ทำครั้งเดียว)
+
+1. เข้า https://console.firebase.google.com สร้างโปรเจกต์ใหม่ ไม่ต้องเปิด Google Analytics
+2. **Authentication** > Get started > Sign-in method > เปิด **Email/Password**
+3. **Firestore Database** > Create database > เลือก location ใกล้ไทย เช่น `asia-southeast1` > Production mode
+4. ใน Firestore เปิดแท็บ **Rules** ลบของเดิม วางทุกบรรทัดจาก `firestore.rules` แล้วกด Publish
+5. **Project settings** (รูปเฟือง) > Your apps > ไอคอนเว็บ `</>` > ตั้งชื่อแอป > Register
+6. คัดลอกค่าใน `firebaseConfig` มาใส่แทนใน `firebase-config.js`
+
+ค่าใน `firebase-config.js` ไม่ใช่รหัสลับ ทุกเว็บที่ใช้ Firebase เปิดเผยค่านี้
+GitHub อาจส่งอีเมลเตือนว่าเจอ Google API key ข้อมูลผู้ใช้ป้องกันด้วย `firestore.rules` จึงห้ามข้ามข้อ 4
+
+## เปิดเว็บ
+
+Settings > Pages > Deploy from a branch > `main` / `(root)` > Save
+รอ 1-2 นาที แล้วเปิด https://bangsyndrome.github.io/admission-words/
+
+## ติดตั้งลงหน้าจอ
+
+- iPhone: เปิดใน Safari > แชร์ > เพิ่มไปยังหน้าจอโฮม
+- Android: เปิดใน Chrome > เมนูสามจุด > ติดตั้งแอป
+
+## ไฟล์
+
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `index.html` | หน้าแอปทั้งหมด |
+| `words.json` | คำศัพท์ `[คำ, ชนิด, ความหมาย, ข้อความเดิมใน PDF ถ้าแก้]` ห้ามสลับลำดับ เพราะความคืบหน้าผูกกับลำดับ เพิ่มคำใหม่ต่อท้ายได้ และแก้เลข 1855 ใน `firestore.rules` ด้วย |
+| `pets.js` | ภาพและราคาสัตว์เลี้ยงกับของแต่ง |
+| `cloud.js` | Firebase SDK และการบันทึก (ไฟล์ที่ build แล้ว) |
+| `firebase-config.js` | ค่าโปรเจกต์ Firebase |
+| `firestore.rules` | กฎความปลอดภัย วางใน Firebase Console |
+| `sw.js` `manifest.webmanifest` `icon-*.png` | ทำให้ติดตั้งและเปิดตอนไม่มีเน็ตได้ |

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>Admission Words</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Admission Words">
+<meta name="theme-color" content="#b9c0f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#191b3a" media="(prefers-color-scheme: dark)">
+<meta name="description" content="แฟลชการ์ดศัพท์แอดมิชชัน 1,855 คำ เกมตอบเร็ว สัตว์เลี้ยง และแข่งคะแนนกับเพื่อนแบบสด">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#b9c0f8,#191b3a);--ink:light-dark(#15162b,#eef0ff);--card:light-dark(#fff,#2c2f5e);--edge:light-dark(#dfe2fd,#23264e);--soft:light-dark(#3b3e6b,#b6baea);--hl:light-dark(#cdd2fb,#474c93);--red:light-dark(#c01528,#ff8f96);--line:light-dark(#8d95dd,#454a86);--list:light-dark(#fff,#111228);--rule:light-dark(#e0e2f3,#2b2d52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Anuphan,"Noto Sans Thai",Thonburi,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{line-height:1.15}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.in{max-width:760px;margin:auto;padding-inline:16px}
+.en{font-family:"Libre Caslon Text",Georgia,serif}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:end;gap:12px;padding-top:18px}
+h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
+#tot{text-align:right;font-size:14px;line-height:1.25}#tot b{font-size:20px;font-weight:600}
+.coin i{display:inline-block;width:17px;height:17px;border-radius:50%;vertical-align:-3px;margin-right:4px;background:radial-gradient(circle,#ffe27a 0 38%,#d99a17 40% 50%,#f5c02d 52%);box-shadow:inset 0 0 0 1.5px #b57b0c}
+#modes{padding-top:12px}
+#warn button{width:100%;margin-top:8px;border-radius:10px;background:var(--card);color:var(--red);font-weight:600;font-size:14px;padding:6px 10px}.play #warn{display:none}
+#mycode{font:600 34px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.12em;margin-top:6px;user-select:all;-webkit-user-select:all}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lnk{text-decoration:underline;text-underline-offset:3px;padding:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-radius:12px;background:var(--hl);padding:3px}
+.seg button{border-radius:9px;font-weight:600;padding:0 2px;font-size:15px}
+[data-mode=p] .abc,[data-mode=p] .opt,[data-mode=p] .list,[data-mode=f] .abc,[data-mode=f] .opt,[data-mode=f] .list{display:none}.seg button[aria-pressed=true]{background:var(--card)}
+.play #modes,.play .abc,.play .opt,.play .list,.play header{display:none}
+.abc{display:flex;gap:4px;overflow-x:auto;padding:12px 16px 8px;max-width:760px;margin:auto;scrollbar-width:none}
+.abc::-webkit-scrollbar{display:none}
+.abc button{flex:none;min-width:44px;padding:4px 10px 8px;border-radius:8px;position:relative;font-weight:600}
+.abc button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.abc i{position:absolute;left:9px;right:9px;bottom:5px;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.abc i::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--red)}
+.opt{display:flex;flex-wrap:wrap;gap:6px}
+.opt button{padding:0 11px;border-radius:22px;border:1.5px solid var(--line);font-size:14px}
+.opt button[aria-pressed=true]{background:var(--card);border-color:var(--card);font-weight:500}
+</style>
+<header class="in"><h1 class="en">Admission Words</h1><p id="tot"><span class="coin" id="hc"><i></i><b id="cn">0</b> เหรียญ</span><br>จำได้ <span id="kn">0</span> / 1,855 คำ</p></header>
+<div class="in" id="modes"><div class="seg" role="group" aria-label="โหมด"><button id="mc" aria-pressed="true">การ์ด</button><button id="mq" aria-pressed="false">ตอบเร็ว</button><button id="mp" aria-pressed="false">สัตว์เลี้ยง</button><button id="mf" aria-pressed="false">เพื่อน</button></div></div>
+<div class="in" id="warn" hidden><button>ยังไม่ได้ล็อกอิน เหรียญอยู่แค่ในเครื่องนี้ แตะเพื่อล็อกอิน</button></div>
+<nav class="abc" id="abc" aria-label="เลือกหมวดตัวอักษร"></nav>
+<div class="in opt">
+<button id="dir" aria-pressed="false">ไทย → อังกฤษ</button>
+<button id="shuf" aria-pressed="false">สลับลำดับ</button>
+<button id="hide" aria-pressed="true">ซ่อนคำที่จำได้</button>
+</div>
+
+<style>
+.stage{padding-top:30px;padding-bottom:26px}
+.pack{position:relative;height:clamp(240px,38svh,400px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pack::before,.pack::after{content:"";position:absolute;inset:0;border-radius:14px;background:var(--edge);transform:rotate(1.6deg) translate(3px,5px)}
+.pack::after{transform:rotate(-1deg) translate(-2px,4px);background:var(--hl);z-index:0}
+#mv{position:absolute;inset:0;z-index:2;perspective:1400px}
+#card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .38s cubic-bezier(.3,.7,.3,1);cursor:pointer;border-radius:14px}
+#card.f{transform:rotateY(180deg)}#card.now{transition:none}
+.face{position:absolute;inset:0;border-radius:14px;background:var(--card);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:54px 22px 40px;overflow:auto}
+.face.b{transform:rotateY(180deg)}
+.face::before,#end::before{content:"";position:absolute;top:15px;left:20px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+.ring{position:absolute;z-index:6;left:12px;top:-24px;width:34px;height:52px;border-radius:17px;border:4px solid light-dark(#70759f,#a9aee0);border-bottom-color:transparent;pointer-events:none}
+.w{font-size:clamp(34px,10vw,58px);line-height:1.15;overflow-wrap:anywhere}
+.w.l{font-size:clamp(27px,7.6vw,50px)}
+.m{font-size:clamp(23px,6vw,34px);line-height:1.6;font-weight:500}
+.m span{background:linear-gradient(transparent 52%,var(--hl) 52% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-inline:4px}
+.p{color:var(--soft)}.s{font-size:22px}
+.n{color:var(--red);font-size:14px;line-height:1.45}
+.tip{position:absolute;bottom:12px;left:0;right:0;font-size:14px;color:var(--soft)}
+#say{position:absolute;z-index:4;right:8px;top:6px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+#say svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#end{position:absolute;inset:0;z-index:5;border-radius:14px;background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:24px}
+#end h2{font-size:26px;font-weight:600}#end div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#end button{padding:0 18px;border-radius:22px;border:1.5px solid var(--line)}
+#end button:first-child{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.pos{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-top:14px}
+#undo{padding:0 8px;text-decoration:underline;text-underline-offset:3px}#undo:disabled{opacity:.45;cursor:default}
+.rate{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rate button{min-height:58px;border-radius:12px;font-size:18px;font-weight:600}
+#no{background:var(--card);color:var(--red)}#yes{background:var(--ink);color:var(--bg)}
+.rate button:disabled{opacity:.4;cursor:default}
+.keys{display:none;font-size:14px;margin-top:10px;text-align:center}@media(hover:hover) and (min-width:600px){.keys{display:block}}
+</style>
+<main class="in stage" id="cards">
+<div class="pack" id="pack"><div id="mv"><div id="card" role="button" tabindex="0" aria-label="พลิกการ์ด"><div class="face" id="fa"><p class="p" id="load">กำลังโหลดคำศัพท์…</p></div><div class="face b" id="fb"></div></div>
+<button id="say" aria-label="ฟังเสียงอ่าน" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg></button></div>
+<div class="ring"></div><div id="end" hidden></div></div>
+<div class="pos"><span id="at" aria-live="polite"></span><button id="undo" disabled>ย้อนกลับ</button></div>
+<div class="rate"><button id="no" disabled>ยังไม่ได้</button><button id="yes" disabled>จำได้แล้ว</button></div>
+<p class="keys">แป้นพิมพ์: Space พลิก, ← ยังไม่ได้, → จำได้แล้ว, Z ย้อนกลับ</p>
+</main>
+
+<style>
+#quiz{padding-top:20px;padding-bottom:28px}
+#set,#res{background:var(--card);border-radius:14px;padding:22px 18px}
+#set h2,#res h2{font-size:24px;font-weight:600}
+#set>p{margin-top:6px}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.pick span{flex:1 0 100%;margin-bottom:-4px}
+.pick button{flex:1;border-radius:22px;border:1.5px solid var(--line);padding:0 10px}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:600}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 8px;text-align:center;font-size:14px;line-height:1.35}
+.tiers svg{width:44px;height:52px;display:block;margin:0 auto 2px}.tiers b{display:block;font-size:16px;font-weight:600}
+#rule{font-size:14px}
+.won{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--edge)}
+.won svg{flex:none;width:56px;height:66px}.won b{display:block;font-size:21px;font-weight:600;line-height:1.3}.won div{font-size:15px}
+.big{width:100%;min-height:58px;margin-top:20px;border-radius:12px;background:var(--ink);color:var(--card);font-size:18px;font-weight:600}
+.big:disabled{opacity:.5;cursor:default}
+.big.two{background:none;color:var(--ink);border:1.5px solid var(--line);margin-top:10px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar b{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+#quit{text-decoration:underline;text-underline-offset:3px;padding:0 4px}
+#clock{height:10px;border-radius:5px;background:var(--hl);overflow:hidden;margin:4px 0 14px}
+#clock i{display:block;height:100%;background:var(--ink);transform-origin:left}#clock.hot i{background:var(--red)}
+#ask{background:var(--card);border-radius:14px;min-height:clamp(150px,24svh,230px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;padding:18px 16px}
+#fb2{min-height:26px;font-weight:600}#fb2.bad{color:var(--red)}
+#ops{display:grid;gap:8px;margin-top:12px}
+#ops button{min-height:58px;border-radius:12px;background:var(--card);padding:9px 14px;text-align:left;font-size:17px;line-height:1.45;display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid transparent}
+#ops button.en{font-size:20px}
+#ops.done button{cursor:default;opacity:.55}
+#ops.done .ok{opacity:1;background:var(--ink);color:var(--bg)}#ops.done .no{opacity:1;border-color:var(--red);color:var(--red)}
+#ops small{flex:none;font:600 14px Anuphan,Thonburi,sans-serif}
+#pts{font-size:clamp(56px,17vw,84px);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--soft)}
+.facts b{display:block;font-size:21px;font-weight:600;color:var(--ink);line-height:1.3}
+#miss{list-style:none;margin:8px 0 0;padding:0}#miss li{border-top:1px solid var(--line);padding:9px 0}#miss .en{font-size:18px}
+#res h3{font-size:17px;margin:20px 0 0}
+</style>
+<main class="in" id="quiz" hidden>
+<div id="set"><h2>ตอบเร็ว</h2><p id="from"></p>
+<div class="pick" id="pn"><span>จำนวนข้อ</span></div>
+<div class="pick" id="ps"><span>เวลาต่อข้อ</span></div>
+<div class="tiers" id="tiers"></div><p class="p" id="rule"></p>
+<button class="big" id="go" disabled>เริ่ม</button><p class="p" id="best" style="margin-top:10px;text-align:center"></p></div>
+<div id="run" hidden><div class="bar"><span id="qn"></span><b id="sc">0</b><button id="quit">เลิกเล่น</button></div>
+<div id="clock"><i></i></div>
+<div id="ask"></div><div id="ops"></div></div>
+<div id="res" hidden></div>
+</main>
+
+<style>
+#pets,#pals{padding-top:18px;padding-bottom:40px}
+#stage{position:relative;height:clamp(260px,42svh,400px);border-radius:14px;overflow:hidden;background:#ffeccb}
+#stage>*{position:absolute;inset:0}#stage>div svg{width:100%;height:100%;display:block}
+#pet{inset:10px 0 8px!important}#pet svg{overflow:visible;animation:bob 2.6s ease-in-out infinite;transform-origin:50% 95%}
+@keyframes bob{50%{transform:scale(1.015,.982)}}
+#tag{inset:auto auto 10px 10px!important;background:#fff;color:#15162b;border-radius:8px;padding:3px 10px;font-size:14px;font-weight:600}
+.deal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px;margin-top:10px;min-height:72px}
+.deal h2{font-size:19px;font-weight:600}.deal p{font-size:14px;color:var(--soft)}
+.deal button{border-radius:22px;background:var(--ink);color:var(--card);padding:0 18px;font-weight:600}.deal button:disabled{background:none;color:var(--red);padding:0;cursor:default}
+#slots{display:flex;gap:6px;overflow-x:auto;margin:14px -16px 10px;padding-inline:16px;scrollbar-width:none}
+#slots button{flex:none;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);font-size:15px}
+#slots button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+#shop button{background:var(--card);border-radius:12px;padding:8px 6px 10px;font-size:14px;line-height:1.35;border:2.5px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+#shop button[aria-pressed=true]{border-color:var(--ink)}
+#shop svg{width:100%;height:88px;display:block}#shop .th{width:100%;background:light-dark(#dfe2fd,#8f97d8);border-radius:8px;padding:4px}#shop .sc{width:100%;height:88px;border-radius:7px;overflow:hidden}
+#shop b{font-weight:600;font-size:15px;margin-top:4px}#shop small{font-size:13px;color:var(--soft)}#shop .coin{font-weight:600}#shop .own{color:var(--red);font-weight:600}
+</style>
+<main class="in" id="pets" hidden>
+<div id="stage"><div id="scene"></div><div id="pet"></div><span id="tag"></span></div>
+<div class="deal"><div><h2 id="dn"></h2><p id="dd" aria-live="polite"></p></div><button id="buy"></button></div>
+<div id="slots" role="group" aria-label="หมวดในร้าน"></div>
+<div id="shop"></div>
+</main>
+
+<style>
+.pane{background:var(--card);border-radius:14px;padding:18px 16px;margin-top:12px}.pane:first-child{margin-top:0}
+.pane h2{font-size:22px;font-weight:600}.pane label{display:block;font-weight:600;margin-top:14px}
+.pane input,.pane textarea{width:100%;min-height:48px;margin-top:6px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:inherit;font:16px/1.4 inherit;font-family:inherit;resize:none}
+#sortby{margin:12px 0 4px}#sortby button{font-size:14px}
+#board{list-style:none;margin:0;padding:0}
+#board li{display:grid;grid-template-columns:30px 58px minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+#board li:first-child{border:0}
+#board .rk{font-size:22px;font-weight:600;text-align:center}#board svg{width:58px;height:68px;display:block}
+#board .nm{font-weight:600;overflow-wrap:anywhere;line-height:1.3}#board small{display:block;font-size:13px;color:var(--soft);font-weight:400}
+#board .pt{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;line-height:1.2}
+#board .rm{min-height:44px;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:0;color:var(--soft);font-weight:400;display:block;margin-left:auto}
+#board .me{background:var(--hl);margin-inline:-8px;padding-inline:8px;border-radius:10px;border-top-color:transparent}
+#msg{min-height:24px;margin-top:8px;font-weight:500}
+</style>
+<main class="in" id="pals" hidden>
+<div class="pane"><h2>อันดับ</h2><div class="seg" id="sortby" role="group" aria-label="เรียงตาม"></div><ol id="board"></ol></div>
+<div class="pane" id="pAcc"><h2>บัญชี</h2>
+<div id="out"><p class="p" id="why" style="margin-top:6px">ล็อกอินเพื่อให้เหรียญ คะแนน และสัตว์เลี้ยงตามไปทุกเครื่อง และแข่งกับเพื่อนแบบสด</p>
+<form id="frm"><label for="em">อีเมล</label><input id="em" type="email" autocomplete="email" required><label for="pw">รหัสผ่าน (6 ตัวขึ้นไป)</label><input id="pw" type="password" autocomplete="current-password" minlength="6" required>
+<div class="two2"><button class="big" id="bin" type="submit">เข้าสู่ระบบ</button><button class="big two" id="bup" type="button" style="margin-top:20px">สมัครใหม่</button></div></form><button class="lnk" id="forgot">ลืมรหัสผ่าน</button></div>
+<div id="inn" hidden><p id="who" style="margin-top:6px;overflow-wrap:anywhere"></p><p class="p" id="stat" aria-live="polite"></p><button class="lnk" id="bout">ออกจากระบบ</button></div>
+<p id="amsg" aria-live="polite" style="font-weight:500;margin-top:6px"></p></div>
+<div class="pane" id="pAdd" hidden><h2>แอดเพื่อน</h2>
+<label for="nm">ชื่อที่เพื่อนจะเห็น</label><input id="nm" maxlength="20" placeholder="ตั้งชื่อเล่น" autocomplete="off">
+<label>โค้ดของฉัน</label><p id="mycode">······</p><button class="big two" id="copy">คัดลอกส่งให้เพื่อน</button>
+<form id="fadd"><label for="code">โค้ดของเพื่อน</label><input id="code" placeholder="เช่น K7P2QX" autocomplete="off" autocapitalize="characters"><button class="big" id="add">เพิ่มเพื่อน</button></form><p id="msg" aria-live="polite"></p>
+<p class="p" style="font-size:14px;margin-top:6px">แอดครั้งเดียวเห็นกันทั้งสองฝั่ง เพื่อนเห็นแค่ชื่อ คะแนน และสัตว์เลี้ยง ไม่เห็นอีเมล</p></div>
+<div class="pane" id="pInst"><h2>ติดตั้งลงเครื่อง</h2><button class="big" id="inst" hidden>ติดตั้งแอป</button><p class="p" id="ios" style="margin-top:6px"><b>iPhone</b> เปิดหน้านี้ใน Safari กดปุ่มแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"<br><b>Android</b> เปิดใน Chrome กดเมนูสามจุด แล้วเลือก "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"</p></div>
+<div class="pane"><h2>ย้ายข้อมูลจากเวอร์ชันเก่า</h2><label for="impt">ข้อมูลที่คัดลอกมา</label><textarea id="impt" rows="2" placeholder="วางข้อความที่ขึ้นต้นด้วย AWX"></textarea><button class="big two" id="imp">นำเข้า</button><p id="impm" aria-live="polite" style="margin-top:8px"></p></div>
+</main>
+
+<style>
+.list{background:var(--list);padding-block:26px 48px}
+.list h2{font-size:24px;font-weight:600}
+#q{width:100%;height:48px;margin:12px 0 6px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-size:16px}
+#cnt{font-size:14px;color:var(--soft)}
+#rows{list-style:none;margin:6px 0 0;padding:0}
+#rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--rule)}
+#rows .go{text-align:left;padding:9px 0;line-height:1.45}
+#rows .en{font-size:18px}#rows small{font-size:14px;color:var(--soft);margin-left:6px}#rows .go div{font-size:16px}
+#rows .go .n{font-size:14px}
+#rows .st{padding:0 12px;border-radius:22px;border:1.5px solid var(--line);font-size:14px;min-width:92px}
+#rows .st.k{background:var(--ink);color:var(--list);border-color:var(--ink)}#rows .st.x{color:var(--red);border-color:var(--red)}
+#more{width:100%;margin-top:14px;border-radius:10px;border:1.5px solid var(--line)}
+.foot{margin-top:22px;font-size:14px;color:var(--soft)}
+</style>
+<section class="list"><div class="in">
+<h2 id="lh">รายการคำ</h2>
+<input id="q" type="search" placeholder="ค้นหาทุกหมวด: อังกฤษหรือไทย" aria-label="ค้นหาคำศัพท์" autocomplete="off" autocapitalize="off">
+<p id="cnt"></p><ul id="rows"></ul><button id="more" hidden>แสดงเพิ่ม</button>
+<p class="foot" id="foot">ข้อความสีแดงคือคำที่ PDF ต้นฉบับแปลหรือระบุชนิดคำไม่ตรง การ์ดแสดงฉบับที่แก้แล้ว</p>
+</div></section>
+
+<script src="firebase-config.js"></script><script src="cloud.js"></script><script src="pets.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const K='admwords1',POS={N:'คำนาม','V':'คำกริยา',Adj:'คำคุณศัพท์',Adv:'คำกริยาวิเศษณ์',Prep:'คำบุพบท',Conj:'คำสันธาน'};
+const pos=p=>p.split(',').map(x=>POS[x.replace('.','')]||x).join(', ')+' ('+p.replace(',',', ')+')';
+let mode='c',qz={n:10,s:8},best={},bdirty=0,G=null;
+let W=[],st=[],dirty={},L='A',dir=0,shuf=0,hide=1,Q=[],at=0,hist=[],round={y:0,miss:[]},lim=100,save=null;
+try{const o=JSON.parse(localStorage.getItem(K)||'{}');if(typeof o.s==='string')st=[...o.s].map(Number);dirty=o.d||{};L=o.L||'A';dir=o.dir?1:0;shuf=o.shuf?1:0;hide=o.hide===0?0:1;mode='qpf'.includes(o.mode||'-')?o.mode:'c';if(o.qz)qz={n:+o.qz.n||10,s:+o.qz.s||8};best=o.best||{};bdirty=o.bd?1:0}catch(e){}
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify({s:st.join(''),d:dirty,L,dir,shuf,hide,mode,qz,best,bd:bdirty}))}catch(e){}};
+const mark=(i,v)=>{st[i]=v;dirty[i]=v;keep();save&&save();stats();setup()};
+const inL=i=>L==='*'||W[i][0][0].toUpperCase()===L;
+const letters=()=>[...new Set(W.map(w=>w[0][0].toUpperCase()))];
+
+const stats=()=>{
+  $('kn').textContent=st.filter(x=>x===2).length.toLocaleString('en-US');
+  for(const b of $('abc').children){const l=b.dataset.l,a=W.map((w,i)=>i).filter(i=>l==='*'||W[i][0][0].toUpperCase()===l);
+    b.style.setProperty('--p',100*a.filter(i=>st[i]===2).length/a.length+'%')}
+};
+const tabs=()=>{$('abc').replaceChildren(...['*',...letters()].map(l=>{const b=el('button',l==='*'?'':'en',l==='*'?'ทั้งหมด':l);b.dataset.l=l;b.append(el('i'));b.onclick=()=>{L=l;keep();press();deal()};return b}))};
+const press=()=>{for(const b of $('abc').children){const on=b.dataset.l===L;b.setAttribute('aria-pressed',on);if(on){const n=$('abc');n.scrollLeft=b.offsetLeft-n.offsetLeft-n.clientWidth/2+b.offsetWidth/2}}
+  $('dir').setAttribute('aria-pressed',!!dir);$('shuf').setAttribute('aria-pressed',!!shuf);$('hide').setAttribute('aria-pressed',!!hide);setup()};
+
+const deal=(only,first)=>{
+  Q=only?[...only]:W.map((w,i)=>i).filter(i=>inL(i)&&!(hide&&st[i]===2));
+  if(shuf)for(let i=Q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[Q[i],Q[j]]=[Q[j],Q[i]]}
+  if(first!=null)Q=[first,...Q.filter(i=>i!==first)];
+  at=0;hist=[];round={y:0,miss:[]};lim=100;show();list()};
+const word=w=>el('p','en w'+(w.length>11?' l':''),w);
+const mean=m=>{const p=el('p','m');p.append(el('span','',m));return p};
+const show=()=>{
+  const c=$('card'),done=at>=Q.length;c.classList.add('now');c.classList.remove('f');void c.offsetWidth;
+  $('mv').style.cssText='';$('end').hidden=!done;$('mv').inert=done;$('undo').disabled=!hist.length;$('no').disabled=$('yes').disabled=done;
+  if(done)return end();
+  const [w,p,m,n]=W[Q[at]],a=[],b=[];
+  a.push(dir?mean(m):word(w),el('p','p',pos(p)),el('p','tip','แตะเพื่อดูคำตอบ'));
+  b.push(...(dir?[word(w),mean(m)]:[el('p','en s',w),mean(m)]),el('p','p',pos(p)));
+  if(n)b.push(el('p','n','ใน PDF เขียนว่า “'+n+'”'));
+  $('fa').replaceChildren(...a);$('fb').replaceChildren(...b);
+  $('at').textContent='คำที่ '+(at+1).toLocaleString('en-US')+' จาก '+Q.length.toLocaleString('en-US');sayBtn();
+  requestAnimationFrame(()=>c.classList.remove('now'))};
+const end=()=>{
+  const e=$('end'),n=Q.length,nm=L==='*'?'ทั้งหมด':'หมวด '+L,bs=[],ls=letters(),nx=ls[ls.indexOf(L)+1];
+  const btn=(t,f)=>{const b=el('button','',t);b.onclick=f;bs.push(b)};
+  $('at').textContent=n?'ครบ '+n.toLocaleString('en-US')+' คำ':'';
+  const miss=[...round.miss];
+  if(miss.length)btn('ทวน '+miss.length+' คำที่ยังไม่ได้',()=>deal(miss));
+  if(L!=='*'&&nx)btn('ไปหมวด '+nx,()=>{L=nx;keep();press();deal()});
+  btn('เริ่ม'+nm+' ใหม่',()=>deal(W.map((w,i)=>i).filter(inL)));
+  const d=el('div');d.append(...bs);
+  e.replaceChildren(el('h2','',n?'จบรอบนี้แล้ว':nm+' จำได้ครบแล้ว'),...(n?[el('p','','จำได้ '+round.y+' คำ ยังไม่ได้ '+miss.length+' คำ')]:[]),d)};
+
+const flip=()=>{if(at<Q.length){$('card').classList.toggle('f');sayBtn()}};
+const rate=v=>{if(at>=Q.length)return;const i=Q[at];hist.push([i,st[i]]);v===2?round.y++:round.miss.push(i);mark(i,v);at++;show();list()};
+const undo=()=>{const h=hist.pop();if(!h)return;at--;st[h[0]]===2?round.y--:round.miss.pop();mark(h[0],h[1]);show();list()};
+const synth=window.speechSynthesis;
+const sayBtn=()=>{$('say').hidden=!synth||at>=Q.length||(dir&&!$('card').classList.contains('f'))};
+$('say').onclick=()=>{try{synth.cancel();const u=new SpeechSynthesisUtterance(W[Q[at]][0]);u.lang='en-US';u.rate=.9;synth.speak(u)}catch(e){}};
+
+let d=null,moved=0;const mv=$('mv'),card=$('card');
+card.onpointerdown=e=>{if(e.button)return;d={x:e.clientX,y:e.clientY};moved=0};
+addEventListener('pointermove',e=>{if(!d)return;const x=e.clientX-d.x;if(Math.abs(x)>10)moved=x;if(moved)mv.style.cssText='transform:translateX('+x+'px) rotate('+x/28+'deg)'});
+addEventListener('pointerup',()=>{if(!d)return;d=null;const x=moved;if(Math.abs(x)>80)rate(x>0?2:1);else mv.style.cssText=x?'transition:transform .2s':''});
+addEventListener('pointercancel',()=>{d=null;mv.style.cssText=''});
+card.onclick=()=>{if(!moved)flip();moved=0};
+$('no').onclick=()=>rate(1);$('yes').onclick=()=>rate(2);$('undo').onclick=undo;
+$('dir').onclick=()=>{dir=1-dir;keep();press();show()};
+$('shuf').onclick=()=>{shuf=1-shuf;keep();press();deal()};
+$('hide').onclick=()=>{hide=1-hide;keep();press();deal()};
+addEventListener('keydown',e=>{if(e.target.matches('input')||e.metaKey||e.ctrlKey||e.altKey||!W.length)return;
+  if(mode!=='c'){if(mode==='q'&&G&&!$('run').hidden&&/^[1-4]$/.test(e.key)){const b=$('ops').children[e.key-1];b&&b.click()}return}
+  if(e.target.matches('button')&&(e.key===' '||e.key==='Enter'))return;
+  if(e.key===' '||(e.key==='Enter'&&e.target===card)){e.preventDefault();flip()}
+  else if(e.key==='ArrowLeft'){e.preventDefault();rate(1)}else if(e.key==='ArrowRight'){e.preventDefault();rate(2)}else if(e.key.toLowerCase()==='z')undo()});
+
+const S=['ยังไม่ทวน','ยังไม่ได้','จำได้แล้ว'];
+const list=()=>{
+  const q=$('q').value.trim().toLowerCase(),a=W.map((w,i)=>i).filter(i=>q?W[i][0].toLowerCase().includes(q)||W[i][2].includes(q):inL(i));
+  if(q)a.sort((x,y)=>(W[y][0].toLowerCase().startsWith(q)?1:0)-(W[x][0].toLowerCase().startsWith(q)?1:0)||x-y);
+  $('lh').textContent=q?'ผลการค้นหา':L==='*'?'รายการคำทั้งหมด':'รายการคำหมวด '+L;
+  $('cnt').textContent=a.length?a.length.toLocaleString('en-US')+' คำ แตะคำเพื่อเปิดการ์ด แตะสถานะเพื่อเปลี่ยน':'ไม่พบคำนี้';
+  $('rows').replaceChildren(...a.slice(0,lim).map(i=>{const [w,p,m,n]=W[i],li=el('li'),g=el('button','go'),s=el('button','st '+['','x','k'][st[i]],S[st[i]]);
+    g.append(el('span','en',w),el('small','',p.replace(',',', ')),el('div','',m));if(n)g.append(el('div','n','PDF: '+n));
+    g.onclick=()=>{if(!inL(i))L=w[0].toUpperCase();setMode('c',1);press();deal(null,i);scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+    s.onclick=()=>{mark(i,st[i]===2?1:2);s.className='st '+['','x','k'][st[i]];s.textContent=S[st[i]]};
+    li.append(g,s);return li}));
+  $('more').hidden=a.length<=lim};
+$('q').oninput=()=>{lim=100;list()};$('more').onclick=()=>{lim+=100;list()};
+
+// medals: [min % correct, name, coins per correct answer, ribbon, face, rim]
+const SLOW=.7,FAST=.35,MED=[[100,'เพชร',5,'#3f6fd8','#a8ecfb','#3fa9cf'],[90,'ทอง',3,'#d8343f','#f8cf45','#c48a12'],[80,'เงิน',2,'#4477b8','#dfe4ec','#8f99ab'],[70,'ทองแดง',1,'#2f8f6b','#dd9a62','#9a5a2a']];
+const medal=m=>'<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M14 2h14l8 26-12 6zM46 2H32l-8 26 12 6z" fill="'+m[3]+'"/><path d="M14 2h7l10 28-7 4z" fill="#0002"/><circle cx="30" cy="46" r="21" fill="'+m[5]+'"/><circle cx="30" cy="46" r="17" fill="'+m[4]+'"/><path d="M30 34l3.6 7.6 8.2 1-6 5.8 1.5 8.2L30 52.6l-7.3 4 1.5-8.2-6-5.8 8.2-1z" fill="'+m[5]+'"/><path d="M17 40a15 15 0 0 1 10-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
+for(const m of [...MED].reverse()){const d=el('div');d.innerHTML=medal(m);d.append(el('b','',m[1]),(m[0]===100?'ถูกครบ':m[0]+'% ขึ้นไป'),el('br'),'ข้อละ '+m[2]);$('tiers').append(d)}
+const GK='admgame1',fresh=()=>({u:Math.random().toString(36).slice(2,12),c:0,t:0,g:0,r:0,p:[],i:[],a:'',e:{},nm:'',fr:{},del:{},base:{c:0,t:0,g:0},pend:0});
+const num=(x,m)=>Math.min(Math.max(0,Math.round(+x)||0),m||1e9);
+const tidy=o=>{const f=fresh(),x={...f,...JSON.parse(JSON.stringify(o||{}))};x.u=String(x.u||f.u).slice(0,24);for(const k of 'ctgr')x[k]=num(x[k]);x.p=(x.p||[]).filter(k=>PETS[k]);x.i=(x.i||[]).filter(k=>ITEMS[k]);if(!x.p.includes(x.a))x.a=x.p[0]||'';x.nm=String(x.nm||'').slice(0,20);x.base={...f.base,...x.base};return x};
+let E=fresh(),tryOn=null,tab='pet',by='t',saveG=null;
+try{E=tidy(JSON.parse(localStorage.getItem(GK)||'{}'))}catch(e){}
+const keepG=()=>{try{localStorage.setItem(GK,JSON.stringify(E))}catch(e){}$('cn').textContent=E.c.toLocaleString('en-US')};
+const touch=()=>{E.pend=(E.pend||0)+1;keepG();saveG&&saveG()};keepG();
+const merge=(a,b)=>{ // a: this device, b: saved elsewhere
+  if(!a.pend)return tidy({...b,base:{c:b.c,t:b.t,g:b.g},pend:0});
+  const o={...b,...a,u:b.u||a.u,nm:a.nm||b.nm,a:a.a||b.a,p:[...new Set([...(b.p||[]),...a.p])],i:[...new Set([...(b.i||[]),...a.i])],e:{...b.e,...a.e},del:{...b.del,...a.del},im:{...b.im,...a.im},r:Math.max(a.r,b.r||0),fr:{...b.fr}};
+  for(const k of 'ctg')o[k]=Math.max(0,num(b[k])+a[k]-(a.base[k]||0));
+  for(const k in a.fr)if(!o.fr[k]||a.fr[k].at>=o.fr[k].at)o.fr[k]=a.fr[k];
+  for(const k in o.del)if(!(k in a.fr))delete o.fr[k];
+  return tidy({...o,base:{c:num(b.c),t:num(b.t),g:num(b.g)}})};
+
+const coin=(n,t)=>{const s=el('span','coin');s.append(el('i'),n.toLocaleString('en-US')+(t||''));return s};
+const wear=id=>({...(E.e[id]||{})});
+const drawPets=()=>{
+  const T=tryOn,tp=T&&PETS[T]?T:'',ti=T&&ITEMS[T]?T:'',id=tp||E.a||'cat',eq=wear(id);if(ti)eq[ITEMS[ti].s]=ti;
+  $('scene').innerHTML=bgSvg(eq.bg||'');$('pet').innerHTML=petSvg(id,eq);
+  const own=T&&(E.p.includes(T)||E.i.includes(T)),o=tp?PETS[tp]:ti?ITEMS[ti]:null,b=$('buy');
+  $('tag').textContent=T&&!own?'ลองดูก่อน':PETS[id].n;$('tag').hidden=!E.a&&!T;b.hidden=false;b.disabled=false;b.replaceChildren();
+  if(o&&!own){$('dn').textContent=o.n;$('dd').textContent=R[o.r]+' · '+(tp?'สัตว์เลี้ยง':SLOT[o.s]);
+    if(ti&&!E.p.length){b.disabled=true;b.textContent='ซื้อสัตว์ก่อน'}
+    else if(E.c<o.c){b.disabled=true;b.textContent='ขาดอีก '+(o.c-E.c).toLocaleString('en-US')}
+    else{b.append('ซื้อ ',coin(o.c));b.onclick=()=>{E.c-=o.c;if(tp){E.p.push(tp);E.a=tp}else{E.i.push(ti);E.e[E.a]={...wear(E.a),[o.s]:ti}}tryOn=null;touch();drawPets();$('dd').textContent='ได้'+o.n+'แล้ว'}}}
+  else if(E.a){const k=Object.keys(wear(E.a)).length;$('dn').textContent=PETS[E.a].n;$('dd').textContent=R[PETS[E.a].r]+(k?' · แต่งอยู่ '+k+' ชิ้น':' · ยังไม่ได้แต่งตัว');
+    if(k){b.textContent='ถอดทั้งหมด';b.onclick=()=>{E.e[E.a]={};touch();drawPets()}}else b.hidden=true}
+  else{$('dn').textContent='ยังไม่มีสัตว์เลี้ยง';$('dd').textContent='เล่นตอบเร็วเพื่อเก็บเหรียญ ตัวแรกเริ่มที่ 60 เหรียญ';b.textContent='ไปเล่น';b.onclick=()=>setMode('q')}
+  $('slots').replaceChildren(...[['pet','สัตว์'],...Object.entries(SLOT)].map(([k,t])=>{const x=el('button','',t);x.setAttribute('aria-pressed',tab===k);x.onclick=()=>{tab=k;tryOn=null;drawPets()};return x}));
+  const isP=tab==='pet',src=isP?PETS:ITEMS;
+  $('shop').replaceChildren(...Object.keys(src).filter(k=>isP||ITEMS[k].s===tab).sort((x,y)=>src[x].c-src[y].c).map(k=>{const q=src[k],x=el('button'),h=isP?E.p.includes(k):E.i.includes(k),on=isP?E.a===k:E.a&&wear(E.a)[tab]===k;
+    const t=el('div',tab==='bg'?'sc':'th');t.innerHTML=isP?petSvg(k,h?wear(k):{}):itemSvg(k);
+    x.append(t,el('b','',q.n),el('small','',R[q.r]),h?el('span',on?'own':'',on?(isP?'อยู่กับคุณ':'ใส่อยู่'):'มีแล้ว'):coin(q.c));
+    x.setAttribute('aria-pressed',T?T===k:!!on);
+    x.onclick=()=>{if(!h)tryOn=k;else{tryOn=null;if(isP)E.a=k;else if(E.a){const w=wear(E.a);if(on)delete w[tab];else w[tab]=k;E.e[E.a]=w}touch()}
+      drawPets();const s=$('stage').getBoundingClientRect();if(s.top<0)$('stage').scrollIntoView({block:'start'})};return x}))};
+
+const b64=0,chk=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return (h%1679616).toString(36)};
+const un64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+const known=()=>st.filter(x=>x===2).length;
+const C=window.cloud,UK='admuid';let U=null,LV={},unF=null,lastP='',gok=0;
+const card4=()=>({nm:E.nm,t:E.t,r:E.r,k:known(),g:E.g,a:E.a,e:wear(E.a)});
+const pal=(u,d)=>{const e={};d=d||{};for(const s in SLOT){const k=(d.e||{})[s];if(ITEMS[k]&&ITEMS[k].s===s)e[s]=k}return {u,nm:String(d.nm||'').slice(0,20),t:num(d.t),r:num(d.r,100),k:num(d.k,W.length),g:num(d.g),a:PETS[d.a]?d.a:'',e,at:num(d.at,4e9)}};
+const sendP=async()=>{const d=card4(),j=JSON.stringify(d);if(!U||!gok||j===lastP)return;await C.setPlayer({...d,at:Math.floor(Date.now()/1000)});lastP=j};
+const ago=s=>{if(!s)return 'ยังไม่เคยเล่น';const d=Math.max(0,Date.now()/1000-s);return 'เล่นล่าสุด'+(d<300?'เมื่อกี้':d<3600?' '+Math.floor(d/60)+' นาทีก่อน':d<86400?' '+Math.floor(d/3600)+' ชม.ก่อน':' '+Math.floor(d/86400)+' วันก่อน')};
+const SORT={t:['คะแนนรวม',''],r:['รอบดีที่สุด','%'],k:['คำที่จำได้','']};
+const drawPals=()=>{
+  $('sortby').replaceChildren(...Object.keys(SORT).map(k=>{const b=el('button','',SORT[k][0]);b.setAttribute('aria-pressed',by===k);b.onclick=()=>{by=k;drawPals()};return b}));
+  const me={me:1,nm:E.nm||'ฉัน',t:E.t,r:E.r,k:known(),g:E.g,a:E.a,e:wear(E.a)},all=[me,...Object.keys(LV).map(u=>pal(u,LV[u]))].sort((a,b)=>b[by]-a[by]||b.t-a.t);
+  $('board').replaceChildren(...all.map(f=>{const li=el('li',f.me?'me':''),pic=el('div'),n=el('div','nm',f.nm||'เพื่อน'),e=el('div');
+    if(f.a&&PETS[f.a])pic.innerHTML=petSvg(f.a,f.e||{});
+    n.append(el('small','',f.me?'เล่นไป '+f.g.toLocaleString('en-US')+' รอบ':ago(f.at)));e.append(el('div','pt',f[by].toLocaleString('en-US')+SORT[by][1]));
+    if(!f.me){const x=el('button','rm','ลบ');let y=0;x.onclick=()=>{if(!y++){x.textContent='ลบทั้งสองฝั่ง?';setTimeout(()=>{y=0;x.textContent='ลบ'},3000);return}x.disabled=true;C.removeFriend(f.u).catch(()=>{x.disabled=false;say('ลบไม่สำเร็จ ลองใหม่')})};e.append(x)}
+    li.append(el('div','rk',String(1+all.filter(o=>o[by]>f[by]).length)),pic,n,e);return li}));
+  if(document.activeElement!==$('nm'))$('nm').value=E.nm};
+const say=t=>{$('msg').textContent=t};
+$('nm').oninput=()=>{E.nm=$('nm').value.trim().slice(0,20);touch()};$('nm').onchange=drawPals;
+$('copy').onclick=async()=>{const t='มาแข่งศัพท์กัน แอดโค้ด '+$('mycode').textContent+' ในแท็บเพื่อน\n'+location.href.split('#')[0];
+  try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);say('คัดลอกแล้ว ส่งให้เพื่อนได้เลย')}}catch(e){if(e.name!=='AbortError')say('คัดลอกไม่ได้ จดโค้ดด้านบนส่งแทนได้')}};
+$('fadd').onsubmit=async e=>{e.preventDefault();const x=$('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(x.length!==6)return say('โค้ดต้องมี 6 ตัว');
+  $('add').disabled=true;say('กำลังเพิ่ม…');
+  try{const n=Object.keys(LV).length;if(n>=100)throw {code:'full'};await C.addFriend(x);$('code').value='';say('เพิ่มเพื่อนแล้ว')}
+  catch(e){say({'no-code':'ไม่พบโค้ดนี้',self:'นี่คือโค้ดของคุณเอง',full:'เพิ่มเพื่อนได้ไม่เกิน 100 คน','permission-denied':'เพิ่มไม่ได้ อาจเป็นเพื่อนกันอยู่แล้ว'}[e.code]||'เพิ่มไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่')}
+  $('add').disabled=false};
+const am=t=>{$('amsg').textContent=t},stat=t=>{$('stat').textContent=t};
+const ERR={'auth/email-already-in-use':'อีเมลนี้สมัครไว้แล้ว กดเข้าสู่ระบบแทน','auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/wrong-password':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/user-not-found':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/invalid-email':'อีเมลไม่ถูกต้อง','auth/weak-password':'รหัสผ่านต้องมี 6 ตัวขึ้นไป','auth/too-many-requests':'ลองบ่อยเกินไป รอสักครู่แล้วลองใหม่','auth/network-request-failed':'ต่ออินเทอร์เน็ตไม่ได้','auth/operation-not-allowed':'ยังไม่ได้เปิด Email/Password ใน Firebase','auth/configuration-not-found':'ยังไม่ได้เปิด Authentication ใน Firebase'};
+const acct=async f=>{if(!C)return;am('กำลังดำเนินการ…');$('bin').disabled=$('bup').disabled=true;try{await f();am('')}catch(e){am(ERR[e.code]||'ไม่สำเร็จ ('+(e.code||'ไม่ทราบสาเหตุ')+')')}$('bin').disabled=$('bup').disabled=false};
+$('frm').onsubmit=e=>{e.preventDefault();acct(()=>C.signIn($('em').value.trim(),$('pw').value))};
+$('bup').onclick=()=>{if($('frm').reportValidity())acct(()=>C.signUp($('em').value.trim(),$('pw').value))};
+$('forgot').onclick=()=>{if(!$('em').reportValidity())return;acct(()=>C.reset($('em').value.trim())).then(()=>{if(!$('amsg').textContent)am('ถ้ามีบัญชีนี้ ระบบจะส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล')})};
+const unsaved=()=>Object.keys(dirty).length||bdirty||E.pend;
+$('bout').onclick=async()=>{stat('กำลังบันทึกก่อนออก…');try{await Promise.race([flush(),new Promise((a,b)=>setTimeout(b,8000))])}catch(e){}
+  if(unsaved()){stat('ยังบันทึกไม่ครบ ต่ออินเทอร์เน็ตแล้วลองออกอีกครั้ง');return}
+  save=saveG=null;await C.signOut();try{[K,GK,UK].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+$('warn').firstElementChild.onclick=()=>{setMode('f');$('pAcc').scrollIntoView({block:'start'})};
+const signed=async u=>{U=u;$('out').hidden=!!u;$('inn').hidden=!u;$('pAdd').hidden=!u;$('warn').hidden=!!u||!C;if(unF){unF();unF=null}LV={};
+  if(!u){drawPals();return}
+  $('who').textContent=u.email;stat('กำลังโหลดข้อมูล…');$('pw').value='';
+  let o='';try{o=localStorage.getItem(UK)||'';localStorage.setItem(UK,u.id)}catch(e){}
+  if(o&&o!==u.id){E=fresh();st=st.map(()=>0);dirty={};best={};bdirty=0;keep();keepG()}
+  unF=C.watchFriends(d=>{LV=d;if(mode==='f')drawPals()},()=>say('โหลดรายชื่อเพื่อนไม่ได้'));
+  C.code().then(c=>{$('mycode').textContent=c}).catch(()=>{$('mycode').textContent='ยังโหลดไม่ได้'});
+  await sync().catch(()=>{});if(mode==='f')drawPals();if(mode==='p')drawPets()};
+let flush=async()=>{};
+$('imp').onclick=()=>{const t=$('impt').value.replace(/\s+/g,''),m=/AWX\.([\w-]+)\.([a-z0-9]+)\./.exec(t),o=x=>{$('impm').textContent=x};
+  if(!m||chk(m[1])!==m[2])return o('ข้อมูลไม่ครบหรือไม่ถูกต้อง คัดลอกมาใหม่ทั้งหมด');let d;try{d=JSON.parse(un64(m[1]))}catch(e){return o('อ่านข้อมูลไม่ได้')}
+  const g=tidy(d.g);if((E.im||{})[g.u])return o('ข้อมูลชุดนี้นำเข้าไปแล้ว');
+  for(const k of 'ctg')E[k]+=g[k];E.r=Math.max(E.r,g.r);E.p=[...new Set([...E.p,...g.p])];E.i=[...new Set([...E.i,...g.i])];E.e={...g.e,...E.e};E.a=E.a||g.a;E.nm=E.nm||g.nm;E.im={...E.im,[g.u]:1};
+  [...String(d.s||'')].slice(0,W.length).forEach((x,i)=>{if(+x&&+x<3&&!st[i]){st[i]=+x;dirty[i]=+x}});
+  for(const k in d.b||{})if(/^\d+-\d+$/.test(k))best[k]=Math.max(best[k]||0,num(d.b[k]));bdirty=1;keep();touch();stats();deal();drawPals();$('impt').value='';o('นำเข้าแล้ว ได้เหรียญ '+g.c.toLocaleString('en-US')+' และสัตว์เลี้ยง '+g.p.length+' ตัว')};
+let ip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('inst').hidden=false;$('ios').hidden=true});
+$('inst').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$('inst').hidden=true};
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('pInst').hidden=true;
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!C){$('frm').hidden=$('forgot').hidden=true;$('why').textContent='ยังไม่ได้ต่อ Firebase ใส่ค่าใน firebase-config.js ก่อน ตอนนี้ข้อมูลเก็บแค่ในเครื่องนี้'}
+
+const pool=()=>{const a=W.map((w,i)=>i).filter(inL),h=hide?a.filter(i=>st[i]!==2):a;return h.length?h:a};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>n.toLocaleString('en-US');
+const setup=()=>{if(!W.length)return;const n=pool().length;
+  $('from').textContent='สุ่มจาก'+(L==='*'?'ทุกหมวด':'หมวด '+L)+' '+fmt(n)+' คำ'+(hide&&n<W.filter((w,i)=>inL(i)).length?' (ไม่รวมคำที่จำได้แล้ว)':'')+' โจทย์'+(dir?'ไทย → อังกฤษ':'อังกฤษ → ไทย');
+  for(const [id,k] of [['pn','n'],['ps','s']])for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.v===qz[k]);
+  $('rule').textContent='ต้องตอบถูก 70% ขึ้นไป และเฉลี่ยไม่เกิน '+(qz.s*SLOW).toFixed(1)+' วิต่อข้อ ถ้าเฉลี่ยไม่เกิน '+(qz.s*FAST).toFixed(1)+' วิ ได้เหรียญ ×1.5'+(n<10?' หมวดนี้เหลือไม่ถึง 10 คำ จึงไม่ได้เหรียญ':'');
+  const b=best[Math.min(qz.n,n)+'-'+qz.s];$('best').textContent=b?'สถิติสูงสุดของแบบนี้ '+fmt(b)+' คะแนน':''};
+for(const [id,k,v,u] of [['pn','n',[10,20,30],' ข้อ'],['ps','s',[5,8,12],' วิ']])for(const x of v){const b=el('button','',x+u);b.dataset.v=x;b.onclick=()=>{qz[k]=x;keep();setup()};$(id).append(b)}
+const view=v=>{for(const x of ['set','run','res'])$(x).hidden=x!==v;document.body.classList.toggle('play',v==='run')};
+const stop=()=>{if(G){cancelAnimationFrame(G.raf);clearTimeout(G.t);G=null}};
+const TABS={c:['mc','cards'],q:['mq','quiz'],p:['mp','pets'],f:['mf','pals']};
+const setMode=(m,quiet)=>{mode=m;stop();view('set');document.body.dataset.mode=m;$('shuf').hidden=m==='q';
+  for(const k in TABS){$(TABS[k][0]).setAttribute('aria-pressed',k===m);$(TABS[k][1]).hidden=k!==m}
+  keep();setup();if(m==='p'){tryOn=null;drawPets()}if(m==='f')drawPals();if(!quiet&&m==='c')deal()};
+for(const k in TABS)$(TABS[k][0]).onclick=()=>setMode(k);
+// meanings that overlap would make two choices right
+const toks=i=>W[i][2].replace(/\([^)]*\)/g,'').split(',').map(x=>x.trim().replace(/^(การ|ความ|ทำให้|ซึ่ง|ที่|น่า|มี|เป็น|อย่าง|โดย)/,'')).filter(Boolean);
+const clash=(a,b)=>toks(a).some(x=>toks(b).some(y=>x===y||(x.length>2&&y.includes(x))||(y.length>2&&x.includes(y))));
+const choices=i=>{const p=W[i][1].split(',')[0],out=[i],near=mix(W.map((w,j)=>j));
+  for(const same of [1,0])for(const j of near){if(out.length===4)break;if(out.includes(j)||(same&&W[j][1].split(',')[0]!==p))continue;if(out.some(k=>clash(k,j)))continue;out.push(j)}
+  return mix(out)};
+const begin=()=>{stop();const q=mix(pool()).slice(0,qz.n);G={q,at:0,pts:0,ok:0,run:0,top:0,ms:0,miss:[],s:qz.s};view('run');scrollTo(0,0);ask()};
+const ask=()=>{const i=G.q[G.at],[w,p,m]=W[i];G.done=0;
+  $('qn').textContent='ข้อ '+(G.at+1)+' / '+G.q.length;$('sc').textContent=fmt(G.pts);
+  const f=el('p','',G.run>1?'ถูกติดกัน '+G.run+' ข้อ':'');f.id='fb2';f.setAttribute('aria-live','polite');
+  $('ask').replaceChildren(dir?mean(m):word(w),el('p','p',pos(p)),f);
+  $('ops').className='';$('ops').replaceChildren(...choices(i).map(j=>{const b=el('button',dir?'en':'');b.dataset.j=j;b.append(el('span','',W[j][dir?0:2]));b.onclick=()=>G.done?skip():answer(j);return b}));
+  G.left=G.s*1000;G.last=performance.now();tick()};
+const tick=()=>{if(!G||G.done)return;const n=performance.now();if(!document.hidden)G.left-=Math.min(n-G.last,250);G.last=n;
+  const k=Math.max(0,G.left/(G.s*1000));$('clock').firstElementChild.style.transform='scaleX('+k+')';$('clock').className=k<.3?'hot':'';
+  if(k<=0)return answer(-1);G.raf=requestAnimationFrame(tick)};
+const answer=j=>{if(!G||G.done)return;G.done=1;G.hit=performance.now();cancelAnimationFrame(G.raf);const i=G.q[G.at],good=j===i,f=$('fb2'),k=Math.max(0,G.left/(G.s*1000));G.ms+=G.s*1000-Math.max(0,G.left);
+  if(good){const p=100+Math.round(k*100);G.pts+=p;G.ok++;G.run++;G.top=Math.max(G.top,G.run);f.textContent='ถูก +'+p}
+  else{G.run=0;G.miss.push(i);mark(i,1);f.textContent=j<0?'หมดเวลา':'ผิด';f.className='bad'}
+  $('sc').textContent=fmt(G.pts);$('ops').className='done';
+  for(const b of $('ops').children){const x=+b.dataset.j;if(x===i){b.classList.add('ok');b.append(el('small','','คำตอบ'))}else if(x===j){b.classList.add('no');b.append(el('small','','ที่เลือก'))}}
+  G.t=setTimeout(next,good?650:2200)};
+const skip=()=>{if(G&&G.done&&performance.now()-G.hit>350)next()};$('ask').onclick=skip;
+const next=()=>{if(!G||!G.done)return;clearTimeout(G.t);G.at++;G.at<G.q.length?ask():finish()};
+const finish=()=>{const g=G,n=g.q.length,key=n+'-'+g.s,old=best[key]||0,rec=g.pts>old;stop();
+  if(rec){best[key]=g.pts;bdirty=1;keep();save&&save()}
+  const pct=Math.floor(g.ok/n*100),slow=g.ms/n/(g.s*1000),m=MED.find(x=>pct>=x[0]),fast=slow<=FAST,win=m&&slow<=SLOW&&n>=10?Math.round(g.ok*m[2]*(fast?1.5:1)):0;
+  E.t+=g.pts;E.g++;if(n>=10)E.r=Math.max(E.r,Math.round(g.pts/n/2));E.c+=win;touch();
+  const wb=el('div','won'),wt=el('div');
+  if(win){wb.innerHTML=medal(m);wt.append(el('b','','เหรียญ'+m[1]+' +'+fmt(win)),'ถูก '+pct+'%'+(fast?' และเร็วมาก ได้ ×1.5':'')+' มีทั้งหมด '+fmt(E.c)+' เหรียญ')}
+  else wt.append(el('b','','รอบนี้ยังไม่ได้เหรียญ'),n<10?'ต้องเล่นอย่างน้อย 10 ข้อ':!m?'ถูก '+pct+'% ต้องได้ 70% ขึ้นไป':'ถูก '+pct+'% แล้ว แต่เฉลี่ยต้องไม่เกิน '+(g.s*SLOW).toFixed(1)+' วิต่อข้อ');
+  wb.append(wt);
+  const fact=(a,b)=>{const d=el('div','');d.append(el('b','',a),b);return d},fs=el('div','facts');
+  fs.append(fact(g.ok+' / '+n,'ตอบถูก'),fact((g.ms/n/1000).toFixed(1)+' วิ','เฉลี่ยต่อข้อ'),fact(String(g.top),'ถูกติดกันสูงสุด'));
+  const pt=el('p','',fmt(g.pts));pt.id='pts';
+  const out=[el('h2','','คะแนนรอบนี้'),pt,el('p','p','เต็ม '+fmt(n*200)+(rec?old?' ทำลายสถิติเดิม '+fmt(old):' บันทึกเป็นสถิติแรกแล้ว':' สถิติสูงสุด '+fmt(old))),wb,fs];
+  const a=el('button','big','เล่นอีกรอบ');a.onclick=begin;out.push(a);
+  if(win){const c=el('button','big two','ไปร้านสัตว์เลี้ยง');c.onclick=()=>{setMode('p');scrollTo(0,0)};out.push(c)}
+  if(g.miss.length){const c=el('button','big two','ทวน '+g.miss.length+' คำที่ผิดด้วยการ์ด');c.onclick=()=>{setMode('c',1);deal(g.miss);scrollTo(0,0)};out.push(c)}
+  const t=el('button','big two','เปลี่ยนจำนวนข้อหรือเวลา');t.onclick=()=>{view('set');setup()};out.push(t);
+  if(g.miss.length){const u=el('ul');u.id='miss';for(const i of g.miss){const li=el('li');li.append(el('span','en',W[i][0]),el('div','',W[i][2]));u.append(li)}out.push(el('h3','','คำที่ผิดรอบนี้'),u)}
+  $('res').replaceChildren(...out);view('res');setup();list();scrollTo(0,0)};
+$('go').onclick=begin;$('quit').onclick=()=>{stop();view('set');setup();list()};
+
+const sync=async()=>{
+  if(!U)return;const ref=C.save('progress');let t=0,busy=0,ok=0;
+  const pull=async()=>{const s=await ref.get();if(s.metadata&&s.metadata.fromCache&&!s.exists)throw 0;
+    const r=s.exists?String(s.data().s||''):'';if(r)for(let i=0;i<W.length;i++)st[i]=i in dirty?dirty[i]:+r[i]||0;
+    const rb=s.exists&&s.data().b||{};for(const k in rb)if(!(best[k]>=rb[k]))best[k]=+rb[k]||0;ok=1};
+  const gref=C.save('game');
+  const gpull=async()=>{const s=await gref.get();if(s.metadata&&s.metadata.fromCache&&!s.exists)throw 0;gok=1;if(s.exists){E=merge(E,s.data());keepG();if(mode==='p'&&!tryOn)drawPets();if(mode==='f')drawPals()}};
+  const pushG=async()=>{if(!E.pend)return;await gpull();const k=E.pend,c={...E};delete c.pend;delete c.base;await gref.set(JSON.parse(JSON.stringify(c)));E.base={c:c.c,t:c.t,g:c.g};if(E.pend===k)E.pend=0;keepG()};
+  const fail=e=>{clearTimeout(t);stat(e&&e.code==='permission-denied'?'บันทึกไม่ได้ เช็ก Rules ใน Firebase':'ยังบันทึกไม่ได้ จะลองใหม่เอง ข้อมูลยังอยู่ในเครื่อง');t=setTimeout(push,20000)};
+  const push=async()=>{if(busy){t=setTimeout(push,1500);return}
+    if(E.pend){busy=1;try{await pushG()}catch(e){busy=0;return fail(e)}busy=0}
+    if(!Object.keys(dirty).length&&!bdirty){try{await sendP();stat('บันทึกขึ้นบัญชีแล้ว')}catch(e){fail(e)}return}busy=1;
+    try{await pull();const sent={...dirty},b={...best};await ref.set({s:st.join(''),b});if(JSON.stringify(b)===JSON.stringify(best))bdirty=0;for(const i in sent)if(dirty[i]===sent[i])delete dirty[i];keep();await sendP();stat('บันทึกขึ้นบัญชีแล้ว')}
+    catch(e){fail(e)}busy=0};
+  save=saveG=()=>{clearTimeout(t);t=setTimeout(push,3000)};flush=async()=>{clearTimeout(t);while(busy)await new Promise(r=>setTimeout(r,200));await push()};
+  addEventListener('online',()=>save&&save());document.addEventListener('visibilitychange',async()=>{if(document.hidden||!save)return;try{await gpull();await pull();keep();stats()}catch(e){}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&(Object.keys(dirty).length||bdirty||E.pend)){clearTimeout(t);push()}});
+  try{await pull();keep();stats();setup();if(!hist.length&&!$('card').classList.contains('f'))deal();else list()}catch(e){}
+  try{await gpull()}catch(e){}
+  if(ok){stat('บันทึกขึ้นบัญชีแล้ว');save()}else{stat('โหลดข้อมูลไม่ได้ จะลองใหม่เอง');save()}};
+
+fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{W=j;st=W.map((w,i)=>st[i]||0);
+  if(L!=='*'&&!letters().includes(L))L='A';tabs();setMode(mode,1);press();stats();deal();$('go').disabled=false;
+  if(C)C.onUser(u=>signed(u))}).catch(()=>{$('load').textContent='โหลดคำศัพท์ไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง'});
+}
+</script></body></html>
