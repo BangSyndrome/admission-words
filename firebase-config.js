@@ -1,7 +1,7 @@
 // เอาค่าจาก Firebase Console > Project settings > Your apps > SDK setup and configuration มาใส่แทน
 // ค่าชุดนี้ไม่ใช่รหัสลับ ความปลอดภัยอยู่ที่ firestore.rules
 window.FB = {
-  apiKey: "AIzaSyA_-cwQOQ5TXYjBiDNybVAucoiT0sPLwG0",
+  apiKey: "AIzaSyA_-cwQOQ5lXYjBiDNybVAucoiT0sPlwG0",
   authDomain: "admission-word-fc.firebaseapp.com",
   projectId: "admission-word-fc",
   storageBucket: "admission-word-fc.firebasestorage.app",
