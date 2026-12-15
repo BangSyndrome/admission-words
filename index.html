@@ -371,7 +371,7 @@ html.mir main,html.mir dialog>:not(.ovl){transform:scaleX(-1)}
 <p class="foot" id="foot">ข้อความสีแดงคือคำที่ PDF ต้นฉบับแปลหรือระบุชนิดคำไม่ตรง การ์ดแสดงฉบับที่แก้แล้ว</p>
 </div></section>
 
-<script src="firebase-config.js"></script><script src="cloud.js"></script><script src="pets.js?v=5"></script>
+<script src="firebase-config.js"></script><script src="cloud.js"></script><script src="pets.js?v=6"></script>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -537,7 +537,7 @@ $('mine').onclick=()=>{mine=1-mine;drawPets()};
 
 // ตู้สุ่ม: สุ่มเลข 0-9999 ต่อครั้ง Secret 1 เลข, Mystic 100, Rare 1,900, Uncommon 3,000, ที่เหลือ 4,999 เป็น Common
 // น้ำยา Lucky คูณโอกาสของ Rare ขึ้นไป (กล่องพิเศษ: Mystic ขึ้นไป) ส่วนที่เพิ่มหักจากระดับต่ำสุด
-const COST=200,lucky=()=>E.lk>Date.now(),luck=()=>(lucky()?2:1)*(E.a==='pega'?1.5:1),pc=n=>+n.toFixed(3)+'%',rates=m=>[100-30-20.01*m,30,19*m,m,.01*m].map(pc),BACK_C=[40,80,150,1000,10000,15000];
+const COST=200,POT=1.5,PMIN=5,lucky=()=>E.lk>Date.now(),luck=()=>(lucky()?POT:1)*(E.a==='pega'?1.5:1),pc=n=>+n.toFixed(3)+'%',rates=m=>[100-30-20.01*m,30,19*m,m,.01*m].map(pc),BACK_C=[40,80,150,1000,10000,15000];
 const rnd=n=>{const a=new Uint32Array(1),m=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
 const tier=(n,m=1)=>n<m?4:n<101*m?3:n<2001*m?2:n<2001*m+3000?1:0;
 const draw1=T=>{const x=tier(rnd(1e6)/100,luck()),ks=Object.keys(T).filter(k=>T[k].r===x);return ks[rnd(ks.length)]};
@@ -762,11 +762,11 @@ const skip=()=>{if(G&&G.done&&performance.now()-G.hit>350)next()};$('ask').oncli
 const next=()=>{if(!G||!G.done)return;clearTimeout(G.t);G.at++;G.at<G.q.length?ask():finish()};
 const finish=()=>{const g=G,n=g.q.length,key=(g.z?'z':'')+n+'-'+g.s,old=best[key]||0,rec=g.pts>old;stop();
   if(rec){best[key]=g.pts;bdirty=1;keep();save&&save()}
-  const pct=Math.floor(g.ok/n*100),slow=g.ms/n/(g.s*1000),m=MED.find(x=>pct>=x[0]),fast=slow<=FAST,base=m&&slow<=SLOW&&n>=10?g.ok*m[2]*(fast?1.5:1)*(g.z?2:1):0,px=PETS[E.a]?PETS[E.a].mo:0,mon=E.mx>Date.now(),win=Math.round(base*(1+px/100)*(mon?2:1)),drop=n>=10&&pct>=70?dropIt():[];
+  const pct=Math.floor(g.ok/n*100),slow=g.ms/n/(g.s*1000),m=MED.find(x=>pct>=x[0]),fast=slow<=FAST,base=m&&slow<=SLOW&&n>=10?g.ok*m[2]*(fast?1.5:1)*(g.z?2:1):0,px=PETS[E.a]?PETS[E.a].mo:0,mon=E.mx>Date.now(),win=Math.round(base*(1+px/100)*(mon?POT:1)),drop=n>=10&&pct>=70?dropIt():[];
   roll(E);E.t+=g.pts-(g.bl||0);E.tw+=g.pts-(g.bl||0);E.g++;const score=Math.round(g.pts/n/2),lt=g.z||g.L==='*'?'':g.L,full=W.filter(w=>w[0][0].toUpperCase()===lt).length,cnt=lt&&n>=Math.min(10,full),was=E.rl[lt]||0;
   if(n>=10&&!g.z)E.r=Math.max(E.r,score);if(cnt)E.rl=bestL(E.rl,{[lt]:score});E.c+=win;const bk=Math.min(E.xd,g.ok*PAY);E.xd-=bk;touch();
   const wb=el('div','won'),wt=el('div');
-  if(win){wb.innerHTML=medal(m);wt.append(el('b','','เหรียญ'+m[1]+' +'+fmt(win)),'ถูก '+pct+'%'+(fast?' และเร็วมาก ได้ ×1.5':'')+(px?' '+PETS[E.a].n+' +'+px+'%':'')+(mon?' น้ำยาเงิน ×2':'')+' มีทั้งหมด '+fmt(E.c)+' เหรียญ')}
+  if(win){wb.innerHTML=medal(m);wt.append(el('b','','เหรียญ'+m[1]+' +'+fmt(win)),'ถูก '+pct+'%'+(fast?' และเร็วมาก ได้ ×1.5':'')+(px?' '+PETS[E.a].n+' +'+px+'%':'')+(mon?' น้ำยาเงิน ×'+POT:'')+' มีทั้งหมด '+fmt(E.c)+' เหรียญ')}
   else wt.append(el('b','','รอบนี้ยังไม่ได้เหรียญ'),n<10?'ต้องเล่นอย่างน้อย 10 ข้อ':!m?'ถูก '+pct+'% ต้องได้ 70% ขึ้นไป':'ถูก '+pct+'% แล้ว แต่เฉลี่ยต้องไม่เกิน '+(g.s*SLOW).toFixed(1)+' วิต่อข้อ');
   if(bk)wt.append(el('br'),'เก็บ EXP คืน '+bk+(E.xd?' เหลืออีก '+nf(E.xd):' ครบแล้ว'));wb.append(wt);
   const fact=(a,b)=>{const d=el('div','');d.append(el('b','',a),b);return d},fs=el('div','facts');
@@ -926,8 +926,8 @@ $('dgo').onclick=pick;
 
 // ===== กระเป๋าและไอเทม =====
 // [รหัสใน E, ชื่อ, โอกาสดรอป % ต่อรอบ, คำอธิบาย, ชนิด]  ทุกชิ้นสุ่มแยกกัน รอบเดียวได้หลายชิ้นได้ ต้องเล่นครบ 10 ข้อและถูก 70% ขึ้นไป
-const BAG=[['b1','ระเบิด',2,'คนที่โดนหาคะแนนไม่ได้ 10 นาที','bomb'],['b2','ดินสอสี',5,'หน้าจอคนที่โดนเลอะสี 1 นาที','ink'],['b3','น้ำยา Lucky',5,'โอกาสออกของดีจากตู้ กล่องพิเศษ และไอเทมดรอป ×2 นาน 10 นาที','lk'],['b4','น้ำยาเงิน',8,'เหรียญจากตอบเร็วและเติมคำ ×2 นาน 10 นาที','mx'],['b5','ตั๋วขโมย',2,'บังคับเพื่อนที่เปิดแอปอยู่ให้แข่งทันที ชนะแล้วขโมย 10% ของเหรียญเขา แพ้หรือเสมอถือว่าเขาป้องกันได้','tk'],
-['b6','กระจกกลับด้าน',4,'ตัวหนังสือบนจอคนที่โดนกลับด้านเหมือนส่องกระจก 30 วินาที','mir'],['b7','สัตว์จอมกวน',5,'สัตว์ที่คุณพาออกมาไปเดินบังจอเพื่อน 45 วินาที แตะแล้วมันก็แค่กระโดดหนี','pet'],['b8','เปลือกกล้วย',4,'ตัวเลือกคำตอบของคนที่โดนลื่นสลับที่กันเรื่อยๆ 45 วินาที','nana'],['b9','โทรโข่ง',6,'ตะโกนประโยคแซวขึ้นกลางจอเพื่อน เลือกประโยคได้','horn'],['b10','กล่องปริศนา',4,'ส่งของขวัญให้เพื่อน ครึ่งหนึ่งเขาได้ 50–150 เหรียญ อีกครึ่งโดนเค้กครีมปาเต็มจอ','gift'],['b11','โล่ฟองสบู่',3,'กันระเบิดหรือของแกล้งชิ้นต่อไปได้ 1 ครั้ง เปิดทิ้งไว้จนกว่าจะโดน','sh']];
+const BAG=[['b1','ระเบิด',1,'คนที่โดนหาคะแนนไม่ได้ 10 นาที','bomb'],['b2','ดินสอสี',4,'หน้าจอคนที่โดนเลอะสี 1 นาที','ink'],['b3','น้ำยา Lucky',5,'โอกาสออกของดีจากตู้ กล่องพิเศษ และไอเทมดรอป ×'+POT+' นาน '+PMIN+' นาที','lk'],['b4','น้ำยาเงิน',8,'เหรียญจากตอบเร็วและเติมคำ ×'+POT+' นาน '+PMIN+' นาที','mx'],['b5','ตั๋วขโมย',1,'บังคับเพื่อนที่เปิดแอปอยู่ให้แข่งทันที ชนะแล้วขโมย 10% ของเหรียญเขา แพ้หรือเสมอถือว่าเขาป้องกันได้','tk'],
+['b6','กระจกกลับด้าน',3,'ตัวหนังสือบนจอคนที่โดนกลับด้านเหมือนส่องกระจก 30 วินาที','mir'],['b7','สัตว์จอมกวน',4,'สัตว์ที่คุณพาออกมาไปเดินบังจอเพื่อน 45 วินาที แตะแล้วมันก็แค่กระโดดหนี','pet'],['b8','เปลือกกล้วย',3,'ตัวเลือกคำตอบของคนที่โดนลื่นสลับที่กันเรื่อยๆ 45 วินาที','nana'],['b9','โทรโข่ง',5,'ตะโกนประโยคแซวขึ้นกลางจอเพื่อน เลือกประโยคได้','horn'],['b10','กล่องปริศนา',3,'ส่งของขวัญให้เพื่อน ครึ่งหนึ่งเขาได้ 50–150 เหรียญ อีกครึ่งโดนเค้กครีมปาเต็มจอ','gift'],['b11','โล่ฟองสบู่',2,'กันระเบิดหรือของแกล้งชิ้นต่อไปได้ 1 ครั้ง เปิดทิ้งไว้จนกว่าจะโดน','sh']];
 const HORN=['อ่านศัพท์ครบหรือยังจ๊ะ','แซงแล้วนะ บ๊ายบาย','คะแนนแค่นี้เองเหรอ','มาแข่งกันหน่อย กลัวเหรอ','ง่วงก็ไปนอนเถอะ','ตอบผิดอีกแล้วใช่มั้ย','ขอยืมเหรียญหน่อยสิ','เก่งมาก สู้ๆ นะ'];
 const BICO={b6:'<rect x="12" y="4" width="40" height="50" rx="20" fill="#8a5bd6"/><rect x="17" y="9" width="30" height="40" rx="15" fill="#cfeeff"/><path d="M24 36l14-18M32 40l9-12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M28 54h8v6h-8z" fill="#8a5bd6"/><rect x="20" y="57" width="24" height="5" rx="2.500" fill="#5f3aa8"/>',
 b7:'<g fill="#f2a04b"><ellipse cx="32" cy="42" rx="15" ry="13"/><ellipse cx="13" cy="28" rx="6.500" ry="8.500"/><ellipse cx="25" cy="15" rx="6.500" ry="9"/><ellipse cx="40" cy="15" rx="6.500" ry="9"/><ellipse cx="52" cy="28" rx="6.500" ry="8.500"/></g><ellipse cx="32" cy="44" rx="9" ry="7.500" fill="#ffd9a8"/>',
@@ -941,7 +941,7 @@ b3:'<path d="M25 8h14v12q15 5 15 20a22 20 0 0 1-44 0q0-15 15-20z" fill="#d9f5e4"
 b4:'<path d="M25 8h14v12q15 5 15 20a22 20 0 0 1-44 0q0-15 15-20z" fill="#fff4cf" stroke="#c98a12" stroke-width="3"/><path d="M13 36h38a19 18 0 0 1-38 4z" fill="#f5c02d"/><rect x="22" y="3" width="20" height="8" rx="3" fill="#8a5a36"/><circle cx="32" cy="42" r="9" fill="#ffe27a" stroke="#b57b0c" stroke-width="2.5"/><path d="M28 42h8M32 38v8" stroke="#b57b0c" stroke-width="2.5" stroke-linecap="round"/>',
 b5:'<g transform="rotate(-12 32 32)"><path d="M4 18h56v9a5 5 0 0 0 0 10v9H4v-9a5 5 0 0 0 0-10z" fill="#8a3fd0"/><path d="M42 18v28" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 4"/><path d="M12 29q10-7 24 0-2 9-8 9-3 0-4-3-1 3-4 3-6 0-8-9z" fill="#15162b"/><circle cx="19" cy="31" r="2" fill="#fff"/><circle cx="29" cy="31" r="2" fill="#fff"/></g>'};
 const bico=k=>'<svg viewBox="0 0 64 64" aria-hidden="true">'+BICO[k]+'</svg>',BAGR='ต้องวาง Rules ชุดใหม่ใน Firebase ก่อน ไอเทมที่ใช้กับเพื่อนถึงจะใช้ได้';
-const dropX=()=>(lucky()?2:1)*(E.a==='ser'?1.5:1);
+const dropX=()=>(lucky()?POT:1)*(E.a==='ser'?1.5:1);
 function dropIt(){const m=dropX(),a=BAG.filter(b=>rnd(1e6)/1e4<b[2]*m);for(const b of a)E[b[0]]++;return a}
 const dropV=a=>{const w=el('div'),d=el('div','drp');w.setAttribute('role','status');d.append(...a.map(b=>{const x=el('div');x.innerHTML=bico(b[0]);x.append(b[1]);return x}));w.append(el('h3','','ได้ไอเทม เก็บเข้ากระเป๋าแล้ว'),d);return w};
 // เวลาเซิร์ฟเวอร์โดยประมาณ ใช้กับของที่เพื่อนส่งมา เครื่องที่ตั้งนาฬิกาเพี้ยนจึงยังนับถูก
@@ -958,7 +958,7 @@ const splat=(c=['#ff3f7f','#ffb400','#2fb84f','#2f8fff','#9b4dff','#ff6a2b'],op=
   const dx=x+(Math.random()-.5)*r,dl=r+8+Math.random()*16;o.push('<path d="'+d+'z" fill="'+f+'" opacity="'+op+'"/><path d="M'+f1(dx)+' '+f1(y)+'v'+f1(dl)+'" stroke="'+f+'" stroke-width="3.600" stroke-linecap="round"/>');for(let k=0;k<4;k++){const a=Math.random()*6.283,q=r*(1.5+Math.random()*.5);o.push('<circle cx="'+f1(x+Math.cos(a)*q)+'" cy="'+f1(y+Math.sin(a)*q)+'" r="'+f1(.8+Math.random()*1.6)+'" fill="'+f+'"/>')}}
   return '<svg viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">'+o.join('')+'</svg>'};
 const bagN=()=>BAG.reduce((n,b)=>n+E[b[0]],0);let lkWas=null;
-const fxTick=()=>{const n=Date.now(),s=snow(),o=[],ink=fxOf('ink'),v=$('ink');if(bombed())o.push(['bad','โดนระเบิด คะแนนไม่นับ '+mmss(fxOf('bomb'))]);for(const k of ['mir','pet','nana'])if(fxOf(k))o.push(['bad',TH[k]+'จาก '+(FX[k].by||'เพื่อน')+' '+mmss(fxOf(k))]);if(E.sh)o.push(['','โล่กันได้ '+E.sh+' ครั้ง']);if(E.lk>n)o.push(['','Lucky ×2 '+mmss(E.lk-n)]);if(E.mx>n)o.push(['','เงิน ×2 '+mmss(E.mx-n)]);
+const fxTick=()=>{const n=Date.now(),s=snow(),o=[],ink=fxOf('ink'),v=$('ink');if(bombed())o.push(['bad','โดนระเบิด คะแนนไม่นับ '+mmss(fxOf('bomb'))]);for(const k of ['mir','pet','nana'])if(fxOf(k))o.push(['bad',TH[k]+'จาก '+(FX[k].by||'เพื่อน')+' '+mmss(fxOf(k))]);if(E.sh)o.push(['','โล่กันได้ '+E.sh+' ครั้ง']);if(E.lk>n)o.push(['','Lucky ×'+POT+' '+mmss(E.lk-n)]);if(E.mx>n)o.push(['','เงิน ×'+POT+' '+mmss(E.mx-n)]);
   const t=o.join('|'),z=$('fxs');if(z.dataset.t!==t){z.dataset.t=t;z.hidden=!o.length;z.replaceChildren(...o.map(([c,x])=>el('span',c,x)))}
   if(ink>0&&ink<=61000){if(v.hidden){v.innerHTML=splat();v.append(el('p'));v.hidden=false}overD(v);v.lastChild.textContent=(FX.ink.by||'เพื่อน')+' ปาสีใส่คุณ อีก '+Math.ceil(ink/1000)+' วิ'}else if(!v.hidden)v.hidden=true;
   prank();stTick(n);const q=bagN(),bn=$('bagn');bn.hidden=!q;if(bn.textContent!==String(q)){bn.textContent=q>99?'99+':q;$('bag').setAttribute('aria-label','กระเป๋า มี '+q+' ชิ้น')}
@@ -1016,7 +1016,7 @@ const bmsg=t=>{const m=el('p','',t||'');m.id='bmsg';m.setAttribute('aria-live','
 const openBag=msg=>{const m=dropX(),mk=self=>{const ul=el('ul','bgl');ul.append(...BAG.filter(b=>['lk','mx','sh'].includes(b[4])===self).sort((a,b)=>(E[b[0]]?1:0)-(E[a[0]]?1:0)).map(([k,n,p,d,t])=>{const li=el('li',E[k]?'':'no'),pic=el('div'),tx=el('div'),b=el('button','',E[k]?'ใช้':'ไม่มี');pic.innerHTML=bico(k);b.disabled=!E[k];b.setAttribute('aria-label',(E[k]?'ใช้':'ไม่มี')+n);tx.append(el('b','',n+' × '+nf(E[k])),el('small','',d),el('small','','ดรอป '+pc(p*m)+' ต่อรอบ'));b.onclick=()=>useIt(k,n,t);li.append(pic,tx,b);return li}));return ul};
   $('bbox').replaceChildren(bhd('กระเป๋า'),bmsg(typeof msg==='string'?msg:''),el('h3','','ใช้กับเพื่อน'),mk(false),el('h3','','ใช้กับตัวเอง'),mk(true),el('p','p','ไอเทมดรอปตอนจบรอบตอบเร็วหรือเติมคำที่เล่นครบ 10 ข้อและตอบถูก 70% ขึ้นไป แต่ละชิ้นสุ่มแยกกัน ได้ไม่จำกัดรอบ หนึ่งชิ้นใช้ได้หนึ่งครั้ง'));if(!$('bagd').open)$('bagd').showModal();$('bagd').scrollTop=0};
 $('bag').onclick=openBag;
-const useIt=(k,n,t)=>{if(E[k]<1)return openBag();if(t==='lk'||t==='mx'){const d=(E.a==='auro'?15:10)*6e4;E[k]--;E[t]=Math.max(Date.now(),E[t])+d;touch();fxTick();if(mode==='g')drawG();return openBag('ใช้'+n+(/[a-z]$/.test(n)?' ':'')+'แล้ว เหลือเวลา '+mmss(E[t]-Date.now()))}if(t==='sh'){E[k]--;E.sh++;touch();fxTick();return openBag('เปิดโล่แล้ว กันได้ '+E.sh+' ครั้ง')}aim(k,n,t)};
+const useIt=(k,n,t)=>{if(E[k]<1)return openBag();if(t==='lk'||t==='mx'){const d=(E.a==='auro'?1.5:1)*PMIN*6e4;E[k]--;E[t]=Math.max(Date.now(),E[t])+d;touch();fxTick();if(mode==='g')drawG();return openBag('ใช้'+n+(/[a-z]$/.test(n)?' ':'')+'แล้ว เหลือเวลา '+mmss(E[t]-Date.now()))}if(t==='sh'){E[k]--;E.sh++;touch();fxTick();return openBag('เปิดโล่แล้ว กันได้ '+E.sh+' ครั้ง')}aim(k,n,t)};
 const aim=async(k,n,t,msg)=>{const B=$('bbox'),ids=Object.keys(LV),m=bmsg(msg),ul=el('ul','bgl'),say1=(x,a)=>B.replaceChildren(bhd('ใช้'+n+'กับใคร',openBag),m,el('p','p',x),...(a||[]));
   if(!U||!C.live)return say1('ต้องล็อกอินก่อนถึงจะใช้กับเพื่อนได้',[big('ไปล็อกอิน',()=>{$('bagd').close();setMode('f');$('pAcc').scrollIntoView({block:'start'})})]);
   if(!ids.length)return say1('ยังไม่มีเพื่อน แอดโค้ดเพื่อนในแท็บเพื่อนก่อน');
