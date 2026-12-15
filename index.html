@@ -35,6 +35,7 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-radius:12px;background:var(--hl);padding:3px}
 .seg button{border-radius:9px;font-weight:600;padding:0 1px;font-size:14px}
 [data-mode=p] .abc,[data-mode=p] .opt,[data-mode=p] .list,[data-mode=f] .abc,[data-mode=f] .opt,[data-mode=f] .list,[data-mode=g] .abc,[data-mode=g] .opt,[data-mode=g] .list{display:none}.seg button[aria-pressed=true]{background:var(--card)}
+#modes .seg{display:flex}#modes .seg button{flex:1 1 auto;padding:0 3px}
 .play #modes,.play .abc,.play .opt,.play .list,.play header{display:none}
 .abc{display:flex;gap:4px;overflow-x:auto;padding:12px 16px 8px;max-width:760px;margin:auto;scrollbar-width:none}
 .abc::-webkit-scrollbar{display:none}
@@ -47,7 +48,7 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 .opt button[aria-pressed=true]{background:var(--card);border-color:var(--card);font-weight:500}
 </style>
 <header class="in"><h1 class="en">Admission Words</h1><p id="tot"><span class="coin" id="hc"><i></i><b id="cn">0</b> เหรียญ</span><br>จำได้ <span id="kn">0</span> / 1,855 คำ</p></header>
-<div class="in" id="modes"><button id="theme" aria-label="เปลี่ยนเป็นโหมดมืด"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button><div class="seg" role="group" aria-label="โหมด"><button id="mc" aria-pressed="true">การ์ด</button><button id="mq" aria-pressed="false">ตอบเร็ว</button><button id="mp" aria-pressed="false">สัตว์</button><button id="mg" aria-pressed="false">ตู้สุ่ม</button><button id="mf" aria-pressed="false">เพื่อน</button></div></div>
+<div class="in" id="modes"><button id="theme" aria-label="เปลี่ยนเป็นโหมดมืด"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button><div class="seg" role="group" aria-label="โหมด"><button id="mc" aria-pressed="true">การ์ด</button><button id="mq" aria-pressed="false">ตอบเร็ว</button><button id="mz" aria-pressed="false">เติมคำ</button><button id="mp" aria-pressed="false">สัตว์</button><button id="mg" aria-pressed="false">ตู้สุ่ม</button><button id="mf" aria-pressed="false">เพื่อน</button></div></div>
 <div class="in" id="warn" hidden><button>ยังไม่ได้ล็อกอิน เหรียญอยู่แค่ในเครื่องนี้ แตะเพื่อล็อกอิน</button></div>
 <nav class="abc" id="abc" aria-label="เลือกหมวดตัวอักษร"></nav>
 <div class="in opt">
@@ -73,6 +74,12 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 .m{font-size:clamp(23px,6vw,34px);line-height:1.6;font-weight:500}
 .m span{background:linear-gradient(transparent 52%,var(--hl) 52% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-inline:4px}
 .p{color:var(--soft)}.s{font-size:22px}
+.pack{transition:height .2s}
+.face.more{display:block;text-align:left;padding:14px 20px 14px 46px}.face.more .s{font-size:25px;line-height:1.25;padding-right:44px;overflow-wrap:anywhere}
+.more h3{font-size:14px;font-weight:600;margin:12px 0 2px;color:var(--soft)}.more .syn{font-size:18px;line-height:1.45}
+.more dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:0;align-items:baseline}.more dt{font-size:14px}.more dd{margin:0;font-size:18px;line-height:1.4;overflow-wrap:anywhere}.more dd.no{color:var(--soft)}
+.more .ex{font-size:18px;line-height:1.5}.ex b,#ask .cz b{font-weight:700;background:linear-gradient(transparent 58%,var(--hl) 58% 94%,transparent 94%)}
+.more .tip{position:static;margin-top:12px}
 .n{color:var(--red);font-size:14px;line-height:1.45}
 .tip{position:absolute;bottom:12px;left:0;right:0;font-size:14px;color:var(--soft)}
 #say{position:absolute;z-index:4;right:8px;top:6px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
@@ -121,6 +128,8 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 #clock{height:10px;border-radius:5px;background:var(--hl);overflow:hidden;margin:4px 0 14px}
 #clock i{display:block;height:100%;background:var(--fill);transform-origin:left}#clock.hot i{background:var(--red)}
 #ask{background:var(--card);border-radius:14px;min-height:clamp(150px,24svh,230px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;padding:18px 16px}
+#ask .cz{font-size:clamp(20px,5.4vw,25px);line-height:1.5;text-wrap:pretty;max-width:34em}#ask .cz u{text-decoration:none;display:inline-block;min-width:4.2em;border-bottom:2.5px solid var(--ink);margin:0 2px}
+#ask .sy{font-size:15px;line-height:1.5;color:var(--soft)}[data-mode=z] #ops small.mth{flex:1 1 auto;text-align:right;font-weight:400}
 #fb2{min-height:26px;font-weight:600}#fb2.bad{color:var(--red)}
 #ops{display:grid;gap:8px;margin-top:12px}
 #ops button{min-height:58px;border-radius:12px;background:var(--card);padding:9px 14px;text-align:left;font-size:17px;line-height:1.45;display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid transparent}
@@ -135,14 +144,14 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 #res h3{font-size:17px;margin:20px 0 0}
 </style>
 <main class="in" id="quiz" hidden>
-<div id="set"><h2>ตอบเร็ว</h2><p id="from"></p>
+<div id="set"><h2 id="qh">ตอบเร็ว</h2><p id="from"></p>
 <div class="pick" id="pn"><span>จำนวนข้อ</span></div>
-<div class="pick" id="ps"><span>เวลาต่อข้อ</span></div>
+<div class="pick" id="ps"><span>เวลาต่อข้อ</span></div><div class="pick" id="pz" hidden><span>เวลาต่อข้อ</span></div>
 <div class="tiers" id="tiers"></div><p class="p" id="rule"></p>
 <button class="big" id="go" disabled>เริ่ม</button><p class="p" id="best" style="margin-top:10px;text-align:center"></p></div>
 <div id="run" hidden><div class="bar"><span id="qn"></span><b id="sc">0</b><button id="quit">เลิกเล่น</button></div>
 <div id="clock"><i></i></div>
-<div id="ask"></div><div id="ops"></div></div>
+<div id="ask"></div><div id="ops"></div><button class="big" id="nx" hidden>ข้อต่อไป</button></div>
 <div id="res" hidden></div>
 </main>
 
@@ -292,9 +301,9 @@ dialog::backdrop{background:#0b0c1fcc}
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const K='admwords1',POS={N:'คำนาม','V':'คำกริยา',Adj:'คำคุณศัพท์',Adv:'คำกริยาวิเศษณ์',Prep:'คำบุพบท',Conj:'คำสันธาน'};
 const pos=p=>p.split(',').map(x=>POS[x.replace('.','')]||x).join(', ')+' ('+p.replace(',',', ')+')';
-let mode='c',qz={n:10,s:8},best={},bdirty=0,G=null;
+let mode='c',qz={n:10,s:8,z:25},best={},bdirty=0,G=null;
 let W=[],st=[],dirty={},L='A',dir=0,shuf=0,hide=1,Q=[],at=0,hist=[],round={y:0,miss:[]},lim=100,save=null;
-try{const o=JSON.parse(localStorage.getItem(K)||'{}');if(typeof o.s==='string')st=[...o.s].map(Number);dirty=o.d||{};L=o.L||'A';dir=o.dir?1:0;shuf=o.shuf?1:0;hide=o.hide===0?0:1;mode='qpfg'.includes(o.mode||'-')?o.mode:'c';if(o.qz)qz={n:+o.qz.n||10,s:+o.qz.s||8};best=o.best||{};bdirty=o.bd?1:0}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(K)||'{}');if(typeof o.s==='string')st=[...o.s].map(Number);dirty=o.d||{};L=o.L||'A';dir=o.dir?1:0;shuf=o.shuf?1:0;hide=o.hide===0?0:1;mode='qzpfg'.includes(o.mode||'-')?o.mode:'c';if(o.qz)qz={n:+o.qz.n||10,s:+o.qz.s||8,z:+o.qz.z||25};best=o.best||{};bdirty=o.bd?1:0}catch(e){}
 const keep=()=>{try{localStorage.setItem(K,JSON.stringify({s:st.join(''),d:dirty,L,dir,shuf,hide,mode,qz,best,bd:bdirty}))}catch(e){}};
 const mark=(i,v)=>{st[i]=v;dirty[i]=v;keep();save&&save();stats();setup()};
 const inL=i=>L==='*'||W[i][0][0].toUpperCase()===L;
@@ -316,15 +325,27 @@ const deal=(only,first)=>{
   at=0;hist=[];round={y:0,miss:[]};lim=100;show();list()};
 const word=w=>el('p','en w'+(w.length>11?' l':''),w);
 const mean=m=>{const p=el('p','m');p.append(el('span','',m));return p};
+// ข้อมูลเสริมของแต่ละคำ ลำดับตรงกับ words.json: [synonym, รูปคำ {n,v,a,d}, ประโยคที่เว้นช่องเป็น _, คำที่ห้ามเป็นตัวหลอก]
+let X=null,xw=null;const loadX=()=>X?Promise.resolve(1):xw||(xw=fetch('ext.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(j.length!==W.length)throw 0;X=j;return 1}).catch(()=>0).then(v=>{xw=null;tipB();setup();return v}));
+const FORM=[['n','คำนาม'],['v','คำกริยา'],['a','คำคุณศัพท์'],['d','คำกริยาวิเศษณ์']];
+const low=w=>/^(Xmas|X-ray)$/.test(w)?w:w.toLowerCase(),cap=w=>w[0].toUpperCase()+w.slice(1);
+const fill=(i,x)=>{const [a,b]=X[i][2].split('_'),w=low(W[i][0]);return [a,x||el('b','',a.trim()?w:cap(w)),b]};
+let more=0;const tipB=()=>{const t=$('fb').querySelector('.tip');if(t&&!more)t.textContent=X?'แตะอีกครั้งดู synonym กับรูปคำ':'แตะเพื่อพลิกกลับ'};
+const back=i=>{const [w,p,m,n]=W[i],b=[...(dir?[word(w),mean(m)]:[el('p','en s',w),mean(m)]),el('p','p',pos(p))];
+  if(n)b.push(el('p','n','ใน PDF เขียนว่า “'+n+'”'));b.push(el('p','tip'));
+  more=0;$('pack').style.height='';$('fb').className='face b';$('fb').replaceChildren(...b);$('fb').scrollTop=0;tipB()};
+const detail=i=>{const [w]=W[i],[sy,f]=X[i],F=$('fb'),dl=el('dl'),ex=el('p','en ex');
+  for(const [k,t] of FORM){const dd=el('dd',f[k]?'en':'no');(f[k]||['–']).forEach((x,j)=>dd.append(j?', ':'',x.toLowerCase()===w.toLowerCase()?el('b','',x):x));dl.append(el('dt','',t),dd)}
+  ex.append(...fill(i));more=1;F.className='face b more';
+  F.replaceChildren(el('p','en s',w),el('h3','','Synonym'),el('p','en syn',sy.join(', ')),el('h3','','รูปคำ'),dl,el('h3','','ตัวอย่าง'),ex,el('p','tip','แตะอีกครั้งกลับหน้าแรก'));F.scrollTop=0;
+  const h=$('pack').offsetHeight;if(F.scrollHeight>h)$('pack').style.height=F.scrollHeight+'px'};
 const show=()=>{
   const c=$('card'),done=at>=Q.length;c.classList.add('now');c.classList.remove('f');void c.offsetWidth;
   $('mv').style.cssText='';$('end').hidden=!done;$('mv').inert=done;$('undo').disabled=!hist.length;$('no').disabled=$('yes').disabled=done;
-  if(done)return end();
-  const [w,p,m,n]=W[Q[at]],a=[],b=[];
+  if(done){$('pack').style.height='';return end()}
+  const [w,p,m]=W[Q[at]],a=[];
   a.push(dir?mean(m):word(w),el('p','p',pos(p)),el('p','tip','แตะเพื่อดูคำตอบ'));
-  b.push(...(dir?[word(w),mean(m)]:[el('p','en s',w),mean(m)]),el('p','p',pos(p)));
-  if(n)b.push(el('p','n','ใน PDF เขียนว่า “'+n+'”'));
-  $('fa').replaceChildren(...a);$('fb').replaceChildren(...b);
+  $('fa').replaceChildren(...a);back(Q[at]);
   $('at').textContent='คำที่ '+(at+1).toLocaleString('en-US')+' จาก '+Q.length.toLocaleString('en-US');sayBtn();
   requestAnimationFrame(()=>c.classList.remove('now'))};
 const end=()=>{
@@ -338,7 +359,9 @@ const end=()=>{
   const d=el('div');d.append(...bs);
   e.replaceChildren(el('h2','',n?'จบรอบนี้แล้ว':nm+' จำได้ครบแล้ว'),...(n?[el('p','','จำได้ '+round.y+' คำ ยังไม่ได้ '+miss.length+' คำ')]:[]),d)};
 
-const flip=()=>{if(at<Q.length){$('card').classList.toggle('f');sayBtn()}};
+// แตะ 1 = คำตอบ, แตะ 2 = synonym + รูปคำ, แตะ 3 = กลับหน้าแรก
+const flip=()=>{if(at>=Q.length)return;const c=$('card');
+  if(!c.classList.contains('f')){back(Q[at]);c.classList.add('f')}else if(X&&!more)detail(Q[at]);else{c.classList.remove('f');$('pack').style.height='';if(!X)loadX()}sayBtn()};
 const rate=v=>{if(at>=Q.length)return;const i=Q[at];hist.push([i,st[i]]);v===2?round.y++:round.miss.push(i);mark(i,v);at++;show();list()};
 const undo=()=>{const h=hist.pop();if(!h)return;at--;st[h[0]]===2?round.y--:round.miss.pop();mark(h[0],h[1]);show();list()};
 const synth=window.speechSynthesis;
@@ -356,7 +379,7 @@ $('dir').onclick=()=>{dir=1-dir;keep();press();show()};
 $('shuf').onclick=()=>{shuf=1-shuf;keep();press();deal()};
 $('hide').onclick=()=>{hide=1-hide;keep();press();deal()};
 addEventListener('keydown',e=>{if(e.target.matches('input')||e.metaKey||e.ctrlKey||e.altKey||!W.length)return;
-  if(mode!=='c'){if(mode==='q'&&G&&!$('run').hidden&&/^[1-4]$/.test(e.key)){const b=$('ops').children[e.key-1];b&&b.click()}return}
+  if(mode!=='c'){if((mode==='q'||mode==='z')&&G&&!$('run').hidden&&/^[1-4]$/.test(e.key)){const b=$('ops').children[e.key-1];b&&b.click()}return}
   if(e.target.matches('button')&&(e.key===' '||e.key==='Enter'))return;
   if(e.key===' '||(e.key==='Enter'&&e.target===card)){e.preventDefault();flip()}
   else if(e.key==='ArrowLeft'){e.preventDefault();rate(1)}else if(e.key==='ArrowRight'){e.preventDefault();rate(2)}else if(e.key.toLowerCase()==='z')undo()});
@@ -378,7 +401,7 @@ $('q').oninput=()=>{lim=100;list()};$('more').onclick=()=>{lim+=100;list()};
 // medals: [min % correct, name, coins per correct answer, ribbon, face, rim]
 const SLOW=.7,FAST=.35,MED=[[100,'เพชร',5,'#3f6fd8','#a8ecfb','#3fa9cf'],[90,'ทอง',3,'#d8343f','#f8cf45','#c48a12'],[80,'เงิน',2,'#4477b8','#dfe4ec','#8f99ab'],[70,'ทองแดง',1,'#2f8f6b','#dd9a62','#9a5a2a']];
 const medal=m=>'<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M14 2h14l8 26-12 6zM46 2H32l-8 26 12 6z" fill="'+m[3]+'"/><path d="M14 2h7l10 28-7 4z" fill="#0002"/><circle cx="30" cy="46" r="21" fill="'+m[5]+'"/><circle cx="30" cy="46" r="17" fill="'+m[4]+'"/><path d="M30 34l3.6 7.6 8.2 1-6 5.8 1.5 8.2L30 52.6l-7.3 4 1.5-8.2-6-5.8 8.2-1z" fill="'+m[5]+'"/><path d="M17 40a15 15 0 0 1 10-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
-for(const m of [...MED].reverse()){const d=el('div');d.innerHTML=medal(m);d.append(el('b','',m[1]),(m[0]===100?'ถูกครบ':m[0]+'% ขึ้นไป'),el('br'),'ข้อละ '+m[2]);$('tiers').append(d)}
+for(const m of [...MED].reverse()){const d=el('div');d.innerHTML=medal(m);d.append(el('b','',m[1]),(m[0]===100?'ถูกครบ':m[0]+'% ขึ้นไป'),el('br'),el('span','',''));$('tiers').append(d)}
 const GK='admgame1',fresh=()=>({u:Math.random().toString(36).slice(2,12),c:0,t:0,g:0,r:0,p:[],i:[],a:'',e:{},nm:'',fr:{},del:{},bio:'',show:[],rl:{},base:{c:0,t:0,g:0},pend:0});
 const num=(x,m)=>Math.min(Math.max(0,Math.round(+x)||0),m||1e9);
 const bestL=(...a)=>{const o={};for(const m of a)for(const k in m||{})if(/^[A-Z]$/.test(k)){const v=num(m[k],100);if(v&&!(o[k]>=v))o[k]=v}return o};
@@ -557,18 +580,20 @@ if(!C){$('frm').hidden=$('forgot').hidden=true;$('why').textContent='ยัง�
 const pool=()=>{const a=W.map((w,i)=>i).filter(inL),h=hide?a.filter(i=>st[i]!==2):a;return h.length?h:a};
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmt=n=>n.toLocaleString('en-US');
-const setup=()=>{if(!W.length)return;const n=pool().length;
-  $('from').textContent='สุ่มจาก'+(L==='*'?'ทุกหมวด':'หมวด '+L)+' '+fmt(n)+' คำ'+(hide&&n<W.filter((w,i)=>inL(i)).length?' (ไม่รวมคำที่จำได้แล้ว)':'')+' โจทย์'+(dir?'ไทย → อังกฤษ':'อังกฤษ → ไทย');
-  for(const [id,k] of [['pn','n'],['ps','s']])for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.v===qz[k]);
-  $('rule').textContent='ต้องตอบถูก 70% ขึ้นไป และเฉลี่ยไม่เกิน '+(qz.s*SLOW).toFixed(1)+' วิต่อข้อ ถ้าเฉลี่ยไม่เกิน '+(qz.s*FAST).toFixed(1)+' วิ ได้เหรียญ ×1.5'+(n<10?' หมวดนี้เหลือไม่ถึง 10 คำ จึงไม่ได้เหรียญ':'');
-  const b=best[Math.min(qz.n,n)+'-'+qz.s];$('best').textContent=b?'สถิติสูงสุดของแบบนี้ '+fmt(b)+' คะแนน':''};
-for(const [id,k,v,u] of [['pn','n',[10,20,30],' ข้อ'],['ps','s',[5,8,12],' วิ']])for(const x of v){const b=el('button','',x+u);b.dataset.v=x;b.onclick=()=>{qz[k]=x;keep();setup()};$(id).append(b)}
+const setup=()=>{if(!W.length)return;const n=pool().length,Z=mode==='z',sec=Z?qz.z:qz.s;
+  $('from').textContent='สุ่มจาก'+(L==='*'?'ทุกหมวด':'หมวด '+L)+' '+fmt(n)+' คำ'+(hide&&n<W.filter((w,i)=>inL(i)).length?' (ไม่รวมคำที่จำได้แล้ว)':'')+(Z?'':' โจทย์'+(dir?'ไทย → อังกฤษ':'อังกฤษ → ไทย'));
+  $('qh').textContent=Z?'เติมคำในประโยค':'ตอบเร็ว';$('pz').hidden=!Z;$('ps').hidden=Z;$('go').disabled=Z&&!X;$('go').textContent=Z&&!X?'กำลังโหลดประโยค…':'เริ่ม';
+  for(const [id,k] of [['pn','n'],['ps','s'],['pz','z']])for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.v===qz[k]);
+  $('rule').textContent='ต้องตอบถูก 70% ขึ้นไป และเฉลี่ยไม่เกิน '+(sec*SLOW).toFixed(1)+' วิต่อข้อ ถ้าเฉลี่ยไม่เกิน '+(sec*FAST).toFixed(1)+' วิ ได้เหรียญ ×1.5'+(Z?' ให้มากกว่าตอบเร็ว 2 เท่า':'')+(n<10?' หมวดนี้เหลือไม่ถึง 10 คำ จึงไม่ได้เหรียญ':'');
+  [...$('tiers').children].forEach((d,k)=>d.lastElementChild.textContent='ข้อละ '+([...MED].reverse()[k][2])*(Z?2:1));
+  const b=best[(Z?'z':'')+Math.min(qz.n,n)+'-'+sec];$('best').textContent=b?'สถิติสูงสุดของแบบนี้ '+fmt(b)+' คะแนน':''};
+for(const [id,k,v,u] of [['pn','n',[10,20,30],' ข้อ'],['ps','s',[5,8,12],' วิ'],['pz','z',[15,25,40],' วิ']])for(const x of v){const b=el('button','',x+u);b.dataset.v=x;b.onclick=()=>{qz[k]=x;keep();setup()};$(id).append(b)}
 const view=v=>{for(const x of ['set','run','res'])$(x).hidden=x!==v;document.body.classList.toggle('play',v==='run')};
 const stop=()=>{if(G){cancelAnimationFrame(G.raf);clearTimeout(G.t);G=null}};
-const TABS={c:['mc','cards'],q:['mq','quiz'],p:['mp','pets'],g:['mg','gacha'],f:['mf','pals']};
-const setMode=(m,quiet)=>{mode=m;stop();view('set');document.body.dataset.mode=m;$('shuf').hidden=m==='q';
-  for(const k in TABS){$(TABS[k][0]).setAttribute('aria-pressed',k===m);$(TABS[k][1]).hidden=k!==m}
-  keep();setup();if(m==='p'){tryOn=null;drawPets()}if(m==='f')drawPals();if(m==='g')drawG();if(!quiet&&m==='c')deal()};
+const TABS={c:['mc','cards'],q:['mq','quiz'],z:['mz','quiz'],p:['mp','pets'],g:['mg','gacha'],f:['mf','pals']};
+const setMode=(m,quiet)=>{mode=m;stop();view('set');document.body.dataset.mode=m;$('shuf').hidden=m==='q'||m==='z';$('dir').hidden=m==='z';
+  for(const k in TABS){$(TABS[k][0]).setAttribute('aria-pressed',k===m);$(TABS[k][1]).hidden=TABS[k][1]!==TABS[m][1]}
+  keep();setup();if(m==='p'){tryOn=null;drawPets()}if(m==='f')drawPals();if(m==='g')drawG();if(m==='z')loadX().then(v=>{if(!v&&mode==='z')$('go').textContent='โหลดประโยคไม่ได้ ต่อเน็ตแล้วกดแท็บเติมคำใหม่'});if(!quiet&&m==='c')deal()};
 for(const k in TABS)$(TABS[k][0]).onclick=()=>setMode(k);
 // meanings that overlap would make two choices right
 const toks=i=>W[i][2].replace(/\([^)]*\)/g,'').split(',').map(x=>x.trim().replace(/^(การ|ความ|ทำให้|ซึ่ง|ที่|น่า|มี|เป็น|อย่าง|โดย)/,'')).filter(Boolean);
@@ -578,12 +603,16 @@ const choices=i=>{const ini=k=>W[k][0][0].toUpperCase(),p=W[i][1].split(',')[0],
   const add=(from,ok,max)=>{for(const j of from){if(out.length>=max)return;if(!out.includes(j)&&ok(j)&&!out.some(k=>clash(k,j)))out.push(j)}};
   add(near,j=>W[j][1].split(',')[0]===p,4);add(near,()=>1,4);if(out.length<3)add(all,j=>W[j][1].split(',')[0]===p,4);
   return mix(out)};
-const begin=()=>{stop();const q=mix(pool()).slice(0,qz.n);G={q,at:0,pts:0,ok:0,run:0,top:0,ms:0,miss:[],s:qz.s,L};view('run');scrollTo(0,0);ask()};
-const ask=()=>{const i=G.q[G.at],[w,p,m]=W[i];G.done=0;
+// เติมคำ: ตัวหลอกต้องชนิดเดียวกัน และไม่ใช่คำที่ใส่ช่องเดียวกันแล้วถูกด้วย
+const gaps=i=>{const ini=W[i][0][0].toUpperCase(),p=W[i][1].split(',')[0],out=[i],bad=new Set(X[i][3]),all=mix(W.map((w,j)=>j).filter(j=>j!==i&&W[j][0][0].toUpperCase()===ini&&W[j][0]!==W[i][0]));
+  const add=f=>{for(const j of all)if(out.length<4&&!out.includes(j)&&f(j))out.push(j)};
+  add(j=>W[j][1].split(',')[0]===p&&!bad.has(j)&&!clash(i,j));add(j=>!bad.has(j)&&!clash(i,j)&&!W[j][1].split(',').includes(p));add(j=>!bad.has(j)&&!clash(i,j));add(()=>1);return mix(out)};
+const begin=()=>{stop();const Z=mode==='z';if(Z&&!X)return;const q=mix(pool()).slice(0,qz.n);G={q,at:0,pts:0,ok:0,run:0,top:0,ms:0,miss:[],s:Z?qz.z:qz.s,L,z:Z};view('run');scrollTo(0,0);ask()};
+const ask=()=>{const i=G.q[G.at],[w,p,m]=W[i];G.done=0;$('nx').hidden=true;if(G.z)scrollTo(0,0);
   $('qn').textContent='ข้อ '+(G.at+1)+' / '+G.q.length;$('sc').textContent=fmt(G.pts);
   const f=el('p','',G.run>1?'ถูกติดกัน '+G.run+' ข้อ':'');f.id='fb2';f.setAttribute('aria-live','polite');
-  $('ask').replaceChildren(dir?mean(m):word(w),el('p','p',pos(p)),f);
-  $('ops').className='';$('ops').replaceChildren(...choices(i).map(j=>{const b=el('button',dir?'en':'');b.dataset.j=j;b.append(el('span','',W[j][dir?0:2]));b.onclick=()=>G.done?skip():answer(j);return b}));
+  if(G.z){const c=el('p','en cz');c.append(...fill(i,el('u','','\u00a0')));$('ask').replaceChildren(c,f)}else $('ask').replaceChildren(dir?mean(m):word(w),el('p','p',pos(p)),f);
+  $('ops').className='';$('ops').replaceChildren(...(G.z?gaps:choices)(i).map(j=>{const b=el('button',dir||G.z?'en':'');b.dataset.j=j;b.append(el('span','',G.z?(X[i][2][0]==='_'?cap:String)(low(W[j][0])):W[j][dir?0:2]));b.onclick=()=>G.done?skip():answer(j);return b}));
   G.left=G.s*1000;G.last=performance.now();tick()};
 const tick=()=>{if(!G||G.done)return;const n=performance.now();if(!document.hidden)G.left-=Math.min(n-G.last,250);G.last=n;
   const k=Math.max(0,G.left/(G.s*1000));$('clock').firstElementChild.style.transform='scaleX('+k+')';$('clock').className=k<.3?'hot':'';
@@ -593,14 +622,16 @@ const answer=j=>{if(!G||G.done)return;G.done=1;G.hit=performance.now();cancelAni
   else{G.run=0;G.miss.push(i);mark(i,1);f.textContent=j<0?'หมดเวลา':'ผิด';f.className='bad'}
   $('sc').textContent=fmt(G.pts);$('ops').className='done';
   for(const b of $('ops').children){const x=+b.dataset.j;if(x===i){b.classList.add('ok');b.append(el('small','','คำตอบ'))}else if(x===j){b.classList.add('no');b.append(el('small','','ที่เลือก'))}}
-  G.t=setTimeout(next,good?650:2200)};
-const skip=()=>{if(G&&G.done&&performance.now()-G.hit>350)next()};$('ask').onclick=skip;
+  if(G.z){for(const b of $('ops').children){const x=+b.dataset.j,s=b.querySelector('small');if(s)s.remove();b.append(el('small','mth',W[x][2]))}
+    const c=$('ask').querySelector('.cz');c.replaceChildren(...fill(i));$('ask').insertBefore(el('p','sy en','= '+X[i][0].join(', ')),f);if(!good){$('nx').hidden=false;$('nx').textContent=G.at+1<G.q.length?'ข้อต่อไป':'ดูคะแนน';return}}
+  G.t=setTimeout(next,G.z?2600:good?650:2200)};
+const skip=()=>{if(G&&G.done&&performance.now()-G.hit>350)next()};$('ask').onclick=$('nx').onclick=skip;
 const next=()=>{if(!G||!G.done)return;clearTimeout(G.t);G.at++;G.at<G.q.length?ask():finish()};
-const finish=()=>{const g=G,n=g.q.length,key=n+'-'+g.s,old=best[key]||0,rec=g.pts>old;stop();
+const finish=()=>{const g=G,n=g.q.length,key=(g.z?'z':'')+n+'-'+g.s,old=best[key]||0,rec=g.pts>old;stop();
   if(rec){best[key]=g.pts;bdirty=1;keep();save&&save()}
-  const pct=Math.floor(g.ok/n*100),slow=g.ms/n/(g.s*1000),m=MED.find(x=>pct>=x[0]),fast=slow<=FAST,win=m&&slow<=SLOW&&n>=10?Math.round(g.ok*m[2]*(fast?1.5:1)):0;
-  E.t+=g.pts;E.g++;const score=Math.round(g.pts/n/2),lt=g.L==='*'?'':g.L,full=W.filter(w=>w[0][0].toUpperCase()===lt).length,cnt=lt&&n>=Math.min(10,full),was=E.rl[lt]||0;
-  if(n>=10)E.r=Math.max(E.r,score);if(cnt)E.rl=bestL(E.rl,{[lt]:score});E.c+=win;touch();
+  const pct=Math.floor(g.ok/n*100),slow=g.ms/n/(g.s*1000),m=MED.find(x=>pct>=x[0]),fast=slow<=FAST,win=m&&slow<=SLOW&&n>=10?Math.round(g.ok*m[2]*(fast?1.5:1)*(g.z?2:1)):0;
+  E.t+=g.pts;E.g++;const score=Math.round(g.pts/n/2),lt=g.z||g.L==='*'?'':g.L,full=W.filter(w=>w[0][0].toUpperCase()===lt).length,cnt=lt&&n>=Math.min(10,full),was=E.rl[lt]||0;
+  if(n>=10&&!g.z)E.r=Math.max(E.r,score);if(cnt)E.rl=bestL(E.rl,{[lt]:score});E.c+=win;touch();
   const wb=el('div','won'),wt=el('div');
   if(win){wb.innerHTML=medal(m);wt.append(el('b','','เหรียญ'+m[1]+' +'+fmt(win)),'ถูก '+pct+'%'+(fast?' และเร็วมาก ได้ ×1.5':'')+' มีทั้งหมด '+fmt(E.c)+' เหรียญ')}
   else wt.append(el('b','','รอบนี้ยังไม่ได้เหรียญ'),n<10?'ต้องเล่นอย่างน้อย 10 ข้อ':!m?'ถูก '+pct+'% ต้องได้ 70% ขึ้นไป':'ถูก '+pct+'% แล้ว แต่เฉลี่ยต้องไม่เกิน '+(g.s*SLOW).toFixed(1)+' วิต่อข้อ');
@@ -639,7 +670,7 @@ const sync=async()=>{
   if(ok){okStat();save()}else{stat('โหลดข้อมูลไม่ได้ จะลองใหม่เอง');save()}};
 
 fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{W=j;st=W.map((w,i)=>st[i]||0);
-  if(L!=='*'&&!letters().includes(L))L='A';tabs();setMode(mode,1);press();stats();deal();$('go').disabled=false;
+  if(L!=='*'&&!letters().includes(L))L='A';tabs();setMode(mode,1);press();stats();deal();setup();loadX();
   if(C)C.onUser(u=>signed(u))}).catch(()=>{$('load').textContent='โหลดคำศัพท์ไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง'});
 }
 </script></body></html>
