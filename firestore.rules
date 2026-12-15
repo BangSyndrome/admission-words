@@ -85,20 +85,21 @@ service cloud.firestore {
         && request.resource.data.b >= 0 && request.resource.data.b <= request.time.toMillis() + 700000;
       allow delete: if mine(uid);
     }
-    // ระเบิดและดินสอสีที่ส่งถึง {to}: ส่งได้เฉพาะเพื่อน คนละหนึ่งอันต่อชนิด r = ผลที่เครื่องคนโดนตอบกลับ
+    // ไอเทมที่ส่งถึง {to} (k = ชนิด, x = รายละเอียดสั้นๆ): ส่งได้เฉพาะเพื่อน คนละหนึ่งอันต่อชนิด r = ผลที่เครื่องคนโดนตอบกลับ
     match /fx/{to}/in/{id} {
       allow read: if mine(to) || (signedIn() && resource.data.f == request.auth.uid);
       allow create: if signedIn() && hit(request.resource.data, to, id);
       allow update: if signedIn() && (
-        (mine(to) && resource.data.r == '' && request.resource.data.r in ['hit', 'dodge', 'back']
+        (mine(to) && resource.data.r == '' && request.resource.data.r is string && request.resource.data.r.matches('^[a-z]{2,8}$')
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['r']))
         || (hit(request.resource.data, to, id) && request.time > resource.data.at
           + duration.value(resource.data.k == 'bomb' && resource.data.r == 'hit' ? 600 : 60, 's')));
       allow delete: if mine(to) || (signedIn() && resource.data.f == request.auth.uid && resource.data.r == '');
     }
     function hit(d, to, id) {
-      return d.keys().hasOnly(['f', 'k', 'at', 'r', 'bk']) && d.f == request.auth.uid && d.f != to
-        && d.k in ['bomb', 'ink'] && id == d.f + '_' + d.k && d.r == '' && d.bk is bool && d.at == request.time
+      return d.keys().hasOnly(['f', 'k', 'at', 'r', 'bk', 'x']) && d.f == request.auth.uid && d.f != to
+        && d.k is string && d.k.matches('^[a-z]{2,8}$')
+        && d.get('x', '') is string && d.get('x', '').size() <= 12 && id == d.f + '_' + d.k && d.r == '' && d.bk is bool && d.at == request.time
         && exists(/databases/$(database)/documents/friends/$(pair(d.f, to)));
     }
 
