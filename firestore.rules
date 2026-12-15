@@ -76,6 +76,32 @@ service cloud.firestore {
         && d.a is string && d.a.size() <= 12 && d.e is map && d.e.size() <= 7;
     }
 
+    // ใครเปิดแอปอยู่: at = เวลาล่าสุดที่เปิดหน้าจอ, b = โดนระเบิดถึงเมื่อไหร่ (มิลลิวินาที) เพื่อนอ่านได้
+    match /on/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid
+        || exists(/databases/$(database)/documents/friends/$(pair(request.auth.uid, uid))));
+      allow create, update: if mine(uid) && request.resource.data.keys().hasOnly(['at', 'b'])
+        && request.resource.data.at == request.time && request.resource.data.b is int
+        && request.resource.data.b >= 0 && request.resource.data.b <= request.time.toMillis() + 700000;
+      allow delete: if mine(uid);
+    }
+    // ระเบิดและดินสอสีที่ส่งถึง {to}: ส่งได้เฉพาะเพื่อน คนละหนึ่งอันต่อชนิด r = ผลที่เครื่องคนโดนตอบกลับ
+    match /fx/{to}/in/{id} {
+      allow read: if mine(to) || (signedIn() && resource.data.f == request.auth.uid);
+      allow create: if signedIn() && hit(request.resource.data, to, id);
+      allow update: if signedIn() && (
+        (mine(to) && resource.data.r == '' && request.resource.data.r in ['hit', 'dodge', 'back']
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['r']))
+        || (hit(request.resource.data, to, id) && request.time > resource.data.at
+          + duration.value(resource.data.k == 'bomb' && resource.data.r == 'hit' ? 600 : 60, 's')));
+      allow delete: if mine(to) || (signedIn() && resource.data.f == request.auth.uid && resource.data.r == '');
+    }
+    function hit(d, to, id) {
+      return d.keys().hasOnly(['f', 'k', 'at', 'r', 'bk']) && d.f == request.auth.uid && d.f != to
+        && d.k in ['bomb', 'ink'] && id == d.f + '_' + d.k && d.r == '' && d.bk is bool && d.at == request.time
+        && exists(/databases/$(database)/documents/friends/$(pair(d.f, to)));
+    }
+
     // แข่งสด: ดูได้เฉพาะสองคนในห้อง คนถูกท้าค้นหาคำท้าที่ส่งถึงตัวเองได้
     match /matches/{id} {
       allow get: if signedIn() && (request.auth.uid == resource.data.h || request.auth.uid == resource.data.g);
@@ -83,22 +109,24 @@ service cloud.firestore {
       allow create: if signedIn() && newMatch(request.resource.data);
       allow update: if signedIn() && step(resource.data, request.resource.data, request.auth.uid);
     }
-    // ท้าได้เฉพาะเพื่อน เดิมพันไม่เกิน 10,000
+    // ท้าได้เฉพาะเพื่อน เดิมพันไม่เกิน 10,000  sl = ตั๋วขโมย (% ของเหรียญคนถูกท้า) lt = เหรียญที่คนถูกท้าต้องปกป้อง
     function newMatch(d) {
-      return d.keys().hasOnly(['h', 'g', 'to', 'st', 'md', 'l', 'q', 'o', 'bet', 'rh', 'rg', 's', 'log', 'fo', 'up'])
+      return d.keys().hasOnly(['h', 'g', 'to', 'st', 'md', 'l', 'q', 'o', 'bet', 'rh', 'rg', 's', 'log', 'fo', 'up', 'sl'])
         && d.h == request.auth.uid && d.g is string && d.g != d.h && d.to == d.g
         && exists(/databases/$(database)/documents/friends/$(pair(d.h, d.g)))
         && d.st == 'wait' && d.md in ['q', 'z'] && d.l is string && d.l.size() <= 1
         && d.q is list && d.q.size() == 15 && d.o is list && d.o.size() == 60
         && d.bet is int && num(d.bet, 10000) && num(d.rh, 1000000) && d.rg == 0 && d.s == 0
-        && d.log is list && d.log.size() == 0 && d.fo == '' && d.up == request.time;
+        && d.log is list && d.log.size() == 0 && d.fo == '' && d.up == request.time
+        && d.get('sl', 0) in [0, 10, 15] && (d.get('sl', 0) == 0 || d.bet == 0);
     }
     // ลำดับห้อง: wait -> ready (คนถูกท้ารับ) -> play (คนท้าเริ่ม) -> done หรือ no (ยกเลิก)
     function step(a, b, me) {
       let ch = b.diff(a).affectedKeys();
       let r = me == a.h ? 'h' : (me == a.g ? 'g' : '');
       return r != '' && b.up == request.time && (
-        (r == 'g' && a.st == 'wait' && b.st == 'ready' && b.to == '' && num(b.rg, 1000000) && ch.hasOnly(['st', 'to', 'rg', 'up']))
+        (r == 'g' && a.st == 'wait' && b.st == 'ready' && b.to == '' && num(b.rg, 1000000) && ch.hasOnly(['st', 'to', 'rg', 'lt', 'up'])
+          && num(b.get('lt', 0), 1000000000) && (b.get('lt', 0) == 0 || a.get('sl', 0) > 0))
         || (a.st in ['wait', 'ready'] && b.st == 'no' && b.to == '' && ch.hasOnly(['st', 'to', 'up']))
         || (r == 'h' && a.st == 'ready' && b.st == 'play' && b.s is int && num(b.s, 60) && ch.hasOnly(['st', 's', 'up']))
         || (a.st == 'play' && ch.hasOnly(['log', 'up']) && reply(a, b, r))
