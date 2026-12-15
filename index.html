@@ -266,7 +266,7 @@ dialog::backdrop{background:#0b0c1fcc}
 <div class="pane" id="me"><div class="th" id="mpic"></div><div><h2 id="mnm"></h2><p id="mbio"></p><button id="mopen">แก้โปรไฟล์และตู้โชว์</button></div></div>
 <div class="pane" id="pDuel" hidden><h2>แข่งสดกับเพื่อน</h2><div id="myrk"></div><p id="dmsg" aria-live="polite"></p><button class="big" id="dgo">ท้าเพื่อนแข่ง</button>
 <details><summary>แรงค์คิดยังไง</summary><div class="tbl"><table><thead><tr><th>แรงค์</th><th>แต้มขั้นต่ำ</th><th>ชนะ</th><th>แพ้</th><th>เวลาต่อข้อ</th></tr></thead><tbody id="rkt"></tbody></table></div><p class="p">ยิ่งสูงยิ่งได้แต้มน้อยลง เสียมากขึ้น และมีเวลาตอบสั้นลง ชนะคนที่แรงค์สูงกว่าได้แต้มเพิ่ม แพ้คนที่แรงค์ต่ำกว่าเสียหนักขึ้น เสมอไม่ได้ไม่เสีย</p></details></div>
-<div class="pane"><h2>อันดับ</h2><div class="seg" id="sortby" role="group" aria-label="เรียงตาม"></div><div id="byl" role="group" aria-label="เลือกหมวดของรอบดีที่สุด" hidden></div><ol id="board"></ol></div>
+<div class="pane"><h2>อันดับ</h2><div class="seg" id="sortby" role="group" aria-label="เรียงตาม"></div><div id="byl" role="group" aria-label="เลือกหมวดของรอบดีที่สุด" hidden></div><p class="p" id="wkn" style="font-size:14px;margin:8px 0 4px"></p><ol id="board"></ol></div>
 <div class="pane" id="pAcc"><h2>บัญชี</h2>
 <div id="out"><p class="p" id="why" style="margin-top:6px">ล็อกอินเพื่อให้เหรียญ คะแนน และสัตว์เลี้ยงตามไปทุกเครื่อง และแข่งกับเพื่อนแบบสด</p>
 <form id="frm"><label for="em">อีเมล</label><input id="em" type="email" autocomplete="email" required><label for="pw">รหัสผ่าน (6 ตัวขึ้นไป)</label><input id="pw" type="password" autocomplete="current-password" minlength="6" required>
@@ -452,16 +452,20 @@ $('q').oninput=()=>{lim=100;list()};$('more').onclick=()=>{lim+=100;list()};
 const SLOW=.7,FAST=.35,MED=[[100,'เพชร',5,'#3f6fd8','#a8ecfb','#3fa9cf'],[90,'ทอง',3,'#d8343f','#f8cf45','#c48a12'],[80,'เงิน',2,'#4477b8','#dfe4ec','#8f99ab'],[70,'ทองแดง',1,'#2f8f6b','#dd9a62','#9a5a2a']];
 const medal=m=>'<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M14 2h14l8 26-12 6zM46 2H32l-8 26 12 6z" fill="'+m[3]+'"/><path d="M14 2h7l10 28-7 4z" fill="#0002"/><circle cx="30" cy="46" r="21" fill="'+m[5]+'"/><circle cx="30" cy="46" r="17" fill="'+m[4]+'"/><path d="M30 34l3.6 7.6 8.2 1-6 5.8 1.5 8.2L30 52.6l-7.3 4 1.5-8.2-6-5.8 8.2-1z" fill="'+m[5]+'"/><path d="M17 40a15 15 0 0 1 10-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
 for(const m of [...MED].reverse()){const d=el('div');d.innerHTML=medal(m);d.append(el('b','',m[1]),(m[0]===100?'ถูกครบ':m[0]+'% ขึ้นไป'),el('br'),el('span','',''));$('tiers').append(d)}
-const GK='admgame1',fresh=()=>({u:Math.random().toString(36).slice(2,12),c:0,t:0,g:0,r:0,p:[],i:[],a:'',e:{},nm:'',fr:{},del:{},bio:'',show:[],rl:{},kp:0,kw:0,kl:0,mt:{},md:[],vr:0,xd:0,rd:{},base:{c:0,t:0,g:0},pend:0});
-const ADD=['c','t','g','kp','kw','kl','xd'],baseOf=o=>Object.fromEntries(ADD.map(k=>[k,num(o[k])]));
+const GK='admgame1',fresh=()=>({u:Math.random().toString(36).slice(2,12),c:0,t:0,g:0,r:0,p:[],i:[],a:'',e:{},nm:'',fr:{},del:{},bio:'',show:[],rl:{},kp:0,kw:0,kl:0,mt:{},md:[],vr:0,xd:0,rd:{},tw:0,wk:0,base:{c:0,t:0,g:0},pend:0});
+const ADD=['c','t','g','kp','kw','kl','xd','tw'],baseOf=o=>Object.fromEntries(ADD.map(k=>[k,num(o[k])]));
+// คะแนนบนบอร์ดเริ่มนับใหม่ทุกวันจันทร์เที่ยงคืนเวลาไทย เหมือนกันทุกเครื่อง: tw = คะแนนสัปดาห์นี้, wk = เลขสัปดาห์, t = คะแนนตลอดมา (ไม่รีเซ็ต)
+const WKMS=6048e5,WKOFF=2592e5+252e5,weekNo=()=>Math.floor((Date.now()+WKOFF)/WKMS),weekLeft=()=>(weekNo()+1)*WKMS-WKOFF-Date.now();
+const roll=o=>{const w=weekNo();if(!(o.wk>=w&&o.wk<=w+1)){o.tw=0;o.wk=w;if(o.base)o.base={...o.base,tw:0}}return o};
 const num=(x,m)=>Math.min(Math.max(0,Math.round(+x)||0),m||1e9);
 const bestL=(...a)=>{const o={};for(const m of a)for(const k in m||{})if(/^[A-Z]$/.test(k)){const v=num(m[k],100);if(v&&!(o[k]>=v))o[k]=v}return o};
-const tidy=o=>{const f=fresh(),x={...f,...JSON.parse(JSON.stringify(o||{}))};x.u=String(x.u||f.u).slice(0,24);for(const k of [...ADD,'r'])x[k]=num(x[k]);x.vr=num(x.vr,9);{const m={};for(const k in x.rd||{})if(/^[a-z]{3,12}$/.test(k))m[k]=num(x.rd[k],99);x.rd=m}x.md=(Array.isArray(x.md)?x.md:[]).filter(k=>/^\w{1,30}$/.test(k)).slice(-40);{const m={};for(const k in x.mt||{})if(/^\w{1,30}$/.test(k)&&!x.md.includes(k))m[k]=num(x.mt[k],10000);x.mt=m}const ids=(...a)=>[...new Set([].concat(...a.map(v=>Array.isArray(v)?v:[])).filter(k=>/^[a-z0-9]{1,12}$/.test(k)))];x.p=ids(x.p,x.pp);x.i=ids(x.i,x.ii);x.show=ids(x.show).filter(k=>PETS[k]&&x.p.includes(k)).slice(0,6);x.bio=String(x.bio||'').slice(0,60);x.rl=bestL(x.rl);if(!x.p.includes(x.a)||!PETS[x.a])x.a=x.p.find(k=>PETS[k])||'';x.nm=String(x.nm||'').slice(0,20);x.base={...f.base,...x.base};return x};
-let E=fresh(),tryOn=null,tab='pet',by='t',saveG=null;
+const tidy=o=>{const f=fresh(),x={...f,...JSON.parse(JSON.stringify(o||{}))};x.u=String(x.u||f.u).slice(0,24);for(const k of [...ADD,'r'])x[k]=num(x[k]);x.vr=num(x.vr,9);{const m={};for(const k in x.rd||{})if(/^[a-z]{3,12}$/.test(k))m[k]=num(x.rd[k],99);x.rd=m}x.md=(Array.isArray(x.md)?x.md:[]).filter(k=>/^\w{1,30}$/.test(k)).slice(-40);{const m={};for(const k in x.mt||{})if(/^\w{1,30}$/.test(k)&&!x.md.includes(k))m[k]=num(x.mt[k],10000);x.mt=m}const ids=(...a)=>[...new Set([].concat(...a.map(v=>Array.isArray(v)?v:[])).filter(k=>/^[a-z0-9]{1,12}$/.test(k)))];x.p=ids(x.p,x.pp);x.i=ids(x.i,x.ii);x.show=ids(x.show).filter(k=>PETS[k]&&x.p.includes(k)).slice(0,6);x.bio=String(x.bio||'').slice(0,60);x.rl=bestL(x.rl);if(!x.p.includes(x.a)||!PETS[x.a])x.a=x.p.find(k=>PETS[k])||'';x.nm=String(x.nm||'').slice(0,20);x.base={...f.base,...x.base};return roll(x)};
+let E=fresh(),tryOn=null,tab='pet',by='tw',saveG=null;
 try{E=tidy(JSON.parse(localStorage.getItem(GK)||'{}'))}catch(e){}
 const keepG=()=>{try{localStorage.setItem(GK,JSON.stringify(E))}catch(e){}$('cn').textContent=E.c.toLocaleString('en-US')};
 const touch=()=>{E.pp=E.p;E.ii=E.i;E.pend=(E.pend||0)+1;keepG();saveG&&saveG()};keepG();
 const merge=(a,b)=>{ // a: this device, b: saved elsewhere
+  a=roll(a);b=roll({...b});if(a.wk<b.wk)a={...a,wk:b.wk,tw:0,base:{...a.base,tw:0}};else if(b.wk<a.wk)b={...b,wk:a.wk,tw:0};
   if(!a.pend)return tidy({...b,syn:1,base:baseOf(b),pend:0});
   const o={...b,...a,u:b.u||a.u,nm:a.syn?a.nm:a.nm||b.nm,a:a.a||b.a,p:[...(b.p||[]),...(b.pp||[]),...a.p],i:[...(b.i||[]),...(b.ii||[]),...a.i],syn:1,bio:a.syn?a.bio:a.bio||b.bio||'',show:a.syn||a.show.length?a.show:b.show,e:{...b.e,...a.e},del:{...b.del,...a.del},im:{...b.im,...a.im},r:Math.max(a.r,b.r||0),vr:Math.max(a.vr,num(b.vr,9)),rd:[b.rd||{},a.rd||{}].reduce((m,x)=>{for(const k in x)m[k]=Math.max(m[k]||0,num(x[k],99));return m},{}),rl:bestL(b.rl,a.rl),fr:{...b.fr},mt:{...b.mt,...a.mt},md:[...new Set([...(b.md||[]),...a.md])]};
   for(const k of ADD)o[k]=Math.max(0,num(b[k])+a[k]-(a.base[k]||0));
@@ -545,22 +549,23 @@ const b64=0,chk=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return
 const un64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
 const known=()=>st.filter(x=>x===2).length;
 const C=window.cloud,UK='admuid';let U=null,LV={},unF=null,lastP='',gok=0;
-const card4=()=>({nm:E.nm,t:E.t,r:E.r,k:known(),g:E.g,a:E.a,e:{...wear(E.a),_l:{...E.rl,rk:[E.kp,E.kw,E.kl,E.vr]}},l:E.rl,vr:E.vr,kp:E.kp,kw:E.kw,kl:E.kl,f:fame(),b:E.bio||'',p:ownP(),s:(E.show||[]).map(i=>({i,e:wear(i)}))});let oldRules=0;
+const card4=()=>({nm:E.nm,t:E.t,r:E.r,k:known(),g:E.g,a:E.a,e:{...wear(E.a),_l:{...E.rl,rk:[E.kp,E.kw,E.kl,E.vr],wk:[roll(E).wk,E.tw]}},l:E.rl,tw:roll(E).tw,vr:E.vr,kp:E.kp,kw:E.kw,kl:E.kl,f:fame(),b:E.bio||'',p:ownP(),s:(E.show||[]).map(i=>({i,e:wear(i)}))});let oldRules=0;
 const eqOf=o=>{const e={};for(const s in SLOT){const k=(o||{})[s];if(ITEMS[k]&&ITEMS[k].s===s)e[s]=k}return e},petsOf=a=>(Array.isArray(a)?a:[]).filter(k=>typeof k==='string'&&PETS[k]);
-const pal=(u,d)=>{d=d||{};const q=((d.e||{})._l||{}).rk||[];return {u,kp:num(q[0],1e6),kw:num(q[1]),kl:num(q[2]),vr:num(q[3],9),nm:String(d.nm||'').slice(0,20),b:String(d.b||'').slice(0,60),t:num(d.t),r:num(d.r,100),k:num(d.k,W.length),g:num(d.g),f:fameOf(d.a,eqOf(d.e)),a:PETS[d.a]?d.a:'',e:eqOf(d.e),l:bestL((d.e||{})._l),p:petsOf(d.p).slice(0,200),s:(Array.isArray(d.s)?d.s:[]).filter(x=>x&&PETS[x.i]).slice(0,6).map(x=>({i:x.i,e:eqOf(x.e)})),at:num(d.at,4e9)}};
-const sendP=async()=>{const {l:_,kp:_1,kw:_2,kl:_3,vr:_4,...d}=card4(),j=JSON.stringify(d);if(!U||!gok||j===lastP)return;const at=Math.floor(Date.now()/1000);
+const pal=(u,d)=>{d=d||{};const q=((d.e||{})._l||{}).rk||[],wq=((d.e||{})._l||{}).wk||[];return {u,tw:wq[0]===weekNo()?num(wq[1]):0,kp:num(q[0],1e6),kw:num(q[1]),kl:num(q[2]),vr:num(q[3],9),nm:String(d.nm||'').slice(0,20),b:String(d.b||'').slice(0,60),t:num(d.t),r:num(d.r,100),k:num(d.k,W.length),g:num(d.g),f:fameOf(d.a,eqOf(d.e)),a:PETS[d.a]?d.a:'',e:eqOf(d.e),l:bestL((d.e||{})._l),p:petsOf(d.p).slice(0,200),s:(Array.isArray(d.s)?d.s:[]).filter(x=>x&&PETS[x.i]).slice(0,6).map(x=>({i:x.i,e:eqOf(x.e)})),at:num(d.at,4e9)}};
+const sendP=async()=>{const {l:_,kp:_1,kw:_2,kl:_3,vr:_4,tw:_5,...d}=card4(),j=JSON.stringify(d);if(!U||!gok||j===lastP)return;const at=Math.floor(Date.now()/1000);
   if(!oldRules)try{await C.setPlayer({...d,at});lastP=j;return}catch(e){if(e.code!=='permission-denied')throw e;oldRules=1}
   const {f,b,p,s,...o}=d;o.e={...o.e};delete o.e.hand;if(Object.keys(o.e).length>6)delete o.e._l;await C.setPlayer({...o,at});lastP=j};
 const okStat=()=>stat(oldRules?'บันทึกขึ้นบัญชีแล้ว แต่เพื่อนยังไม่เห็นคำแนะนำตัวกับตู้โชว์ ต้องวาง Rules ชุดใหม่ใน Firebase':'บันทึกขึ้นบัญชีแล้ว');
 const ago=s=>{if(!s)return 'ยังไม่เคยเล่น';const d=Math.max(0,Date.now()/1000-s);return 'เล่นล่าสุด'+(d<300?'เมื่อกี้':d<3600?' '+Math.floor(d/60)+' นาทีก่อน':d<86400?' '+Math.floor(d/3600)+' ชม.ก่อน':' '+Math.floor(d/86400)+' วันก่อน')};
-const SORT={t:['คะแนน',''],kp:['แรงค์',''],f:['Famous',''],r:['รอบดีสุด','%'],k:['จำได้','']};
+const SORT={tw:['คะแนน',''],kp:['แรงค์',''],f:['Famous',''],r:['รอบดีสุด','%'],k:['จำได้','']};
 let bl='';
 const letL=()=>[...new Set(W.map(w=>w[0][0].toUpperCase()))],val=f=>by==='r'&&bl?f.l[bl]||0:f[by];
 const drawPals=()=>{
+  $('wkn').hidden=by!=='tw';if(by==='tw'){const h=Math.max(1,Math.ceil(weekLeft()/36e5)),d=Math.floor(h/24);$('wkn').textContent='คะแนนสัปดาห์นี้ เริ่มนับใหม่ทุกวันจันทร์ เหลืออีก '+(d?d+' วัน '+(h%24?h%24+' ชม.':''):h+' ชม.')}
   $('byl').hidden=by!=='r';if(W.length&&!$('byl').children.length)$('byl').append(...['',...letL()].map(x=>{const b=el('button',x?'en':'',x||'ทั้งหมด');b.dataset.l=x;b.onclick=()=>{bl=x;drawPals()};return b}));
   for(const b of $('byl').children)b.setAttribute('aria-pressed',b.dataset.l===bl);
   $('sortby').replaceChildren(...Object.keys(SORT).map(k=>{const b=el('button','',SORT[k][0]);b.setAttribute('aria-pressed',by===k);b.onclick=()=>{by=k;drawPals()};return b}));
-  const me={me:1,...card4(),nm:E.nm||'ฉัน'},all=[me,...Object.keys(LV).map(u=>pal(u,LV[u]))].sort((a,b)=>val(b)-val(a)||b.t-a.t);
+  const me={me:1,...card4(),nm:E.nm||'ฉัน'},all=[me,...Object.keys(LV).map(u=>pal(u,LV[u]))].sort((a,b)=>val(b)-val(a)||(by==='tw'?0:b.t-a.t));
   $('board').replaceChildren(...all.map(f=>{const li=el('li',f.me?'me':''),pic=el('div','pic'),n=el('div','nm'),nb=el('button','',f.nm||'เพื่อน'),e=el('div');nb.onclick=pic.onclick=()=>openProf(f);n.append(nb);
     if(f.a&&PETS[f.a])pic.innerHTML=petSvg(f.a,f.e||{});
     nb.append(el('small','',f.me?'เล่นไป '+f.g.toLocaleString('en-US')+' รอบ':ago(f.at)));e.append(el('div','pt',by==='r'&&!val(f)?'–':nf(val(f))+SORT[by][1]));if(by==='kp')nb.lastChild.textContent=rname(f.kp)+' · ชนะ '+f.kw+' แพ้ '+f.kl;
@@ -575,7 +580,7 @@ let PR=null;
 const openProf=f=>{PR=f;const D=$('prof'),me=!!f.me,V=$('pview'),M=$('pmore');$('pedit').hidden=!me;
   $('hsc').innerHTML=bgSvg((f.e||{}).bg||'');$('hpt').innerHTML=f.a?petSvg(f.a,f.e):'';
   const fm=el('div','fam');fm.append(el('b','',nf(f.f)),'Famous ของตัวนี้รวมของที่ใส่');const fs=el('div','facts'),fact=(a,b)=>{const d=el('div');d.append(el('b','',a),b);fs.append(d)};
-  fact(nf(f.t),'คะแนนรวม');fact(f.r+'%','รอบดีที่สุด');fact(nf(f.k),'คำที่จำได้');
+  fact(nf(f.t),'คะแนนตลอดมา');fact(f.r+'%','รอบดีที่สุด');fact(nf(f.k),'คำที่จำได้');
   V.replaceChildren(...(me?[]:[el('h2','',f.nm||'เพื่อน'),...(f.b?[el('p','bio',f.b)]:[])]),fm,rankRow(f.kp,f.kw,f.kl),vRow(f.vr),fs);
   const out=[el('h3','','ตู้โชว์')],sh=f.s.length?f.s:f.a?[{i:f.a,e:f.e}]:[];
   if(sh.length){const g=el('div','show');g.append(...sh.map(x=>{const c=el('div','cell');c.append(thumb(x.i,x.e),el('b','',PETS[x.i].n),chip(PETS[x.i].r));return c}));out.push(g)}else out.push(el('p','p',me?'ยังไม่มีสัตว์เลี้ยง ไปสุ่มหรือซื้อตัวแรกก่อน':'ยังไม่มีสัตว์เลี้ยง'));
@@ -684,7 +689,7 @@ const next=()=>{if(!G||!G.done)return;clearTimeout(G.t);G.at++;G.at<G.q.length?a
 const finish=()=>{const g=G,n=g.q.length,key=(g.z?'z':'')+n+'-'+g.s,old=best[key]||0,rec=g.pts>old;stop();
   if(rec){best[key]=g.pts;bdirty=1;keep();save&&save()}
   const pct=Math.floor(g.ok/n*100),slow=g.ms/n/(g.s*1000),m=MED.find(x=>pct>=x[0]),fast=slow<=FAST,win=m&&slow<=SLOW&&n>=10?Math.round(g.ok*m[2]*(fast?1.5:1)*(g.z?2:1)):0;
-  E.t+=g.pts;E.g++;const score=Math.round(g.pts/n/2),lt=g.z||g.L==='*'?'':g.L,full=W.filter(w=>w[0][0].toUpperCase()===lt).length,cnt=lt&&n>=Math.min(10,full),was=E.rl[lt]||0;
+  roll(E);E.t+=g.pts;E.tw+=g.pts;E.g++;const score=Math.round(g.pts/n/2),lt=g.z||g.L==='*'?'':g.L,full=W.filter(w=>w[0][0].toUpperCase()===lt).length,cnt=lt&&n>=Math.min(10,full),was=E.rl[lt]||0;
   if(n>=10&&!g.z)E.r=Math.max(E.r,score);if(cnt)E.rl=bestL(E.rl,{[lt]:score});E.c+=win;const bk=Math.min(E.xd,g.ok*PAY);E.xd-=bk;touch();
   const wb=el('div','won'),wt=el('div');
   if(win){wb.innerHTML=medal(m);wt.append(el('b','','เหรียญ'+m[1]+' +'+fmt(win)),'ถูก '+pct+'%'+(fast?' และเร็วมาก ได้ ×1.5':'')+' มีทั้งหมด '+fmt(E.c)+' เหรียญ')}
