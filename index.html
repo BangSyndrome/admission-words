@@ -563,8 +563,10 @@ for(const k in TABS)$(TABS[k][0]).onclick=()=>setMode(k);
 // meanings that overlap would make two choices right
 const toks=i=>W[i][2].replace(/\([^)]*\)/g,'').split(',').map(x=>x.trim().replace(/^(การ|ความ|ทำให้|ซึ่ง|ที่|น่า|มี|เป็น|อย่าง|โดย)/,'')).filter(Boolean);
 const clash=(a,b)=>toks(a).some(x=>toks(b).some(y=>x===y||(x.length>2&&y.includes(x))||(y.length>2&&x.includes(y))));
-const choices=i=>{const p=W[i][1].split(',')[0],out=[i],near=mix(W.map((w,j)=>j));
-  for(const same of [1,0])for(const j of near){if(out.length===4)break;if(out.includes(j)||(same&&W[j][1].split(',')[0]!==p))continue;if(out.some(k=>clash(k,j)))continue;out.push(j)}
+// ตัวหลอกมาจากหมวดตัวอักษรเดียวกับโจทย์เท่านั้น เอาชนิดคำเดียวกันก่อน ออกนอกหมวดเฉพาะเมื่อในหมวดมีไม่ถึง 3 ตัวเลือก (ตอนนี้ไม่มีหมวดไหนถึงขั้นนั้น)
+const choices=i=>{const ini=k=>W[k][0][0].toUpperCase(),p=W[i][1].split(',')[0],all=mix(W.map((w,j)=>j)),near=all.filter(j=>ini(j)===ini(i)),out=[i];
+  const add=(from,ok,max)=>{for(const j of from){if(out.length>=max)return;if(!out.includes(j)&&ok(j)&&!out.some(k=>clash(k,j)))out.push(j)}};
+  add(near,j=>W[j][1].split(',')[0]===p,4);add(near,()=>1,4);if(out.length<3)add(all,j=>W[j][1].split(',')[0]===p,4);
   return mix(out)};
 const begin=()=>{stop();const q=mix(pool()).slice(0,qz.n);G={q,at:0,pts:0,ok:0,run:0,top:0,ms:0,miss:[],s:qz.s,L};view('run');scrollTo(0,0);ask()};
 const ask=()=>{const i=G.q[G.at],[w,p,m]=W[i];G.done=0;
