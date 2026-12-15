@@ -37,3 +37,10 @@ Settings > Pages > Deploy from a branch > `main` / `(root)` > Save
 | `firebase-config.js` | ค่าโปรเจกต์ Firebase |
 | `firestore.rules` | กฎความปลอดภัย วางใน Firebase Console |
 | `sw.js` `manifest.webmanifest` `icon-*.png` | ทำให้ติดตั้งและเปิดตอนไม่มีเน็ตได้ |
+
+## แข่งสด
+
+- หนึ่งห้องคือหนึ่งเอกสารใน `matches/` คำตอบต่อท้าย `log` ตามลำดับที่เซิร์ฟเวอร์ได้รับ ทั้งสองเครื่องคิดผลจาก `log` เดียวกัน
+- เดิมพันหักตอนเริ่มแข่ง และคิดผลตอนจบ ถ้าปิดแอปกลางเกม ผลจะคิดให้ตอนเปิดครั้งถัดไป
+- ตารางแรงค์อยู่ที่ `RK` ใน `index.html`
+- แก้ `firestore.rules` แล้วต้องวางใหม่ใน Firebase Console > Firestore Database > Rules > Publish

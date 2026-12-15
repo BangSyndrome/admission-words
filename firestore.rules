@@ -46,5 +46,45 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.uid != request.auth.uid
         && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.uid in request.resource.data.m;
     }
+
+    // แข่งสด: ดูได้เฉพาะสองคนในห้อง คนถูกท้าค้นหาคำท้าที่ส่งถึงตัวเองได้
+    match /matches/{id} {
+      allow get: if signedIn() && (request.auth.uid == resource.data.h || request.auth.uid == resource.data.g);
+      allow list: if signedIn() && resource.data.to == request.auth.uid;
+      allow create: if signedIn() && newMatch(request.resource.data);
+      allow update: if signedIn() && step(resource.data, request.resource.data, request.auth.uid);
+    }
+    // ท้าได้เฉพาะเพื่อน เดิมพันไม่เกิน 10,000
+    function newMatch(d) {
+      return d.keys().hasOnly(['h', 'g', 'to', 'st', 'md', 'l', 'q', 'o', 'bet', 'rh', 'rg', 's', 'log', 'fo', 'up'])
+        && d.h == request.auth.uid && d.g is string && d.g != d.h && d.to == d.g
+        && exists(/databases/$(database)/documents/friends/$(pair(d.h, d.g)))
+        && d.st == 'wait' && d.md in ['q', 'z'] && d.l is string && d.l.size() <= 1
+        && d.q is list && d.q.size() == 15 && d.o is list && d.o.size() == 60
+        && d.bet is int && num(d.bet, 10000) && num(d.rh, 1000000) && d.rg == 0 && d.s == 0
+        && d.log is list && d.log.size() == 0 && d.fo == '' && d.up == request.time;
+    }
+    // ลำดับห้อง: wait -> ready (คนถูกท้ารับ) -> play (คนท้าเริ่ม) -> done หรือ no (ยกเลิก)
+    function step(a, b, me) {
+      let ch = b.diff(a).affectedKeys();
+      let r = me == a.h ? 'h' : (me == a.g ? 'g' : '');
+      return r != '' && b.up == request.time && (
+        (r == 'g' && a.st == 'wait' && b.st == 'ready' && b.to == '' && num(b.rg, 1000000) && ch.hasOnly(['st', 'to', 'rg', 'up']))
+        || (a.st in ['wait', 'ready'] && b.st == 'no' && b.to == '' && ch.hasOnly(['st', 'to', 'up']))
+        || (r == 'h' && a.st == 'ready' && b.st == 'play' && b.s is int && num(b.s, 60) && ch.hasOnly(['st', 's', 'up']))
+        || (a.st == 'play' && ch.hasOnly(['log', 'up']) && reply(a, b, r))
+        || (a.st == 'play' && b.st == 'done' && ch.hasOnly(['st', 'fo', 'up']) && leave(a, b, r)));
+    }
+    // ตอบได้ข้อละครั้ง ในชื่อตัวเองเท่านั้น เซิร์ฟเวอร์เรียงลำดับว่าใครมาก่อน
+    function reply(a, b, r) {
+      let n = a.log.size();
+      let e = b.log[n];
+      return b.log.size() == n + 1 && b.log.hasAll(a.log) && e.matches('^[a-o]' + r + '[0-3x]$')
+        && !a.log.hasAny([e[0:2] + '0', e[0:2] + '1', e[0:2] + '2', e[0:2] + '3', e[0:2] + 'x']);
+    }
+    // ยอมแพ้ได้ทุกเมื่อ ส่วนจะบอกว่าอีกฝ่ายหลุดได้ ต้องเงียบนานเกินเวลาต่อข้อ + 12 วินาที
+    function leave(a, b, r) {
+      return b.fo == r || (b.fo in ['h', 'g', 'x'] && request.time > a.up + duration.value(a.s + 12, 's'));
+    }
   }
 }
