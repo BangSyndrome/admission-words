@@ -15,11 +15,15 @@ service cloud.firestore {
       allow get: if signedIn() && (request.auth.uid == uid
         || exists(/databases/$(database)/documents/friends/$(pair(request.auth.uid, uid))));
       allow create, update: if signedIn() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['nm', 't', 'r', 'k', 'g', 'a', 'e', 'at', 'code'])
+        && request.resource.data.keys().hasOnly(['nm', 't', 'r', 'k', 'g', 'a', 'e', 'at', 'code', 'f', 'b', 'p', 's'])
         && request.resource.data.nm is string && request.resource.data.nm.size() <= 20
         && num(request.resource.data.t, 1000000000) && num(request.resource.data.r, 100)
         && num(request.resource.data.k, 1855) && num(request.resource.data.g, 1000000000)
-        && request.resource.data.e is map && request.resource.data.e.size() <= 6;
+        && request.resource.data.e is map && request.resource.data.e.size() <= 8
+        && num(request.resource.data.get('f', 0), 1000000000)
+        && request.resource.data.get('b', '') is string && request.resource.data.get('b', '').size() <= 60
+        && request.resource.data.get('p', []) is list && request.resource.data.get('p', []).size() <= 200
+        && request.resource.data.get('s', []) is list && request.resource.data.get('s', []).size() <= 6;
     }
 
     // โค้ดเพื่อน 6 ตัว: ต้องรู้โค้ดถึงจะเปิดดูได้ ไล่ดูทั้งหมดไม่ได้

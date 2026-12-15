@@ -32,7 +32,7 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 .two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lnk{text-decoration:underline;text-underline-offset:3px;padding:0}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-radius:12px;background:var(--hl);padding:3px}
 .seg button{border-radius:9px;font-weight:600;padding:0 2px;font-size:15px}
-[data-mode=p] .abc,[data-mode=p] .opt,[data-mode=p] .list,[data-mode=f] .abc,[data-mode=f] .opt,[data-mode=f] .list{display:none}.seg button[aria-pressed=true]{background:var(--card)}
+[data-mode=p] .abc,[data-mode=p] .opt,[data-mode=p] .list,[data-mode=f] .abc,[data-mode=f] .opt,[data-mode=f] .list,[data-mode=g] .abc,[data-mode=g] .opt,[data-mode=g] .list{display:none}.seg button[aria-pressed=true]{background:var(--card)}
 .play #modes,.play .abc,.play .opt,.play .list,.play header{display:none}
 .abc{display:flex;gap:4px;overflow-x:auto;padding:12px 16px 8px;max-width:760px;margin:auto;scrollbar-width:none}
 .abc::-webkit-scrollbar{display:none}
@@ -45,7 +45,7 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 .opt button[aria-pressed=true]{background:var(--card);border-color:var(--card);font-weight:500}
 </style>
 <header class="in"><h1 class="en">Admission Words</h1><p id="tot"><span class="coin" id="hc"><i></i><b id="cn">0</b> เหรียญ</span><br>จำได้ <span id="kn">0</span> / 1,855 คำ</p></header>
-<div class="in" id="modes"><div class="seg" role="group" aria-label="โหมด"><button id="mc" aria-pressed="true">การ์ด</button><button id="mq" aria-pressed="false">ตอบเร็ว</button><button id="mp" aria-pressed="false">สัตว์เลี้ยง</button><button id="mf" aria-pressed="false">เพื่อน</button></div></div>
+<div class="in" id="modes"><div class="seg" role="group" aria-label="โหมด"><button id="mc" aria-pressed="true">การ์ด</button><button id="mq" aria-pressed="false">ตอบเร็ว</button><button id="mp" aria-pressed="false">สัตว์</button><button id="mg" aria-pressed="false">ตู้สุ่ม</button><button id="mf" aria-pressed="false">เพื่อน</button></div></div>
 <div class="in" id="warn" hidden><button>ยังไม่ได้ล็อกอิน เหรียญอยู่แค่ในเครื่องนี้ แตะเพื่อล็อกอิน</button></div>
 <nav class="abc" id="abc" aria-label="เลือกหมวดตัวอักษร"></nav>
 <div class="in opt">
@@ -157,18 +157,58 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 #slots{display:flex;gap:6px;overflow-x:auto;margin:14px -16px 10px;padding-inline:16px;scrollbar-width:none}
 #slots button{flex:none;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);font-size:15px}
 #slots button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
-#shop button{background:var(--card);border-radius:12px;padding:8px 6px 10px;font-size:14px;line-height:1.35;border:2.5px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
-#shop button[aria-pressed=true]{border-color:var(--ink)}
-#shop svg{width:100%;height:88px;display:block}#shop .th{width:100%;background:light-dark(#dfe2fd,#8f97d8);border-radius:8px;padding:4px}#shop .sc{width:100%;height:88px;border-radius:7px;overflow:hidden}
-#shop b{font-weight:600;font-size:15px;margin-top:4px}#shop small{font-size:13px;color:var(--soft)}#shop .coin{font-weight:600}#shop .own{color:var(--red);font-weight:600}
+.rc{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:600;color:#fff;background:#66708f;line-height:1.5}
+.r1{background:#23804d}.r2{background:#2763cf}.r3{background:#8a2bd0}.r4{background:linear-gradient(95deg,#a8600a,#c4207a 55%,#4a35d8)}
+.fil{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.fil button{border-radius:22px;border:1.5px solid var(--line);padding:0 14px}.fil button[aria-pressed=true]{background:var(--card);border-color:var(--card);font-weight:600}
+#shop h3{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500;margin:16px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.grid button,.cell{background:var(--card);border-radius:12px;padding:7px 6px 9px;font-size:14px;line-height:1.35;border:2.5px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center}
+.grid button[aria-pressed=true]{border-color:var(--ink)}
+.th{width:100%;height:96px;background:light-dark(#dfe2fd,#8f97d8);border-radius:8px;overflow:hidden}.th svg{width:100%;height:100%;display:block}
+.t1{background:#cdebd8}.t2{background:#cfe0ff}.t3{background:#e6d0fb}.t4{background:linear-gradient(140deg,#ffe7b0,#ffc9e6 50%,#cfd0ff)}
+.grid b,.cell b{font-weight:600;font-size:15px;margin-top:4px}.grid small,.cell small{font-size:13px;color:var(--soft)}.grid .coin{font-weight:600}.grid .own{color:var(--red);font-weight:600}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes twk{50%{opacity:.25}}
+#stage .ray,#prof .hero .ray,#roll .one .ray{animation:spin 40s linear infinite;transform-origin:100px 104px}.ray2{animation:spin 90s linear infinite;transform-origin:200px 60px}
+#stage .tw,#prof .hero .tw,#roll .one .tw{animation:twk 2.2s ease-in-out infinite}#stage .tw:nth-child(2n),#prof .hero .tw:nth-child(2n){animation-delay:-1.1s}
 </style>
 <main class="in" id="pets" hidden>
 <div id="stage"><div id="scene"></div><div id="pet"></div><span id="tag"></span></div>
 <div class="deal"><div><h2 id="dn"></h2><p id="dd" aria-live="polite"></p></div><button id="buy"></button></div>
 <div id="slots" role="group" aria-label="หมวดในร้าน"></div>
+<div class="fil"><span id="have"></span><button id="mine" aria-pressed="false">เฉพาะที่มี</button></div>
 <div id="shop"></div>
 </main>
+
+<style>
+#gacha{padding-top:18px;padding-bottom:40px}
+.mach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mach article{background:var(--card);border-radius:14px;padding:12px 10px 14px;text-align:center}
+.mach svg{width:100%;height:clamp(190px,30svh,270px);display:block}
+.mach h2{font-size:18px;font-weight:600;margin:6px 0 2px}.mach p{font-size:14px;color:var(--soft)}
+.mach button{width:100%;min-height:50px;border-radius:12px;margin-top:8px;font-weight:600;background:var(--ink);color:var(--card);padding:0 6px}
+.mach button+button{background:none;color:var(--ink);border:1.5px solid var(--line)}
+#gmsg{min-height:26px;margin-top:10px;font-weight:600;color:var(--red);text-align:center}
+#rates{list-style:none;margin:10px 0 0;padding:0}#rates li{display:grid;grid-template-columns:108px 74px minmax(0,1fr);gap:8px;align-items:center;border-top:1px solid var(--line);padding:9px 0;font-size:15px}
+#rates li:first-child{border:0}#rates b{font-weight:600;font-variant-numeric:tabular-nums}
+dialog{border:0;padding:0;width:min(560px,100vw);max-width:100vw;max-height:100dvh;margin:auto;border-radius:18px;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#0b0c1fcc}
+#roll{background:var(--bg);text-align:center}#roll .box{padding:20px 16px 18px}
+#roll h2{font-size:24px;font-weight:600}
+.cap{height:300px;display:grid;place-items:center;cursor:pointer}.cap svg{width:170px;height:170px;animation:shk .28s linear infinite alternate}
+@keyframes shk{from{transform:rotate(-9deg) translateY(3px)}to{transform:rotate(9deg) translateY(-5px)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.one{animation:pop .4s cubic-bezier(.2,1.5,.4,1)}.one .th{height:min(300px,42svh);border-radius:14px;margin-top:12px}.one h3{font-size:26px;margin:12px 0 4px;line-height:1.2}
+.ten{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:14px}.ten .cell{animation:pop .35s backwards}
+.act{display:grid;gap:8px;margin-top:16px}.act .big{margin:0}
+</style>
+<main class="in" id="gacha" hidden>
+<div class="mach"><article><div id="mpet"></div><h2>ตู้สัตว์เลี้ยง</h2><p id="npet"></p><button id="p1"></button><button id="p10"></button></article>
+<article><div id="mit"></div><h2>ตู้เสื้อผ้า</h2><p id="nit"></p><button id="i1"></button><button id="i10"></button></article></div>
+<p id="gmsg" aria-live="polite"></p>
+<div class="pane"><h2>โอกาสออก</h2><ul id="rates"></ul><p class="p" style="font-size:14px;margin-top:8px">สองตู้ใช้โอกาสเท่ากัน ทุกครั้งสุ่มใหม่หมด ไม่มีการันตี ใช้เหรียญในเกมเท่านั้น</p></div>
+</main>
+<dialog id="roll" aria-label="ผลการสุ่ม"><div class="box" id="rbox"></div></dialog>
 
 <style>
 .pane{background:var(--card);border-radius:14px;padding:18px 16px;margin-top:12px}.pane:first-child{margin-top:0}
@@ -185,7 +225,25 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 #board .me{background:var(--hl);margin-inline:-8px;padding-inline:8px;border-radius:10px;border-top-color:transparent}
 #msg{min-height:24px;margin-top:8px;font-weight:500}
 </style>
+<style>
+#me{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center}#me .th{height:96px}#me h2{overflow-wrap:anywhere}
+#me p{font-size:14px;color:var(--soft);overflow-wrap:anywhere}#me button{border-radius:22px;border:1.5px solid var(--line);padding:0 16px;margin-top:8px;font-weight:600;font-size:15px}
+#board .nm button{min-height:44px;padding:0;text-align:left;font-weight:600;line-height:1.3;overflow-wrap:anywhere;width:100%}#board .pic{cursor:pointer}
+#sortby button{font-size:13px!important}
+.hero{position:relative;height:280px;overflow:hidden}.hero>div{position:absolute;inset:0}.hero svg{width:100%;height:100%;display:block}.hero .pt{inset:10px 0 6px}
+.pbody{padding:16px 16px 20px}.pbody h2{font-size:26px;font-weight:600;overflow-wrap:anywhere}.pbody h3{font-size:17px;margin:20px 0 8px}.bio{margin-top:4px;overflow-wrap:anywhere}
+.fam{display:flex;align-items:baseline;gap:8px;margin-top:8px}.fam b{font-size:40px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.show{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.show .cell{background:var(--edge)}.show .th{height:118px}
+.many{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}.many .th{height:66px;border-radius:9px}.many button{padding:0;border-radius:11px;border:2.5px solid transparent;min-height:0}.many button[aria-pressed=true]{border-color:var(--red)}
+#pedit label{display:block;font-weight:600;margin-top:12px}#pedit input{width:100%;height:48px;margin-top:6px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-size:16px}
+.x{position:absolute;right:10px;top:10px;z-index:3;min-width:44px;border-radius:22px;background:#fff;color:#15162b;font-weight:600;padding:0 16px}
+</style>
+<dialog id="prof" aria-label="โปรไฟล์"><div class="hero"><div id="hsc"></div><div class="pt" id="hpt"></div><button class="x" id="px">ปิด</button></div><div class="pbody">
+<div id="pview"></div>
+<div id="pedit"><label for="nm">ชื่อที่เพื่อนจะเห็น</label><input id="nm" maxlength="20" placeholder="ตั้งชื่อเล่น" autocomplete="off"><label for="bio">แนะนำตัว</label><input id="bio" maxlength="60" placeholder="เช่น ตั้งใจติดหมอปีนี้" autocomplete="off"></div>
+<div id="pmore"></div></div></dialog>
 <main class="in" id="pals" hidden>
+<div class="pane" id="me"><div class="th" id="mpic"></div><div><h2 id="mnm"></h2><p id="mbio"></p><button id="mopen">แก้โปรไฟล์และตู้โชว์</button></div></div>
 <div class="pane"><h2>อันดับ</h2><div class="seg" id="sortby" role="group" aria-label="เรียงตาม"></div><ol id="board"></ol></div>
 <div class="pane" id="pAcc"><h2>บัญชี</h2>
 <div id="out"><p class="p" id="why" style="margin-top:6px">ล็อกอินเพื่อให้เหรียญ คะแนน และสัตว์เลี้ยงตามไปทุกเครื่อง และแข่งกับเพื่อนแบบสด</p>
@@ -194,10 +252,9 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 <div id="inn" hidden><p id="who" style="margin-top:6px;overflow-wrap:anywhere"></p><p class="p" id="stat" aria-live="polite"></p><button class="lnk" id="bout">ออกจากระบบ</button></div>
 <p id="amsg" aria-live="polite" style="font-weight:500;margin-top:6px"></p></div>
 <div class="pane" id="pAdd" hidden><h2>แอดเพื่อน</h2>
-<label for="nm">ชื่อที่เพื่อนจะเห็น</label><input id="nm" maxlength="20" placeholder="ตั้งชื่อเล่น" autocomplete="off">
 <label>โค้ดของฉัน</label><p id="mycode">······</p><button class="big two" id="copy">คัดลอกส่งให้เพื่อน</button>
 <form id="fadd"><label for="code">โค้ดของเพื่อน</label><input id="code" placeholder="เช่น K7P2QX" autocomplete="off" autocapitalize="characters"><button class="big" id="add">เพิ่มเพื่อน</button></form><p id="msg" aria-live="polite"></p>
-<p class="p" style="font-size:14px;margin-top:6px">แอดครั้งเดียวเห็นกันทั้งสองฝั่ง เพื่อนเห็นแค่ชื่อ คะแนน และสัตว์เลี้ยง ไม่เห็นอีเมล</p></div>
+<p class="p" style="font-size:14px;margin-top:6px">แอดครั้งเดียวเห็นกันทั้งสองฝั่ง เพื่อนเห็นชื่อ คำแนะนำตัว คะแนน Famous และสัตว์เลี้ยง ไม่เห็นอีเมล</p></div>
 <div class="pane" id="pInst"><h2>ติดตั้งลงเครื่อง</h2><button class="big" id="inst" hidden>ติดตั้งแอป</button><p class="p" id="ios" style="margin-top:6px"><b>iPhone</b> เปิดหน้านี้ใน Safari กดปุ่มแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"<br><b>Android</b> เปิดใน Chrome กดเมนูสามจุด แล้วเลือก "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"</p></div>
 <div class="pane"><h2>ย้ายข้อมูลจากเวอร์ชันเก่า</h2><label for="impt">ข้อมูลที่คัดลอกมา</label><textarea id="impt" rows="2" placeholder="วางข้อความที่ขึ้นต้นด้วย AWX"></textarea><button class="big two" id="imp">นำเข้า</button><p id="impm" aria-live="polite" style="margin-top:8px"></p></div>
 </main>
@@ -224,7 +281,7 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 <p class="foot" id="foot">ข้อความสีแดงคือคำที่ PDF ต้นฉบับแปลหรือระบุชนิดคำไม่ตรง การ์ดแสดงฉบับที่แก้แล้ว</p>
 </div></section>
 
-<script src="firebase-config.js"></script><script src="cloud.js"></script><script src="pets.js"></script>
+<script src="firebase-config.js"></script><script src="cloud.js"></script><script src="pets.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -232,7 +289,7 @@ const K='admwords1',POS={N:'คำนาม','V':'คำกริยา',Adj:'�
 const pos=p=>p.split(',').map(x=>POS[x.replace('.','')]||x).join(', ')+' ('+p.replace(',',', ')+')';
 let mode='c',qz={n:10,s:8},best={},bdirty=0,G=null;
 let W=[],st=[],dirty={},L='A',dir=0,shuf=0,hide=1,Q=[],at=0,hist=[],round={y:0,miss:[]},lim=100,save=null;
-try{const o=JSON.parse(localStorage.getItem(K)||'{}');if(typeof o.s==='string')st=[...o.s].map(Number);dirty=o.d||{};L=o.L||'A';dir=o.dir?1:0;shuf=o.shuf?1:0;hide=o.hide===0?0:1;mode='qpf'.includes(o.mode||'-')?o.mode:'c';if(o.qz)qz={n:+o.qz.n||10,s:+o.qz.s||8};best=o.best||{};bdirty=o.bd?1:0}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(K)||'{}');if(typeof o.s==='string')st=[...o.s].map(Number);dirty=o.d||{};L=o.L||'A';dir=o.dir?1:0;shuf=o.shuf?1:0;hide=o.hide===0?0:1;mode='qpfg'.includes(o.mode||'-')?o.mode:'c';if(o.qz)qz={n:+o.qz.n||10,s:+o.qz.s||8};best=o.best||{};bdirty=o.bd?1:0}catch(e){}
 const keep=()=>{try{localStorage.setItem(K,JSON.stringify({s:st.join(''),d:dirty,L,dir,shuf,hide,mode,qz,best,bd:bdirty}))}catch(e){}};
 const mark=(i,v)=>{st[i]=v;dirty[i]=v;keep();save&&save();stats();setup()};
 const inL=i=>L==='*'||W[i][0][0].toUpperCase()===L;
@@ -317,16 +374,16 @@ $('q').oninput=()=>{lim=100;list()};$('more').onclick=()=>{lim+=100;list()};
 const SLOW=.7,FAST=.35,MED=[[100,'เพชร',5,'#3f6fd8','#a8ecfb','#3fa9cf'],[90,'ทอง',3,'#d8343f','#f8cf45','#c48a12'],[80,'เงิน',2,'#4477b8','#dfe4ec','#8f99ab'],[70,'ทองแดง',1,'#2f8f6b','#dd9a62','#9a5a2a']];
 const medal=m=>'<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M14 2h14l8 26-12 6zM46 2H32l-8 26 12 6z" fill="'+m[3]+'"/><path d="M14 2h7l10 28-7 4z" fill="#0002"/><circle cx="30" cy="46" r="21" fill="'+m[5]+'"/><circle cx="30" cy="46" r="17" fill="'+m[4]+'"/><path d="M30 34l3.6 7.6 8.2 1-6 5.8 1.5 8.2L30 52.6l-7.3 4 1.5-8.2-6-5.8 8.2-1z" fill="'+m[5]+'"/><path d="M17 40a15 15 0 0 1 10-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
 for(const m of [...MED].reverse()){const d=el('div');d.innerHTML=medal(m);d.append(el('b','',m[1]),(m[0]===100?'ถูกครบ':m[0]+'% ขึ้นไป'),el('br'),'ข้อละ '+m[2]);$('tiers').append(d)}
-const GK='admgame1',fresh=()=>({u:Math.random().toString(36).slice(2,12),c:0,t:0,g:0,r:0,p:[],i:[],a:'',e:{},nm:'',fr:{},del:{},base:{c:0,t:0,g:0},pend:0});
+const GK='admgame1',fresh=()=>({u:Math.random().toString(36).slice(2,12),c:0,t:0,g:0,r:0,p:[],i:[],a:'',e:{},nm:'',fr:{},del:{},bio:'',show:[],base:{c:0,t:0,g:0},pend:0});
 const num=(x,m)=>Math.min(Math.max(0,Math.round(+x)||0),m||1e9);
-const tidy=o=>{const f=fresh(),x={...f,...JSON.parse(JSON.stringify(o||{}))};x.u=String(x.u||f.u).slice(0,24);for(const k of 'ctgr')x[k]=num(x[k]);x.p=(x.p||[]).filter(k=>PETS[k]);x.i=(x.i||[]).filter(k=>ITEMS[k]);if(!x.p.includes(x.a))x.a=x.p[0]||'';x.nm=String(x.nm||'').slice(0,20);x.base={...f.base,...x.base};return x};
+const tidy=o=>{const f=fresh(),x={...f,...JSON.parse(JSON.stringify(o||{}))};x.u=String(x.u||f.u).slice(0,24);for(const k of 'ctgr')x[k]=num(x[k]);const ids=(...a)=>[...new Set([].concat(...a.map(v=>Array.isArray(v)?v:[])).filter(k=>/^[a-z0-9]{1,12}$/.test(k)))];x.p=ids(x.p,x.pp);x.i=ids(x.i,x.ii);x.show=ids(x.show).filter(k=>PETS[k]&&x.p.includes(k)).slice(0,6);x.bio=String(x.bio||'').slice(0,60);if(!x.p.includes(x.a)||!PETS[x.a])x.a=x.p.find(k=>PETS[k])||'';x.nm=String(x.nm||'').slice(0,20);x.base={...f.base,...x.base};return x};
 let E=fresh(),tryOn=null,tab='pet',by='t',saveG=null;
 try{E=tidy(JSON.parse(localStorage.getItem(GK)||'{}'))}catch(e){}
 const keepG=()=>{try{localStorage.setItem(GK,JSON.stringify(E))}catch(e){}$('cn').textContent=E.c.toLocaleString('en-US')};
-const touch=()=>{E.pend=(E.pend||0)+1;keepG();saveG&&saveG()};keepG();
+const touch=()=>{E.pp=E.p;E.ii=E.i;E.pend=(E.pend||0)+1;keepG();saveG&&saveG()};keepG();
 const merge=(a,b)=>{ // a: this device, b: saved elsewhere
-  if(!a.pend)return tidy({...b,base:{c:b.c,t:b.t,g:b.g},pend:0});
-  const o={...b,...a,u:b.u||a.u,nm:a.nm||b.nm,a:a.a||b.a,p:[...new Set([...(b.p||[]),...a.p])],i:[...new Set([...(b.i||[]),...a.i])],e:{...b.e,...a.e},del:{...b.del,...a.del},im:{...b.im,...a.im},r:Math.max(a.r,b.r||0),fr:{...b.fr}};
+  if(!a.pend)return tidy({...b,syn:1,base:{c:b.c,t:b.t,g:b.g},pend:0});
+  const o={...b,...a,u:b.u||a.u,nm:a.syn?a.nm:a.nm||b.nm,a:a.a||b.a,p:[...(b.p||[]),...(b.pp||[]),...a.p],i:[...(b.i||[]),...(b.ii||[]),...a.i],syn:1,bio:a.syn?a.bio:a.bio||b.bio||'',show:a.syn||a.show.length?a.show:b.show,e:{...b.e,...a.e},del:{...b.del,...a.del},im:{...b.im,...a.im},r:Math.max(a.r,b.r||0),fr:{...b.fr}};
   for(const k of 'ctg')o[k]=Math.max(0,num(b[k])+a[k]-(a.base[k]||0));
   for(const k in a.fr)if(!o.fr[k]||a.fr[k].at>=o.fr[k].at)o.fr[k]=a.fr[k];
   for(const k in o.del)if(!(k in a.fr))delete o.fr[k];
@@ -334,45 +391,110 @@ const merge=(a,b)=>{ // a: this device, b: saved elsewhere
 
 const coin=(n,t)=>{const s=el('span','coin');s.append(el('i'),n.toLocaleString('en-US')+(t||''));return s};
 const wear=id=>({...(E.e[id]||{})});
+const chip=x=>el('span','rc r'+x,R[x]),nf=n=>n.toLocaleString('en-US');
+const ownP=()=>E.p.filter(k=>PETS[k]),ownI=()=>E.i.filter(k=>ITEMS[k]),fame=()=>[...ownP().map(k=>PETS[k].f),...ownI().map(k=>ITEMS[k].f)].reduce((a,b)=>a+b,0);
+const thumb=(k,eq)=>{const t=el('div','th t'+(PETS[k]||ITEMS[k]).r);t.innerHTML=PETS[k]?petSvg(k,eq||{},'-14 -50 228 276'):itemSvg(k);return t};
+let mine=0,shopKey='',cells={};
 const drawPets=()=>{
   const T=tryOn,tp=T&&PETS[T]?T:'',ti=T&&ITEMS[T]?T:'',id=tp||E.a||'cat',eq=wear(id);if(ti)eq[ITEMS[ti].s]=ti;
   $('scene').innerHTML=bgSvg(eq.bg||'');$('pet').innerHTML=petSvg(id,eq);
-  const own=T&&(E.p.includes(T)||E.i.includes(T)),o=tp?PETS[tp]:ti?ITEMS[ti]:null,b=$('buy');
+  const own=T&&(E.p.includes(T)||E.i.includes(T)),o=tp?PETS[tp]:ti?ITEMS[ti]:null,b=$('buy'),info=(x,t)=>$('dd').replaceChildren(chip(x.r),' Famous '+nf(x.f)+(t?' · '+t:''));
   $('tag').textContent=T&&!own?'ลองดูก่อน':PETS[id].n;$('tag').hidden=!E.a&&!T;b.hidden=false;b.disabled=false;b.replaceChildren();
-  if(o&&!own){$('dn').textContent=o.n;$('dd').textContent=R[o.r]+' · '+(tp?'สัตว์เลี้ยง':SLOT[o.s]);
-    if(ti&&!E.p.length){b.disabled=true;b.textContent='ซื้อสัตว์ก่อน'}
-    else if(E.c<o.c){b.disabled=true;b.textContent='ขาดอีก '+(o.c-E.c).toLocaleString('en-US')}
-    else{b.append('ซื้อ ',coin(o.c));b.onclick=()=>{E.c-=o.c;if(tp){E.p.push(tp);E.a=tp}else{E.i.push(ti);E.e[E.a]={...wear(E.a),[o.s]:ti}}tryOn=null;touch();drawPets();$('dd').textContent='ได้'+o.n+'แล้ว'}}}
-  else if(E.a){const k=Object.keys(wear(E.a)).length;$('dn').textContent=PETS[E.a].n;$('dd').textContent=R[PETS[E.a].r]+(k?' · แต่งอยู่ '+k+' ชิ้น':' · ยังไม่ได้แต่งตัว');
+  if(o&&!own){$('dn').textContent=o.n;info(o,tp?'':SLOT[o.s]);
+    if(ti&&!E.a){b.disabled=true;b.textContent='ต้องมีสัตว์ก่อน'}
+    else if(E.c<o.c){b.disabled=true;b.textContent='ขาดอีก '+nf(o.c-E.c)}
+    else{b.append('ซื้อ ',coin(o.c));b.onclick=()=>{E.c-=o.c;if(tp){E.p.push(tp);E.a=tp}else{E.i.push(ti);E.e[E.a]={...wear(E.a),[o.s]:ti}}tryOn=null;touch();shopKey='';drawPets();$('dd').textContent='ได้'+o.n+'แล้ว Famous +'+nf(o.f)}}}
+  else if(E.a){const k=Object.keys(wear(E.a)).length;$('dn').textContent=PETS[E.a].n;info(PETS[E.a],k?'แต่งอยู่ '+k+' ชิ้น':'');
     if(k){b.textContent='ถอดทั้งหมด';b.onclick=()=>{E.e[E.a]={};touch();drawPets()}}else b.hidden=true}
-  else{$('dn').textContent='ยังไม่มีสัตว์เลี้ยง';$('dd').textContent='เล่นตอบเร็วเพื่อเก็บเหรียญ ตัวแรกเริ่มที่ 60 เหรียญ';b.textContent='ไปเล่น';b.onclick=()=>setMode('q')}
+  else{$('dn').textContent='ยังไม่มีสัตว์เลี้ยง';$('dd').textContent='เล่นตอบเร็วเก็บเหรียญ แล้วซื้อหรือสุ่มตัวแรก';b.textContent='ไปเล่น';b.onclick=()=>setMode('q')}
+  const key=tab+mine+'|'+E.p.length+'|'+E.i.length;if(key!==shopKey){shopKey=key;drawShop()}
+  for(const k in cells){const isP=!!PETS[k],h=(isP?E.p:E.i).includes(k),on=isP?E.a===k:!!E.a&&wear(E.a)[ITEMS[k].s]===k,c=cells[k];
+    c.x.setAttribute('aria-pressed',T?T===k:on);c.s.replaceChildren(h?el('span',on?'own':'',on?(isP?'อยู่กับคุณ':'ใส่อยู่'):'มีแล้ว'):coin((PETS[k]||ITEMS[k]).c))}};
+const drawShop=()=>{
   $('slots').replaceChildren(...[['pet','สัตว์'],...Object.entries(SLOT)].map(([k,t])=>{const x=el('button','',t);x.setAttribute('aria-pressed',tab===k);x.onclick=()=>{tab=k;tryOn=null;drawPets()};return x}));
-  const isP=tab==='pet',src=isP?PETS:ITEMS;
-  $('shop').replaceChildren(...Object.keys(src).filter(k=>isP||ITEMS[k].s===tab).sort((x,y)=>src[x].c-src[y].c).map(k=>{const q=src[k],x=el('button'),h=isP?E.p.includes(k):E.i.includes(k),on=isP?E.a===k:E.a&&wear(E.a)[tab]===k;
-    const t=el('div',tab==='bg'?'sc':'th');t.innerHTML=isP?petSvg(k,h?wear(k):{}):itemSvg(k);
-    x.append(t,el('b','',q.n),el('small','',R[q.r]),h?el('span',on?'own':'',on?(isP?'อยู่กับคุณ':'ใส่อยู่'):'มีแล้ว'):coin(q.c));
-    x.setAttribute('aria-pressed',T?T===k:!!on);
-    x.onclick=()=>{if(!h)tryOn=k;else{tryOn=null;if(isP)E.a=k;else if(E.a){const w=wear(E.a);if(on)delete w[tab];else w[tab]=k;E.e[E.a]=w}touch()}
-      drawPets();const s=$('stage').getBoundingClientRect();if(s.top<0)$('stage').scrollIntoView({block:'start'})};return x}))};
+  const isP=tab==='pet',src=isP?PETS:ITEMS,all=Object.keys(src).filter(k=>isP||ITEMS[k].s===tab),has=k=>(isP?E.p:E.i).includes(k);
+  $('have').textContent='มี '+all.filter(has).length+' จาก '+all.length;$('mine').setAttribute('aria-pressed',!!mine);cells={};const out=[];
+  for(let x=0;x<5;x++){const ks=all.filter(k=>src[k].r===x),sh=ks.filter(k=>!mine||has(k));if(!sh.length)continue;
+    const h=el('h3'),g=el('div','grid');h.append(chip(x),'มี '+ks.filter(has).length+'/'+ks.length);
+    g.append(...sh.map(k=>{const b=el('button'),s=el('span');b.append(thumb(k),el('b','',src[k].n),el('small','','Famous '+nf(src[k].f)),s);cells[k]={x:b,s};
+      b.onclick=()=>{if(!has(k))tryOn=k;else{tryOn=null;if(isP)E.a=k;else if(E.a){const w=wear(E.a);if(w[tab]===k)delete w[tab];else w[tab]=k;E.e[E.a]=w}touch()}
+        drawPets();if($('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView({block:'start'})};return b}));
+    out.push(h,g)}
+  if(!out.length)out.push(el('p','','ยังไม่มีของในหมวดนี้'));$('shop').replaceChildren(...out)};
+$('mine').onclick=()=>{mine=1-mine;drawPets()};
+
+// ตู้สุ่ม: สุ่มเลข 0-9999 ต่อครั้ง Secret 1 เลข, Mystic 100, Rare 1,900, Uncommon 3,000, ที่เหลือ 4,999 เป็น Common
+const COST=200,RATE=['49.99%','30%','19%','1%','0.01%'],BACK_C=[40,80,150,1000,10000];
+const rnd=n=>{const a=new Uint32Array(1),m=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+const tier=n=>n<1?4:n<101?3:n<2001?2:n<5001?1:0;
+const draw1=T=>{const x=tier(rnd(10000)),ks=Object.keys(T).filter(k=>T[k].r===x);return ks[rnd(ks.length)]};
+const mach=(c,d,ico)=>'<svg viewBox="0 0 200 250" aria-hidden="true"><ellipse cx="100" cy="240" rx="78" ry="8" fill="#14163a" opacity=".16"/><rect x="34" y="138" width="132" height="98" rx="14" fill="'+c+'"/><path d="M34 206h132v16a14 14 0 0 1-14 14H48a14 14 0 0 1-14-14z" fill="'+d+'"/><circle cx="100" cy="82" r="72" fill="#e9f6ff"/>'
+ +[[58,116,0],[88,126,1],[120,124,2],[146,108,3],[72,92,4],[104,98,0],[132,84,1],[56,76,2],[88,66,3],[116,60,4]].map(([x,y,i])=>{const q=['#ff7fa5','#ffc93d','#5cc8f0','#7ccb5c','#b58cf0'][i];return '<circle cx="'+x+'" cy="'+y+'" r="17" fill="#fff"/><path d="M'+(x-17)+' '+y+'a17 17 0 0 1 34 0z" fill="'+q+'"/><path d="M'+(x-17)+' '+y+'h34" stroke="#14163a" stroke-opacity=".18" stroke-width="2"/>'}).join('')
+ +'<circle cx="100" cy="82" r="72" fill="none" stroke="'+d+'" stroke-width="6"/><path d="M48 62a56 56 0 0 1 34-34" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M64 14h72l-8-12H72z" fill="'+d+'"/><rect x="28" y="136" width="144" height="16" rx="8" fill="'+d+'"/><circle cx="66" cy="182" r="19" fill="#fff"/><g transform="translate(66 182)">'+ico+'</g><circle cx="132" cy="176" r="15" fill="#fff" stroke="'+d+'" stroke-width="4"/><rect x="128" y="158" width="8" height="36" rx="4" fill="'+d+'" transform="rotate(38 132 176)"/><rect x="108" y="206" width="48" height="24" rx="8" fill="#14163a"/></svg>';
+const capsule=x=>{const c=['#7c87ab','#2f9e62','#2f6fe0','#a03de0','#f0a012'][x],l=['#dfe4f2','#c9f0d8','#cfe0ff','#ecd6ff','#fff0bf'][x];
+  return '<svg viewBox="0 0 120 140" aria-hidden="true"><path d="M18 66a42 52 0 0 1 84 0z" fill="'+l+'" opacity=".95"/><path d="M60 30l8 17 18 2-13 13 3 18-16-9-16 9 3-18-13-13 18-2z" fill="'+c+'"/><path d="M14 70h92v10a46 46 0 0 1-92 0z" fill="'+c+'"/><rect x="10" y="64" width="100" height="13" rx="6.500" fill="#fff"/><path d="M30 52a30 36 0 0 1 14-24" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M28 92a34 34 0 0 0 14 18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/></svg>'};
+$('mpet').innerHTML=mach('#f2647f','#c9304f','<g fill="#c9304f"><ellipse cy="5" rx="8" ry="6.500"/><circle cx="-9" cy="-3" r="3.500"/><circle cx="-3.500" cy="-9" r="3.500"/><circle cx="3.500" cy="-9" r="3.500"/><circle cx="9" cy="-3" r="3.500"/></g>');
+$('mit').innerHTML=mach('#3f8fe0','#1f5fb0','<path d="M-6 -9L-13 -4L-9 2L-6.500 0V10H6.500V0L9 2L13 -4L6 -9Q0 -4 -6 -9Z" fill="#1f5fb0"/>');
+$('rates').append(...R.map((n,x)=>{const li=el('li');li.append(chip(x),el('b','',RATE[x]),'ซ้ำได้คืน '+nf(BACK_C[x]));return li}).map(li=>{li.firstChild.style.justifySelf='start';return li}));
+const drawG=()=>{$('npet').textContent='มีแล้ว '+ownP().length+'/'+Object.keys(PETS).length;$('nit').textContent='มีแล้ว '+ownI().length+'/'+Object.keys(ITEMS).length;$('gmsg').textContent='';
+  for(const [i,n] of [['p1',1],['p10',10],['i1',1],['i10',10]])$(i).replaceChildren((n>1?'10 ครั้ง ':'สุ่ม '),coin(COST*n))};
+const spin=(kind,n)=>{const T=kind==='p'?PETS:ITEMS,L=kind==='p'?'p':'i';if(E.c<COST*n){const m='เหรียญไม่พอ ขาดอีก '+nf(COST*n-E.c);if($('roll').open)$('roll').close();$('gmsg').textContent=m;return}
+  E.c-=COST*n;const got=[];for(let j=0;j<n;j++){const k=draw1(T),dup=E[L].includes(k);if(dup)E.c+=BACK_C[T[k].r];else{E[L].push(k);if(kind==='p'&&!E.a)E.a=k}got.push({k,dup})}
+  shopKey='';touch();drawG();reveal(kind,got)};
+let rt=0;
+const reveal=(kind,got)=>{const T=kind==='p'?PETS:ITEMS,D=$('roll'),B=$('rbox'),top=Math.max(...got.map(g=>T[g.k].r)),note=g=>g.dup?'มีแล้ว คืน '+nf(BACK_C[T[g.k].r])+' เหรียญ':'ใหม่ Famous +'+nf(T[g.k].f);
+  const open=()=>{clearTimeout(rt);const act=el('div','act'),b=(c,t,f)=>{const x=el('button',c,t);x.onclick=f;act.append(x);return x};
+    if(got.length===1){const g=got[0],q=T[g.k],o=el('div','one'),p=el('p');p.append(chip(q.r));o.append(thumb(g.k),el('h3','',q.n),p,el('p','',note(g)));B.replaceChildren(o);
+      if(!g.dup&&(kind==='p'?E.a!==g.k:!!E.a))b('big',kind==='p'?'พาตัวนี้ออกมา':'ใส่เลย',()=>{if(kind==='p')E.a=g.k;else E.e[E.a]={...wear(E.a),[q.s]:g.k};touch();D.close();tab=kind==='p'?'pet':q.s;setMode('p');scrollTo(0,0)})}
+    else{const w=el('div','ten');w.append(...got.map((g,j)=>{const c=el('div','cell');c.style.animationDelay=j*60+'ms';c.append(thumb(g.k),el('b','',T[g.k].n),chip(T[g.k].r),el('small','',g.dup?'ซ้ำ +'+nf(BACK_C[T[g.k].r]):'ใหม่'));return c}));
+      B.replaceChildren(el('h2','','ได้ของใหม่ '+got.filter(g=>!g.dup).length+' จาก 10'),w)}
+    const a=b('big two','',()=>spin(kind,got.length));a.append('สุ่มอีก ',coin(COST*got.length));b('big two','ปิด (เหลือ '+nf(E.c)+' เหรียญ)',()=>D.close());B.append(act);D.scrollTop=0};
+  if(!D.open)D.showModal();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return open();
+  const c=el('div','cap');c.innerHTML=capsule(top);c.onclick=open;B.replaceChildren(el('h2','','กำลังเปิด…'),c);clearTimeout(rt);rt=setTimeout(open,1100)};
+$('roll').addEventListener('close',()=>clearTimeout(rt));
+for(const [i,k,n] of [['p1','p',1],['p10','p',10],['i1','i',1],['i10','i',10]])$(i).onclick=()=>spin(k,n);
 
 const b64=0,chk=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return (h%1679616).toString(36)};
 const un64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
 const known=()=>st.filter(x=>x===2).length;
 const C=window.cloud,UK='admuid';let U=null,LV={},unF=null,lastP='',gok=0;
-const card4=()=>({nm:E.nm,t:E.t,r:E.r,k:known(),g:E.g,a:E.a,e:wear(E.a)});
-const pal=(u,d)=>{const e={};d=d||{};for(const s in SLOT){const k=(d.e||{})[s];if(ITEMS[k]&&ITEMS[k].s===s)e[s]=k}return {u,nm:String(d.nm||'').slice(0,20),t:num(d.t),r:num(d.r,100),k:num(d.k,W.length),g:num(d.g),a:PETS[d.a]?d.a:'',e,at:num(d.at,4e9)}};
-const sendP=async()=>{const d=card4(),j=JSON.stringify(d);if(!U||!gok||j===lastP)return;await C.setPlayer({...d,at:Math.floor(Date.now()/1000)});lastP=j};
+const card4=()=>({nm:E.nm,t:E.t,r:E.r,k:known(),g:E.g,a:E.a,e:wear(E.a),f:fame(),b:E.bio||'',p:ownP(),s:(E.show||[]).map(i=>({i,e:wear(i)}))});let oldRules=0;
+const eqOf=o=>{const e={};for(const s in SLOT){const k=(o||{})[s];if(ITEMS[k]&&ITEMS[k].s===s)e[s]=k}return e},petsOf=a=>(Array.isArray(a)?a:[]).filter(k=>typeof k==='string'&&PETS[k]);
+const pal=(u,d)=>{d=d||{};return {u,nm:String(d.nm||'').slice(0,20),b:String(d.b||'').slice(0,60),t:num(d.t),r:num(d.r,100),k:num(d.k,W.length),g:num(d.g),f:num(d.f),a:PETS[d.a]?d.a:'',e:eqOf(d.e),p:petsOf(d.p).slice(0,200),s:(Array.isArray(d.s)?d.s:[]).filter(x=>x&&PETS[x.i]).slice(0,6).map(x=>({i:x.i,e:eqOf(x.e)})),at:num(d.at,4e9)}};
+const sendP=async()=>{const d=card4(),j=JSON.stringify(d);if(!U||!gok||j===lastP)return;const at=Math.floor(Date.now()/1000);
+  if(!oldRules)try{await C.setPlayer({...d,at});lastP=j;return}catch(e){if(e.code!=='permission-denied')throw e;oldRules=1}
+  const {f,b,p,s,...o}=d;o.e={...o.e};delete o.e.hand;await C.setPlayer({...o,at});lastP=j};
+const okStat=()=>stat(oldRules?'บันทึกขึ้นบัญชีแล้ว แต่เพื่อนยังไม่เห็น Famous กับตู้โชว์ ต้องวาง Rules ชุดใหม่ใน Firebase':'บันทึกขึ้นบัญชีแล้ว');
 const ago=s=>{if(!s)return 'ยังไม่เคยเล่น';const d=Math.max(0,Date.now()/1000-s);return 'เล่นล่าสุด'+(d<300?'เมื่อกี้':d<3600?' '+Math.floor(d/60)+' นาทีก่อน':d<86400?' '+Math.floor(d/3600)+' ชม.ก่อน':' '+Math.floor(d/86400)+' วันก่อน')};
-const SORT={t:['คะแนนรวม',''],r:['รอบดีที่สุด','%'],k:['คำที่จำได้','']};
+const SORT={t:['คะแนนรวม',''],f:['Famous',''],r:['รอบดีที่สุด','%'],k:['คำที่จำได้','']};
 const drawPals=()=>{
   $('sortby').replaceChildren(...Object.keys(SORT).map(k=>{const b=el('button','',SORT[k][0]);b.setAttribute('aria-pressed',by===k);b.onclick=()=>{by=k;drawPals()};return b}));
-  const me={me:1,nm:E.nm||'ฉัน',t:E.t,r:E.r,k:known(),g:E.g,a:E.a,e:wear(E.a)},all=[me,...Object.keys(LV).map(u=>pal(u,LV[u]))].sort((a,b)=>b[by]-a[by]||b.t-a.t);
-  $('board').replaceChildren(...all.map(f=>{const li=el('li',f.me?'me':''),pic=el('div'),n=el('div','nm',f.nm||'เพื่อน'),e=el('div');
+  const me={me:1,...card4(),nm:E.nm||'ฉัน'},all=[me,...Object.keys(LV).map(u=>pal(u,LV[u]))].sort((a,b)=>b[by]-a[by]||b.t-a.t);
+  $('board').replaceChildren(...all.map(f=>{const li=el('li',f.me?'me':''),pic=el('div','pic'),n=el('div','nm'),nb=el('button','',f.nm||'เพื่อน'),e=el('div');nb.onclick=pic.onclick=()=>openProf(f);n.append(nb);
     if(f.a&&PETS[f.a])pic.innerHTML=petSvg(f.a,f.e||{});
-    n.append(el('small','',f.me?'เล่นไป '+f.g.toLocaleString('en-US')+' รอบ':ago(f.at)));e.append(el('div','pt',f[by].toLocaleString('en-US')+SORT[by][1]));
+    nb.append(el('small','',f.me?'เล่นไป '+f.g.toLocaleString('en-US')+' รอบ':ago(f.at)));e.append(el('div','pt',f[by].toLocaleString('en-US')+SORT[by][1]));
     if(!f.me){const x=el('button','rm','ลบ');let y=0;x.onclick=()=>{if(!y++){x.textContent='ลบทั้งสองฝั่ง?';setTimeout(()=>{y=0;x.textContent='ลบ'},3000);return}x.disabled=true;C.removeFriend(f.u).catch(()=>{x.disabled=false;say('ลบไม่สำเร็จ ลองใหม่')})};e.append(x)}
     li.append(el('div','rk',String(1+all.filter(o=>o[by]>f[by]).length)),pic,n,e);return li}));
-  if(document.activeElement!==$('nm'))$('nm').value=E.nm};
+  $('mnm').textContent=E.nm||'ยังไม่ได้ตั้งชื่อ';$('mbio').textContent='Famous '+nf(me.f)+(E.bio?' · '+E.bio:'');
+  $('mpic').className='th t'+(E.a?PETS[E.a].r:0);$('mpic').innerHTML=E.a?petSvg(E.a,wear(E.a),'-14 -50 228 276'):'';
+  if(PR&&$('prof').open&&!PR.me){const f=all.find(x=>x.u===PR.u);if(f)openProf(f)}};
+let PR=null;
+const openProf=f=>{PR=f;const D=$('prof'),me=!!f.me,V=$('pview'),M=$('pmore');$('pedit').hidden=!me;
+  $('hsc').innerHTML=bgSvg((f.e||{}).bg||'');$('hpt').innerHTML=f.a?petSvg(f.a,f.e):'';
+  const fm=el('div','fam');fm.append(el('b','',nf(f.f)),'Famous');const fs=el('div','facts'),fact=(a,b)=>{const d=el('div');d.append(el('b','',a),b);fs.append(d)};
+  fact(nf(f.t),'คะแนนรวม');fact(f.r+'%','รอบดีที่สุด');fact(nf(f.k),'คำที่จำได้');
+  V.replaceChildren(...(me?[]:[el('h2','',f.nm||'เพื่อน'),...(f.b?[el('p','bio',f.b)]:[])]),fm,fs);
+  const out=[el('h3','','ตู้โชว์')],sh=f.s.length?f.s:f.a?[{i:f.a,e:f.e}]:[];
+  if(sh.length){const g=el('div','show');g.append(...sh.map(x=>{const c=el('div','cell');c.append(thumb(x.i,x.e),el('b','',PETS[x.i].n),chip(PETS[x.i].r));return c}));out.push(g)}else out.push(el('p','p',me?'ยังไม่มีสัตว์เลี้ยง ไปสุ่มหรือซื้อตัวแรกก่อน':'ยังไม่มีสัตว์เลี้ยง'));
+  const ps=[...f.p].sort((a,b)=>PETS[b].f-PETS[a].f);
+  if(ps.length){out.push(el('h3','','สัตว์ทั้งหมด '+ps.length+'/'+Object.keys(PETS).length));if(me)out.push(el('p','p','แตะเพื่อเลือกขึ้นตู้โชว์ ได้สูงสุด 6 ตัว'));
+    const g=el('div','many');g.append(...ps.map(k=>{const b=el(me?'button':'div');b.append(thumb(k));b.title=PETS[k].n;if(me){const on=E.show.includes(k);b.setAttribute('aria-label',PETS[k].n);b.setAttribute('aria-pressed',on);
+      b.onclick=()=>{if(on)E.show=E.show.filter(x=>x!==k);else if(E.show.length<6)E.show=[...E.show,k];else return;touch();const y=D.scrollTop;openProf({me:1,...card4()});D.scrollTop=y}}return b}));out.push(g)}
+  M.replaceChildren(...out);if(me&&document.activeElement!==$('nm')&&document.activeElement!==$('bio')){$('nm').value=E.nm;$('bio').value=E.bio||''}
+  if(!D.open){D.showModal();D.scrollTop=0}};
+$('mopen').onclick=()=>openProf({me:1,...card4()});$('px').onclick=()=>$('prof').close();$('prof').addEventListener('close',()=>{PR=null;drawPals()});
+for(const i of ['roll','prof'])$(i).addEventListener('click',e=>{if(e.target===$(i))$(i).close()});
+$('bio').oninput=()=>{E.bio=$('bio').value.trim().slice(0,60);touch()};
 const say=t=>{$('msg').textContent=t};
 $('nm').oninput=()=>{E.nm=$('nm').value.trim().slice(0,20);touch()};$('nm').onchange=drawPals;
 $('copy').onclick=async()=>{const t='มาแข่งศัพท์กัน แอดโค้ด '+$('mycode').textContent+' ในแท็บเพื่อน\n'+location.href.split('#')[0];
@@ -400,7 +522,7 @@ const signed=async u=>{U=u;$('out').hidden=!!u;$('inn').hidden=!u;$('pAdd').hidd
   if(o&&o!==u.id){E=fresh();st=st.map(()=>0);dirty={};best={};bdirty=0;keep();keepG()}
   unF=C.watchFriends(d=>{LV=d;if(mode==='f')drawPals()},()=>say('โหลดรายชื่อเพื่อนไม่ได้'));
   C.code().then(c=>{$('mycode').textContent=c}).catch(()=>{$('mycode').textContent='ยังโหลดไม่ได้'});
-  await sync().catch(()=>{});if(mode==='f')drawPals();if(mode==='p')drawPets()};
+  await sync().catch(()=>{});if(mode==='f')drawPals();if(mode==='p'){shopKey='';drawPets()}if(mode==='g')drawG()};
 let flush=async()=>{};
 $('imp').onclick=()=>{const t=$('impt').value.replace(/\s+/g,''),m=/AWX\.([\w-]+)\.([a-z0-9]+)\./.exec(t),o=x=>{$('impm').textContent=x};
   if(!m||chk(m[1])!==m[2])return o('ข้อมูลไม่ครบหรือไม่ถูกต้อง คัดลอกมาใหม่ทั้งหมด');let d;try{d=JSON.parse(un64(m[1]))}catch(e){return o('อ่านข้อมูลไม่ได้')}
@@ -425,10 +547,10 @@ const setup=()=>{if(!W.length)return;const n=pool().length;
 for(const [id,k,v,u] of [['pn','n',[10,20,30],' ข้อ'],['ps','s',[5,8,12],' วิ']])for(const x of v){const b=el('button','',x+u);b.dataset.v=x;b.onclick=()=>{qz[k]=x;keep();setup()};$(id).append(b)}
 const view=v=>{for(const x of ['set','run','res'])$(x).hidden=x!==v;document.body.classList.toggle('play',v==='run')};
 const stop=()=>{if(G){cancelAnimationFrame(G.raf);clearTimeout(G.t);G=null}};
-const TABS={c:['mc','cards'],q:['mq','quiz'],p:['mp','pets'],f:['mf','pals']};
+const TABS={c:['mc','cards'],q:['mq','quiz'],p:['mp','pets'],g:['mg','gacha'],f:['mf','pals']};
 const setMode=(m,quiet)=>{mode=m;stop();view('set');document.body.dataset.mode=m;$('shuf').hidden=m==='q';
   for(const k in TABS){$(TABS[k][0]).setAttribute('aria-pressed',k===m);$(TABS[k][1]).hidden=k!==m}
-  keep();setup();if(m==='p'){tryOn=null;drawPets()}if(m==='f')drawPals();if(!quiet&&m==='c')deal()};
+  keep();setup();if(m==='p'){tryOn=null;drawPets()}if(m==='f')drawPals();if(m==='g')drawG();if(!quiet&&m==='c')deal()};
 for(const k in TABS)$(TABS[k][0]).onclick=()=>setMode(k);
 // meanings that overlap would make two choices right
 const toks=i=>W[i][2].replace(/\([^)]*\)/g,'').split(',').map(x=>x.trim().replace(/^(การ|ความ|ทำให้|ซึ่ง|ที่|น่า|มี|เป็น|อย่าง|โดย)/,'')).filter(Boolean);
@@ -485,15 +607,15 @@ const sync=async()=>{
   const fail=e=>{clearTimeout(t);stat(e&&e.code==='permission-denied'?'บันทึกไม่ได้ เช็ก Rules ใน Firebase':'ยังบันทึกไม่ได้ จะลองใหม่เอง ข้อมูลยังอยู่ในเครื่อง');t=setTimeout(push,20000)};
   const push=async()=>{if(busy){t=setTimeout(push,1500);return}
     if(E.pend){busy=1;try{await pushG()}catch(e){busy=0;return fail(e)}busy=0}
-    if(!Object.keys(dirty).length&&!bdirty){try{await sendP();stat('บันทึกขึ้นบัญชีแล้ว')}catch(e){fail(e)}return}busy=1;
-    try{await pull();const sent={...dirty},b={...best};await ref.set({s:st.join(''),b});if(JSON.stringify(b)===JSON.stringify(best))bdirty=0;for(const i in sent)if(dirty[i]===sent[i])delete dirty[i];keep();await sendP();stat('บันทึกขึ้นบัญชีแล้ว')}
+    if(!Object.keys(dirty).length&&!bdirty){try{await sendP();okStat()}catch(e){fail(e)}return}busy=1;
+    try{await pull();const sent={...dirty},b={...best};await ref.set({s:st.join(''),b});if(JSON.stringify(b)===JSON.stringify(best))bdirty=0;for(const i in sent)if(dirty[i]===sent[i])delete dirty[i];keep();await sendP();okStat()}
     catch(e){fail(e)}busy=0};
   save=saveG=()=>{clearTimeout(t);t=setTimeout(push,3000)};flush=async()=>{clearTimeout(t);while(busy)await new Promise(r=>setTimeout(r,200));await push()};
   addEventListener('online',()=>save&&save());document.addEventListener('visibilitychange',async()=>{if(document.hidden||!save)return;try{await gpull();await pull();keep();stats()}catch(e){}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&(Object.keys(dirty).length||bdirty||E.pend)){clearTimeout(t);push()}});
   try{await pull();keep();stats();setup();if(!hist.length&&!$('card').classList.contains('f'))deal();else list()}catch(e){}
   try{await gpull()}catch(e){}
-  if(ok){stat('บันทึกขึ้นบัญชีแล้ว');save()}else{stat('โหลดข้อมูลไม่ได้ จะลองใหม่เอง');save()}};
+  if(ok){okStat();save()}else{stat('โหลดข้อมูลไม่ได้ จะลองใหม่เอง');save()}};
 
 fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{W=j;st=W.map((w,i)=>st[i]||0);
   if(L!=='*'&&!letters().includes(L))L='A';tabs();setMode(mode,1);press();stats();deal();$('go').disabled=false;
