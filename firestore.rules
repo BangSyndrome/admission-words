@@ -47,6 +47,35 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.uid in request.resource.data.m;
     }
 
+    // อันดับรวมทั้งเซิร์ฟ แยกตามสัปดาห์ (จันทร์ 00:00 เวลาไทย): คนที่ล็อกอินอ่านได้ เขียนได้เฉพาะแถวตัวเองของสัปดาห์นี้
+    // พอขึ้นสัปดาห์ใหม่ ของเก่าแก้ไม่ได้อีก จึงใช้ตัดสินรางวัลได้
+    match /weeks/{w}/s/{uid} {
+      allow read: if signedIn();
+      allow create: if mine(uid) && int(w) == weekNo() && boardRow(request.resource.data)
+        && request.resource.data.s <= 300 * weekSec() + 5000;
+      allow update: if mine(uid) && int(w) == weekNo() && boardRow(request.resource.data)
+        && request.resource.data.s - resource.data.s
+          <= 300 * ((request.time.toMillis() - resource.data.at.toMillis()) / 1000) + 5000;
+    }
+    // รับรางวัลของสัปดาห์ที่จบแล้ว ได้สัปดาห์ละครั้งต่อบัญชี แก้หรือลบไม่ได้
+    match /weeks/{w}/c/{uid} {
+      allow get: if mine(uid);
+      allow create: if mine(uid) && int(w) < weekNo() && int(w) >= weekNo() - 5
+        && exists(/databases/$(database)/documents/weeks/$(w)/s/$(uid))
+        && request.resource.data.keys().hasOnly(['n', 'at'])
+        && request.resource.data.n is string && request.resource.data.n.size() <= 24
+        && request.resource.data.at == request.time;
+    }
+    function mine(uid) { return signedIn() && request.auth.uid == uid; }
+    function weekMs() { return request.time.toMillis() + 284400000; }
+    function weekNo() { return math.floor(weekMs() / 604800000.0); }
+    function weekSec() { return (weekMs() % 604800000) / 1000; }
+    function boardRow(d) {
+      return d.keys().hasOnly(['nm', 's', 'a', 'e', 'at']) && d.at == request.time
+        && d.nm is string && d.nm.size() <= 20 && d.s is int && d.s >= 0
+        && d.a is string && d.a.size() <= 12 && d.e is map && d.e.size() <= 7;
+    }
+
     // แข่งสด: ดูได้เฉพาะสองคนในห้อง คนถูกท้าค้นหาคำท้าที่ส่งถึงตัวเองได้
     match /matches/{id} {
       allow get: if signedIn() && (request.auth.uid == resource.data.h || request.auth.uid == resource.data.g);

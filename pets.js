@@ -1,6 +1,6 @@
 // สัตว์เลี้ยง เสื้อผ้า และฉาก วาดบนหุ่นเดียวกันขนาด 200 x 262 ของทุกชิ้นจึงใส่ได้กับสัตว์ทุกตัว
-// r = ระดับ 0 Common, 1 Uncommon, 2 Rare, 3 Mystic, 4 Secret  ราคา (c) กับ Famous (f) คำนวณจากลำดับในตารางด้านล่าง
-const R=['Common','Uncommon','Rare','Mystic','Secret'];
+// r = ระดับ 0 Common, 1 Uncommon, 2 Rare, 3 Mystic, 4 Secret, 5 Exclusive (ได้จากกล่องพิเศษของอันดับ 1-3 ประจำสัปดาห์เท่านั้น ไม่มีราคา)  ราคา (c) กับ Famous (f) คำนวณจากลำดับในตารางด้านล่าง
+const R=['Common','Uncommon','Rare','Mystic','Secret','Exclusive'];
 const SLOT={head:'หมวก',eyes:'แว่น',neck:'คอ',body:'เสื้อ',back:'หลัง',hand:'ของถือ',bg:'ฉาก'};
 const PETS={
  // Common
@@ -61,7 +61,11 @@ const PETS={
  ser:{n:'กระต่ายเทพจุติ',r:4,g:['#ffffff','#fff3cf'],d:'#f5c542',b:'#ffffff',ear:'longg',tail:'puff',x:'ser',sn:'teeth',k:'#f5a0b0',ey:'#c98a0c',bk:'ser',bh:'halo',au:'#ffe27a'},
  auro:{n:'จิ้งจอกแสงเหนือ',r:4,g:['#f0fffb','#a8f5e0','#8fb8ff'],d:'#3fd6c0',b:'#f4fffd',ear:'tip',tail:'auro',x:'auro',ey:'#0f7f9c',bh:'',au:'#6ff5d0'},
  sing:{n:'ราชสีห์หิมพานต์',r:4,g:['#ffe98f','#f5b92e','#d98a12'],d:'#b3201f',b:'#fff2bf',ear:'round',ec:'#e0a020',ei:'#b3201f',tail:'kanok',x:'sing',sn:'muz',ey:'#7a1512',bh:'kanok',au:'#ffcf3d'},
- cosm:{n:'มังกรดาราจักร',r:4,g:['#ff7ad9','#6a4bff','#14205c'],d:'#2bd9ff',b:'#1d2a78',ear:'hornc',tail:'cosm',x:'cosm',sn:'drag',ey:'#fff27a',pu:1,bk:'cosm',bh:'ring',bd:'stars',au:'#b46bff'}};
+ cosm:{n:'มังกรดาราจักร',r:4,g:['#ff7ad9','#6a4bff','#14205c'],d:'#2bd9ff',b:'#1d2a78',ear:'hornc',tail:'cosm',x:'cosm',sn:'drag',ey:'#fff27a',pu:1,bk:'cosm',bh:'ring',bd:'stars',au:'#b46bff'},
+ // Exclusive
+ pega:{n:'เพกาซัสสายรุ้ง',r:5,g:['#ffffff','#fff4fd','#ffe1f4'],d:'#ff8ac2',b:'#ffffff',ear:'pony',tail:'rain',x:'pega',k:'#ff8ac2',ey:'#5a3fd0',bk:'pega',bh:'rain',foot:'#f5c542',au:'#ffd36b'},
+ saku:{n:'แพนด้าซากุระ',r:5,g:['#ffffff','#fff0f4','#ffdbe6'],d:'#e8628f',b:'#fff7fa',ear:'round',ec:'#e8628f',ei:'#ffd0de',limb:'#e8628f',tail:'',x:'saku',sn:'muz',ey:'#6d1238',bh:'saku',au:'#ff9cc0'},
+ raiju:{n:'พยัคฆ์สายฟ้า',r:5,g:['#f4fdff','#8fdcff','#3f74ff'],d:'#10267f',b:'#eafcff',ear:'round',ec:'#2f55d8',ei:'#ffe04a',tail:'bolt',x:'raiju',sn:'muz',ey:'#0a1b66',bh:'storm',au:'#4cc3ff'}};
 const ITEMS={
  // หมวก
  leaf:{n:'ใบไม้บนหัว',s:'head',r:0},cap:{n:'หมวกแก๊ป',s:'head',r:0},daisy:{n:'ดอกเดซี่ทัดหู',s:'head',r:0},bow:{n:'โบว์ติดหัว',s:'head',r:0},party:{n:'หมวกปาร์ตี้',s:'head',r:0},bucket:{n:'หมวกบักเก็ต',s:'head',r:0},beanie:{n:'หมวกไหมพรม',s:'head',r:0},
@@ -109,6 +113,7 @@ const ITEMS={
 const RANGE={pet:{c:[[80,230],[340,720],[1100,2300],[5000,9500],[60000,100000]],f:[[10,25],[40,80],[150,300],[1000,2000],[10000,18000]]},
  item:{c:[[50,180],[220,520],[650,1400],[2000,5200],[30000,50000]],f:[[5,18],[20,50],[80,180],[500,1100],[5000,9000]]}};
 for(const [kind,T] of [['pet',PETS],['item',ITEMS]])for(let r=0;r<5;r++){const ks=Object.keys(T).filter(k=>T[k].r===r);ks.forEach((k,i)=>{const t=i/Math.max(1,ks.length-1),v=a=>a[0]+(a[1]-a[0])*t,q=RANGE[kind];T[k].c=Math.round(v(q.c[r])/10)*10;T[k].f=Math.round(v(q.f[r]))})}
+Object.keys(PETS).filter(k=>PETS[k].r===5).forEach((k,i)=>{PETS[k].c=0;PETS[k].f=20000+i*2500});
 
 let NID=0;const uid=()=>'pz'+(++NID);
 const mir=s=>s+'<g transform="matrix(-1 0 0 1 200 0)">'+s+'</g>';
@@ -152,7 +157,10 @@ const EAR={
  crys:p=>mir(T_('rotate(22 42 58)',E_(40,58,21,11,'#9fdcf5')+E_(40,58,13,6,'#e6fbff'))+P('M76 42L66 12L50 8L64 2L62 -18L74 -2L84 -24L86 2L98 -4L88 14L88 40Z','#bff3ff','stroke="#6fb6ee" stroke-width="2" stroke-linejoin="round"')+P('M74 -2L84 -24L82 8L80 40Z','#fff','opacity=".8"')),
  flame:p=>P('M74 42Q66 20 80 6Q82 18 88 18Q84 -8 102 -30Q104 -8 112 0Q116 -8 114 -16Q134 6 126 42Q100 34 74 42Z','#e0302d')+P('M84 40Q80 24 90 16Q94 22 96 20Q96 2 104 -8Q106 12 114 18Q122 26 116 40Q100 34 84 40Z','#ffc93d')};
 const taper=(p,c)=>L_('M134 190Q176 192 170 154Q166 138 154 146',c,15);
+const BOLT='M0 -22L-11 3H-2L-6 22L12 -6H2L7 -22Z',RAIN=['#ff6f91','#ffb04a','#ffe45c','#6fdc8c','#55b8ff','#a67bff'];
 const TAIL={
+ rain:()=>RAIN.map((c,i)=>L_(`M130 ${172+i*5}Q${186-i*5} ${158+i*6} ${186-i*6} ${210-i*2}`,c,7)).join(''),
+ bolt:()=>P('M130 190L164 182L154 168L184 156L172 142L198 112L190 146L200 152L178 172L186 184L134 204Z','#ffe04a','stroke="#f0a012" stroke-width="3" stroke-linejoin="round"'),
  curl:p=>taper(p,p.tc||p.m),stub:p=>L_('M136 184Q156 178 160 160',p.m,14),puff:p=>E_(146,188,15,15,'#fff')+E_(148,192,10,9,'#eadfe3'),
  thin:p=>L_('M134 194Q166 200 172 176Q176 160 166 156',p.d,5),pig:p=>L_('M138 178Q154 180 152 168Q144 164 146 174Q154 186 166 176',p.d,5),
  tuft:p=>L_('M134 194Q168 200 170 168',p.m,7)+E_(170,160,10,14,p.d),
@@ -173,6 +181,9 @@ const TAIL={
  kanok:()=>L_('M132 196Q176 200 174 168','#f5b92e',9)+P('M158 168Q150 140 166 128Q164 114 178 100Q176 116 186 120Q198 134 190 154Q184 170 170 174Z','#d8343f')+P('M166 162Q162 144 172 136Q172 126 178 116Q180 128 184 134Q188 148 180 160Z','#ffe07a')};
 const ring12=(r,f)=>Array.from({length:14},(_,i)=>i*360/14).map(a=>T_(`rotate(${a} 100 84)`,f(r))).join('');
 const BEHIND={
+ rain:()=>RAIN.map((c,i)=>L_(`M${2+i*7} 100A${98-i*7} ${102-i*7} 0 0 1 ${198-i*7} 100`,c,7.5,'style="stroke-linecap:butt"')).join('')+mir(E_(16,104,17,12,'#fff')+E_(32,110,15,11,'#fff')+E_(4,110,13,9,'#fff')),
+ saku:()=>L_('M22 118A88 88 0 1 1 178 118','#8a5a4a',6)+mir(L_('M40 12Q28 4 24 -10M16 60Q4 54 -2 42','#8a5a4a',4))+[[-118,15],[-96,11],[-76,16],[-54,12],[-32,17],[-11,12],[11,16],[32,12],[54,17],[76,12],[96,15],[118,11]].map(([a,z],i)=>{const t=a*Math.PI/180;return flower(100+Math.sin(t)*90,66-Math.cos(t)*88,z*.72,i%3===1?'#fff0f5':i%3?'#ff8fb5':'#ffb3cd','#ffd94a')}).join('')+[[6,150],[192,158],[-2,100],[204,112]].map(([x,y],i)=>E_(x,y,6,3.6,'#ff9cc0',`transform="rotate(${i*50-30} ${x} ${y})"`)).join(''),
+ storm:()=>E_(100,66,90,90,'none','stroke="#bff0ff" stroke-width="3" stroke-dasharray="60 16"')+E_(100,66,82,82,'#1c2f9a','opacity=".55"')+[-112,-75,-38,0,38,75,112].map((a,i)=>T_(`rotate(${a} 100 66) translate(100 ${i%2?-20:-26}) scale(${i%2?.85:1.1})`,P(BOLT,i%2?'#8fe6ff':'#ffe04a','stroke="#fff" stroke-width="2" stroke-linejoin="round"'))).join(''),
  mane:p=>ring12(0,()=>E_(100,28,18,20,p.d))+E_(100,84,60,56,p.d),
  spike:p=>Array.from({length:19},(_,i)=>-126+i*14).map(a=>T_(`rotate(${a} 100 88)`,P('M86 46L100 14L114 46Z',p.d))).join('')+E_(100,86,58,52,p.d)+Array.from({length:12},(_,i)=>20+i*14).map(a=>T_(`rotate(${a} 100 170)`,P('M90 126L100 112L110 126Z',p.d))).join(''),
  dino:p=>[-52,-26,0,26,52].map(a=>T_(`rotate(${a} 100 86)`,P('M86 42L100 14L114 42Z',p.d))).join(''),
@@ -182,6 +193,7 @@ const BEHIND={
  ring:()=>'',
  kanok:()=>ring12(0,()=>P('M82 44Q74 20 92 8Q92 -8 104 -22Q104 -6 114 4Q126 20 118 44Z','#d8343f')+P('M90 42Q86 22 97 12Q98 2 103 -6Q106 8 110 16Q114 28 110 42Z','#ffd24a'))+E_(100,84,60,54,'#b3201f')};
 const BKP={
+ pega:()=>mir([['M80 136Q50 58 -14 36Q-14 54 0 62Q-8 78 10 82Q4 98 24 98Q22 114 42 112Q50 130 80 148Z','#ffffff'],['M80 146Q44 96 -8 96Q-2 112 14 114Q12 130 32 130Q36 144 54 142Q64 152 82 156Z','#ffe1f4'],['M82 156Q52 140 14 158Q24 168 36 166Q42 176 56 172Q70 174 84 168Z','#d9e6ff']].map(([d,c])=>P(d,c,'stroke="#f5b8dc" stroke-width="2.5" stroke-linejoin="round"')).join('')+L_('M4 48Q44 66 70 122','#ffb04a',4)+L_('M2 104Q40 110 68 142','#55b8ff',4)),
  drag:p=>mir(P('M70 152Q34 120 16 136Q26 146 24 160Q38 158 42 170Q56 164 72 172Z',p.d)),
  bat:p=>mir(P('M74 148Q44 104 2 112Q16 126 10 146Q26 142 32 158Q46 150 54 166Q62 160 74 170Z',p.d)+L_('M72 152Q40 120 10 116M72 156L32 154',p.m,2.5)),
  bee:()=>mir(T_('rotate(-24 54 140)',E_(40,138,34,18,'#dff4ff','stroke="#9fc9e6" stroke-width="2.5" opacity=".92"'))+T_('rotate(16 54 164)',E_(46,166,24,13,'#dff4ff','stroke="#9fc9e6" stroke-width="2.5" opacity=".92"'))),
@@ -191,6 +203,9 @@ const BKP={
 const BDP={scale:()=>L_('M78 162H122M74 176H126M78 190H122','#dfc268',2.5),bee:p=>clip(BODYD,`<rect x="50" y="150" width="100" height="12" fill="${p.d}"/><rect x="50" y="174" width="100" height="12" fill="${p.d}"/>`),stars:()=>spark(88,164,6,'#fff27a')+spark(112,182,8,'#9ff6ff')+E_(106,156,2,2,'#fff')+E_(84,188,2,2,'#fff')};
 const face=(s)=>clip(HEADD,s);
 const FACE={
+ pega:()=>P('M91 42L100 -38L109 42Z','#ffe27a','stroke="#f0a92c" stroke-width="2"')+L_('M94 24L107 15M96 4L105 -3M92 38L109 29','#ff8ac2',3)+['#ff6f91','#ffb04a','#ffe45c','#55b8ff','#a67bff'].map((c,i)=>L_(`M${98-i*1.5} ${40+i*2}Q${58+i*3} ${24+i*8} ${46+i*4} ${106-i*5}`,c,7)).join('')+mir(E_(58,106,4,4,'#ffe27a')),
+ saku:()=>mir(T_('rotate(24 76 86)',E_(76,87,16,20,'#f58fb0')))+flower(100,46,9,'#ff8fb5')+flower(80,42,6,'#ffd0de')+flower(120,42,6,'#ffd0de')+mir(E_(56,108,9,5,'#ffb3cd')),
+ raiju:p=>T_('translate(100 48) scale(.95)',P(BOLT,'#ffe04a','stroke="#f0a012" stroke-width="2.5" stroke-linejoin="round"'))+mir(L_('M80 36L84 50L78 52L84 64',p.d,5)+L_('M44 78L58 76L56 84L68 84M45 98L58 96L57 103L67 102',p.d,4.5)+E_(74,106,20,16,p.b,'opacity=".8"')),
  stripe:p=>L_('M100 38V54M86 41L89 54M114 41L111 54',p.d,5)+mir(L_('M47 88H60M49 99L61 97',p.d,4)),
  tiger:p=>mir(E_(74,104,24,20,p.b))+L_('M100 36V56M84 38L89 58M116 38L111 58',p.d,6)+mir(L_('M45 78L64 82M45 92L62 93M51 106L64 102',p.d,5)+E_(76,66,9,5,p.b)),
  patch:p=>E_(124,80,24,27,p.d,'opacity=".55"')+mir(P('M56 46Q26 46 28 88Q30 114 46 110Q62 100 64 60Z',p.d)),
@@ -351,8 +366,8 @@ const HAND={
  orb:()=>grad(['#ff9ee8','#6a4bff','#12206a'],u=>E_(156,148,27,27,u))+E_(156,148,40,11,'none','stroke="#ffe07a" stroke-width="3" transform="rotate(-20 156 148)"')+spark(150,142,10,'#fff','tw')+spark(168,158,6,'#9ff6ff','tw')+E_(144,158,2,2,'#fff')+E_(164,134,2,2,'#fff')+E_(146,134,6,4,'#fff','opacity=".55" transform="rotate(-30 146 134)"')+E_(120,162,5,5,'#ff7ad9')+E_(192,134,4,4,'#5ff5b0')};
 
 const aura=p=>{if(p.r<3)return '';const c=p.au,i=uid(),g=`<radialGradient id="${i}"><stop offset="0" stop-color="${c}" stop-opacity=".85"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><ellipse cx="100" cy="104" rx="126" ry="130" fill="url(#${i})"/>`;
- return g+(p.r===4?`<radialGradient id="${i}r" gradientUnits="userSpaceOnUse" cx="100" cy="104" r="128"><stop offset=".45" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><g class="ray">${Array.from({length:12},(_,k)=>T_(`rotate(${k*30} 100 104)`,P(k%2?'M94 104L84 -24L116 -24L106 104Z':'M97 104L92 -12L108 -12L103 104Z',`url(#${i}r)`))).join('')}</g>`:'')};
-const glit=p=>p.r<3?'':[[18,20,9],[184,30,11],[10,120,7],[190,110,8]].concat(p.r===4?[[36,-18,12],[164,-22,10],[6,70,6],[196,70,7],[28,178,9],[180,206,8]]:[]).map(([x,y,s],k)=>spark(x,y,s,k%2?'#fff':p.au,'tw')).join('');
+ return g+(p.r>=4?`<radialGradient id="${i}r" gradientUnits="userSpaceOnUse" cx="100" cy="104" r="128"><stop offset=".45" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><g class="ray">${Array.from({length:12},(_,k)=>T_(`rotate(${k*30} 100 104)`,P(k%2?'M94 104L84 -24L116 -24L106 104Z':'M97 104L92 -12L108 -12L103 104Z',`url(#${i}r)`))).join('')}</g>`:'')};
+const glit=p=>p.r<3?'':[[18,20,9],[184,30,11],[10,120,7],[190,110,8]].concat(p.r>=4?[[36,-18,12],[164,-22,10],[6,70,6],[196,70,7],[28,178,9],[180,206,8]]:[]).map(([x,y,s],k)=>spark(x,y,s,k%2?'#fff':p.au,'tw')).join('');
 function petSvg(id,eq={},box='0 -42 200 264'){
  const q=PETS[id]||PETS.cat,p={...q};let defs='';if(p.g){const i=uid();defs=`<linearGradient id="${i}" x1=".1" y1="0" x2=".5" y2="1">${p.g.map((c,k)=>`<stop offset="${k/(p.g.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;p.m=`url(#${i})`}
  const g=(s,t)=>eq[s]&&t[eq[s]]?t[eq[s]]():'',limb=p.limb||p.bm||p.m,foot=p.foot||limb,sl=eq.body&&ITEMS[eq.body]&&ITEMS[eq.body].sl,on=(t,k)=>t[k]?t[k](p):'',up=s=>p.up&&s?T_(`translate(0 ${p.up})`,s):s;
