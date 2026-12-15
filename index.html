@@ -241,9 +241,9 @@ dialog::backdrop{background:#0b0c1fcc}
 .show{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.show .cell{background:var(--edge)}.show .th{height:118px}
 .many{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}.many .th{height:66px;border-radius:9px}.many button{padding:0;border-radius:11px;border:2.5px solid transparent;min-height:0}.many button[aria-pressed=true]{border-color:var(--red)}
 #pedit label{display:block;font-weight:600;margin-top:12px}#pedit input{width:100%;height:48px;margin-top:6px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-size:16px}
-.x{position:absolute;right:10px;top:10px;z-index:3;min-width:44px;border-radius:22px;background:#fff;color:#15162b;font-weight:600;padding:0 16px}
+.shut{position:absolute;right:10px;top:10px;z-index:3;min-width:44px;border-radius:22px;background:#fff;color:#15162b;font-weight:600;padding:0 16px}
 </style>
-<dialog id="prof" aria-label="โปรไฟล์"><div class="hero"><div id="hsc"></div><div class="pt" id="hpt"></div><button class="x" id="px">ปิด</button></div><div class="pbody">
+<dialog id="prof" aria-label="โปรไฟล์"><div class="hero"><div id="hsc"></div><div class="pt" id="hpt"></div><button class="shut" id="px">ปิด</button></div><div class="pbody">
 <div id="pview"></div>
 <div id="pedit"><label for="nm">ชื่อที่เพื่อนจะเห็น</label><input id="nm" maxlength="20" placeholder="ตั้งชื่อเล่น" autocomplete="off"><label for="bio">แนะนำตัว</label><input id="bio" maxlength="60" placeholder="เช่น ตั้งใจติดหมอปีนี้" autocomplete="off"></div>
 <div id="pmore"></div></div></dialog>
