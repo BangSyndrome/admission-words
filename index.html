@@ -50,6 +50,7 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 <header class="in"><h1 class="en">Admission Words</h1><p id="tot"><span class="coin" id="hc"><i></i><b id="cn">0</b> เหรียญ</span><br>จำได้ <span id="kn">0</span> / 1,855 คำ</p></header>
 <div class="in" id="modes"><button id="theme" aria-label="เปลี่ยนเป็นโหมดมืด"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button><div class="seg" role="group" aria-label="โหมด"><button id="mc" aria-pressed="true">การ์ด</button><button id="mq" aria-pressed="false">ตอบเร็ว</button><button id="mz" aria-pressed="false">เติมคำ</button><button id="mp" aria-pressed="false">สัตว์</button><button id="mg" aria-pressed="false">ตู้สุ่ม</button><button id="mf" aria-pressed="false">เพื่อน</button></div></div>
 <div class="in" id="warn" hidden><button>ยังไม่ได้ล็อกอิน เหรียญอยู่แค่ในเครื่องนี้ แตะเพื่อล็อกอิน</button></div>
+<div class="in" id="vwrap"><button id="vbar" hidden><span class="vic"></span><span class="vmn"><span class="vln"><b id="vnm"></b><span id="vxp"></span></span><span class="du-bar"><i id="vfl"></i></span></span></button></div>
 <nav class="abc" id="abc" aria-label="เลือกหมวดตัวอักษร"></nav>
 <div class="in opt">
 <button id="dir" aria-pressed="false">ไทย → อังกฤษ</button>
@@ -252,6 +253,7 @@ dialog::backdrop{background:#0b0c1fcc}
 #pedit label{display:block;font-weight:600;margin-top:12px}#pedit input{width:100%;height:48px;margin-top:6px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-size:16px}
 .shut{position:absolute;right:10px;top:10px;z-index:3;min-width:44px;border-radius:22px;background:#fff;color:#15162b;font-weight:600;padding:0 16px}
 </style>
+<dialog id="exam" aria-label="แรงค์คำศัพท์"><div id="xbox"></div></dialog>
 <dialog id="duel" aria-label="แข่งสด"><div id="dbox"></div></dialog>
 <div id="inv" role="alertdialog" aria-label="มีคนท้าแข่ง" hidden></div>
 <dialog id="prof" aria-label="โปรไฟล์"><div class="hero"><div id="hsc"></div><div class="pt" id="hpt"></div><button class="shut" id="px">ปิด</button></div><div class="pbody">
@@ -284,9 +286,9 @@ dialog::backdrop{background:#0b0c1fcc}
 .du-bar{height:10px;border-radius:5px;background:var(--hl);overflow:hidden;margin:6px 0 4px}.du-bar i{display:block;height:100%;background:var(--fill);border-radius:5px}
 #pDuel details{margin-top:12px}#pDuel summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px}#pDuel details .p{font-size:14px;margin-top:8px}#dmsg{margin-top:8px;font-weight:500}#dmsg:empty{display:none}
 .tbl{overflow-x:auto}.tbl table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.tbl th,.tbl td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left;font-weight:600}
-#duel{background:var(--bg);width:min(560px,100vw);min-height:min(700px,100dvh)}#duel[open]{display:block}
-@media(max-width:600px){#duel{border-radius:0;height:100dvh;margin:0}}
-#dbox{padding:18px 16px 24px}#dbox h2{font-size:24px;font-weight:600}#dbox .pick button{background:var(--card);flex:0 1 auto;min-width:64px;padding:0 14px}#dbox .pick button[aria-pressed=true]{background:var(--fill)}#dbox .pick button:disabled{opacity:.45;cursor:default}
+:is(#duel,#exam){background:var(--bg);width:min(560px,100vw);min-height:min(700px,100dvh)}:is(#duel,#exam)[open]{display:block}
+@media(max-width:600px){:is(#duel,#exam){border-radius:0;height:100dvh;margin:0}}
+:is(#dbox,#xbox){padding:18px 16px 24px}:is(#dbox,#xbox) h2{font-size:24px;font-weight:600}#dbox .pick button{background:var(--card);flex:0 1 auto;min-width:64px;padding:0 14px}#dbox .pick button[aria-pressed=true]{background:var(--fill)}#dbox .pick button:disabled{opacity:.45;cursor:default}
 .du-sl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;flex:0 0 calc(100% + 32px)}#dbox .du-sl button{flex:none;min-width:52px}#dbox>.p{margin-top:12px}
 .du-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.du-top button{text-decoration:underline;text-underline-offset:3px;padding:0 4px}
 .du-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:end;text-align:center}.du-vs .who svg{width:84px;height:98px;display:block;margin:0 auto}.du-vs .who b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.du-vs .who span{font-size:13px;color:var(--soft)}
@@ -296,6 +298,13 @@ dialog::backdrop{background:#0b0c1fcc}
 .du-big{font-size:clamp(64px,22vw,110px);font-weight:600;line-height:1.1;text-align:center;margin:22px 0}
 #dbox:not(.run) .du-vs{margin:14px 0 10px}.du-c{text-align:center}.du-sum{background:var(--card);border-radius:14px;padding:16px;margin-top:14px}
 .du-sum .ln{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:17px}.du-sum .ln b{font-weight:600;font-variant-numeric:tabular-nums}
+#vwrap{padding-top:10px}[data-mode=p] #vwrap,[data-mode=g] #vwrap,[data-mode=f] #vwrap,.play #vwrap{display:none}
+#vbar{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:var(--card);border-radius:12px;padding:6px 12px 6px 8px;min-height:54px}#vbar[hidden]{display:none}.vic svg{width:40px;height:40px;display:block}
+.vln{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:14px}.vln b{font-weight:600;font-size:16px}#vbar .du-bar{display:block;margin:3px 0 0;height:8px}#vbar.vok #vxp{font-weight:600;color:var(--red)}#vbar.vok #vfl{background:var(--red)}
+.vhd{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}.vhd svg{width:84px;height:84px;display:block}.vhd b{display:block;font-size:24px;font-weight:600;line-height:1.3}.vhd span{font-size:15px;color:var(--soft)}#xbox .du-sum p{margin-top:10px}#xbox .du-sum .p{font-size:15px}#xbox h3{font-size:18px;font-weight:600;margin:22px 0 4px}#xbox>.p{margin-top:12px}
+.vls{list-style:none;margin:0;padding:0}.vls li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);font-size:15px}.vls svg{width:46px;height:46px;display:block}.vls b{display:block;font-weight:600;font-size:17px;line-height:1.3}.vls small{font-size:14px;color:var(--soft)}.vls .vme{background:var(--card);border-radius:12px;border-color:transparent}.vls .vlk svg{filter:grayscale(1);opacity:.5}
+.vpg{background:var(--card);border-radius:14px;padding:16px 16px 10px}.vtx{font-size:18px;line-height:1.65;text-wrap:pretty}.vtx u{text-decoration:none;display:inline-block;min-width:4.6em;border-bottom:2.5px solid var(--ink);margin:0 2px}.vtx b{font-weight:700;background:linear-gradient(transparent 58%,var(--hl) 58% 94%,transparent 94%)}.vq{font-weight:600;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}#xfb{min-height:26px;font-weight:600}
+.vbig svg{width:140px;height:140px;display:block;margin:0 auto 6px}.vrow svg{height:72px}
 #inv{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:536px;margin:auto;background:var(--fill);color:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px #0006}#inv b{font-size:18px;font-weight:600;display:block;line-height:1.35}#inv p{font-size:15px}
 #inv div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#inv button{min-height:50px;border-radius:12px;font-weight:600;border:1.5px solid currentColor}#inv button:first-child{background:var(--card);color:var(--ink);border-color:transparent}#inv button:disabled{opacity:.5}
 </style>
@@ -335,7 +344,7 @@ const mark=(i,v)=>{st[i]=v;dirty[i]=v;keep();save&&save();stats();setup()};
 const inL=i=>L==='*'||W[i][0][0].toUpperCase()===L;
 const letters=()=>[...new Set(W.map(w=>w[0][0].toUpperCase()))];
 
-const stats=()=>{
+const stats=()=>{drawV();
   $('kn').textContent=st.filter(x=>x===2).length.toLocaleString('en-US');
   for(const b of $('abc').children){const l=b.dataset.l,a=W.map((w,i)=>i).filter(i=>l==='*'||W[i][0][0].toUpperCase()===l);
     b.style.setProperty('--p',100*a.filter(i=>st[i]===2).length/a.length+'%')}
@@ -428,18 +437,18 @@ $('q').oninput=()=>{lim=100;list()};$('more').onclick=()=>{lim+=100;list()};
 const SLOW=.7,FAST=.35,MED=[[100,'เพชร',5,'#3f6fd8','#a8ecfb','#3fa9cf'],[90,'ทอง',3,'#d8343f','#f8cf45','#c48a12'],[80,'เงิน',2,'#4477b8','#dfe4ec','#8f99ab'],[70,'ทองแดง',1,'#2f8f6b','#dd9a62','#9a5a2a']];
 const medal=m=>'<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M14 2h14l8 26-12 6zM46 2H32l-8 26 12 6z" fill="'+m[3]+'"/><path d="M14 2h7l10 28-7 4z" fill="#0002"/><circle cx="30" cy="46" r="21" fill="'+m[5]+'"/><circle cx="30" cy="46" r="17" fill="'+m[4]+'"/><path d="M30 34l3.6 7.6 8.2 1-6 5.8 1.5 8.2L30 52.6l-7.3 4 1.5-8.2-6-5.8 8.2-1z" fill="'+m[5]+'"/><path d="M17 40a15 15 0 0 1 10-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
 for(const m of [...MED].reverse()){const d=el('div');d.innerHTML=medal(m);d.append(el('b','',m[1]),(m[0]===100?'ถูกครบ':m[0]+'% ขึ้นไป'),el('br'),el('span','',''));$('tiers').append(d)}
-const GK='admgame1',fresh=()=>({u:Math.random().toString(36).slice(2,12),c:0,t:0,g:0,r:0,p:[],i:[],a:'',e:{},nm:'',fr:{},del:{},bio:'',show:[],rl:{},kp:0,kw:0,kl:0,mt:{},md:[],base:{c:0,t:0,g:0},pend:0});
-const ADD=['c','t','g','kp','kw','kl'],baseOf=o=>Object.fromEntries(ADD.map(k=>[k,num(o[k])]));
+const GK='admgame1',fresh=()=>({u:Math.random().toString(36).slice(2,12),c:0,t:0,g:0,r:0,p:[],i:[],a:'',e:{},nm:'',fr:{},del:{},bio:'',show:[],rl:{},kp:0,kw:0,kl:0,mt:{},md:[],vr:0,xd:0,base:{c:0,t:0,g:0},pend:0});
+const ADD=['c','t','g','kp','kw','kl','xd'],baseOf=o=>Object.fromEntries(ADD.map(k=>[k,num(o[k])]));
 const num=(x,m)=>Math.min(Math.max(0,Math.round(+x)||0),m||1e9);
 const bestL=(...a)=>{const o={};for(const m of a)for(const k in m||{})if(/^[A-Z]$/.test(k)){const v=num(m[k],100);if(v&&!(o[k]>=v))o[k]=v}return o};
-const tidy=o=>{const f=fresh(),x={...f,...JSON.parse(JSON.stringify(o||{}))};x.u=String(x.u||f.u).slice(0,24);for(const k of [...ADD,'r'])x[k]=num(x[k]);x.md=(Array.isArray(x.md)?x.md:[]).filter(k=>/^\w{1,30}$/.test(k)).slice(-40);{const m={};for(const k in x.mt||{})if(/^\w{1,30}$/.test(k)&&!x.md.includes(k))m[k]=num(x.mt[k],10000);x.mt=m}const ids=(...a)=>[...new Set([].concat(...a.map(v=>Array.isArray(v)?v:[])).filter(k=>/^[a-z0-9]{1,12}$/.test(k)))];x.p=ids(x.p,x.pp);x.i=ids(x.i,x.ii);x.show=ids(x.show).filter(k=>PETS[k]&&x.p.includes(k)).slice(0,6);x.bio=String(x.bio||'').slice(0,60);x.rl=bestL(x.rl);if(!x.p.includes(x.a)||!PETS[x.a])x.a=x.p.find(k=>PETS[k])||'';x.nm=String(x.nm||'').slice(0,20);x.base={...f.base,...x.base};return x};
+const tidy=o=>{const f=fresh(),x={...f,...JSON.parse(JSON.stringify(o||{}))};x.u=String(x.u||f.u).slice(0,24);for(const k of [...ADD,'r'])x[k]=num(x[k]);x.vr=num(x.vr,9);x.md=(Array.isArray(x.md)?x.md:[]).filter(k=>/^\w{1,30}$/.test(k)).slice(-40);{const m={};for(const k in x.mt||{})if(/^\w{1,30}$/.test(k)&&!x.md.includes(k))m[k]=num(x.mt[k],10000);x.mt=m}const ids=(...a)=>[...new Set([].concat(...a.map(v=>Array.isArray(v)?v:[])).filter(k=>/^[a-z0-9]{1,12}$/.test(k)))];x.p=ids(x.p,x.pp);x.i=ids(x.i,x.ii);x.show=ids(x.show).filter(k=>PETS[k]&&x.p.includes(k)).slice(0,6);x.bio=String(x.bio||'').slice(0,60);x.rl=bestL(x.rl);if(!x.p.includes(x.a)||!PETS[x.a])x.a=x.p.find(k=>PETS[k])||'';x.nm=String(x.nm||'').slice(0,20);x.base={...f.base,...x.base};return x};
 let E=fresh(),tryOn=null,tab='pet',by='t',saveG=null;
 try{E=tidy(JSON.parse(localStorage.getItem(GK)||'{}'))}catch(e){}
 const keepG=()=>{try{localStorage.setItem(GK,JSON.stringify(E))}catch(e){}$('cn').textContent=E.c.toLocaleString('en-US')};
 const touch=()=>{E.pp=E.p;E.ii=E.i;E.pend=(E.pend||0)+1;keepG();saveG&&saveG()};keepG();
 const merge=(a,b)=>{ // a: this device, b: saved elsewhere
   if(!a.pend)return tidy({...b,syn:1,base:baseOf(b),pend:0});
-  const o={...b,...a,u:b.u||a.u,nm:a.syn?a.nm:a.nm||b.nm,a:a.a||b.a,p:[...(b.p||[]),...(b.pp||[]),...a.p],i:[...(b.i||[]),...(b.ii||[]),...a.i],syn:1,bio:a.syn?a.bio:a.bio||b.bio||'',show:a.syn||a.show.length?a.show:b.show,e:{...b.e,...a.e},del:{...b.del,...a.del},im:{...b.im,...a.im},r:Math.max(a.r,b.r||0),rl:bestL(b.rl,a.rl),fr:{...b.fr},mt:{...b.mt,...a.mt},md:[...new Set([...(b.md||[]),...a.md])]};
+  const o={...b,...a,u:b.u||a.u,nm:a.syn?a.nm:a.nm||b.nm,a:a.a||b.a,p:[...(b.p||[]),...(b.pp||[]),...a.p],i:[...(b.i||[]),...(b.ii||[]),...a.i],syn:1,bio:a.syn?a.bio:a.bio||b.bio||'',show:a.syn||a.show.length?a.show:b.show,e:{...b.e,...a.e},del:{...b.del,...a.del},im:{...b.im,...a.im},r:Math.max(a.r,b.r||0),vr:Math.max(a.vr,num(b.vr,9)),rl:bestL(b.rl,a.rl),fr:{...b.fr},mt:{...b.mt,...a.mt},md:[...new Set([...(b.md||[]),...a.md])]};
   for(const k of ADD)o[k]=Math.max(0,num(b[k])+a[k]-(a.base[k]||0));
   for(const k in a.fr)if(!o.fr[k]||a.fr[k].at>=o.fr[k].at)o.fr[k]=a.fr[k];
   for(const k in o.del)if(!(k in a.fr))delete o.fr[k];
@@ -521,10 +530,10 @@ const b64=0,chk=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return
 const un64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
 const known=()=>st.filter(x=>x===2).length;
 const C=window.cloud,UK='admuid';let U=null,LV={},unF=null,lastP='',gok=0;
-const card4=()=>({nm:E.nm,t:E.t,r:E.r,k:known(),g:E.g,a:E.a,e:{...wear(E.a),_l:{...E.rl,rk:[E.kp,E.kw,E.kl]}},l:E.rl,kp:E.kp,kw:E.kw,kl:E.kl,f:fame(),b:E.bio||'',p:ownP(),s:(E.show||[]).map(i=>({i,e:wear(i)}))});let oldRules=0;
+const card4=()=>({nm:E.nm,t:E.t,r:E.r,k:known(),g:E.g,a:E.a,e:{...wear(E.a),_l:{...E.rl,rk:[E.kp,E.kw,E.kl,E.vr]}},l:E.rl,vr:E.vr,kp:E.kp,kw:E.kw,kl:E.kl,f:fame(),b:E.bio||'',p:ownP(),s:(E.show||[]).map(i=>({i,e:wear(i)}))});let oldRules=0;
 const eqOf=o=>{const e={};for(const s in SLOT){const k=(o||{})[s];if(ITEMS[k]&&ITEMS[k].s===s)e[s]=k}return e},petsOf=a=>(Array.isArray(a)?a:[]).filter(k=>typeof k==='string'&&PETS[k]);
-const pal=(u,d)=>{d=d||{};const q=((d.e||{})._l||{}).rk||[];return {u,kp:num(q[0],1e6),kw:num(q[1]),kl:num(q[2]),nm:String(d.nm||'').slice(0,20),b:String(d.b||'').slice(0,60),t:num(d.t),r:num(d.r,100),k:num(d.k,W.length),g:num(d.g),f:fameOf(d.a,eqOf(d.e)),a:PETS[d.a]?d.a:'',e:eqOf(d.e),l:bestL((d.e||{})._l),p:petsOf(d.p).slice(0,200),s:(Array.isArray(d.s)?d.s:[]).filter(x=>x&&PETS[x.i]).slice(0,6).map(x=>({i:x.i,e:eqOf(x.e)})),at:num(d.at,4e9)}};
-const sendP=async()=>{const {l:_,kp:_1,kw:_2,kl:_3,...d}=card4(),j=JSON.stringify(d);if(!U||!gok||j===lastP)return;const at=Math.floor(Date.now()/1000);
+const pal=(u,d)=>{d=d||{};const q=((d.e||{})._l||{}).rk||[];return {u,kp:num(q[0],1e6),kw:num(q[1]),kl:num(q[2]),vr:num(q[3],9),nm:String(d.nm||'').slice(0,20),b:String(d.b||'').slice(0,60),t:num(d.t),r:num(d.r,100),k:num(d.k,W.length),g:num(d.g),f:fameOf(d.a,eqOf(d.e)),a:PETS[d.a]?d.a:'',e:eqOf(d.e),l:bestL((d.e||{})._l),p:petsOf(d.p).slice(0,200),s:(Array.isArray(d.s)?d.s:[]).filter(x=>x&&PETS[x.i]).slice(0,6).map(x=>({i:x.i,e:eqOf(x.e)})),at:num(d.at,4e9)}};
+const sendP=async()=>{const {l:_,kp:_1,kw:_2,kl:_3,vr:_4,...d}=card4(),j=JSON.stringify(d);if(!U||!gok||j===lastP)return;const at=Math.floor(Date.now()/1000);
   if(!oldRules)try{await C.setPlayer({...d,at});lastP=j;return}catch(e){if(e.code!=='permission-denied')throw e;oldRules=1}
   const {f,b,p,s,...o}=d;o.e={...o.e};delete o.e.hand;if(Object.keys(o.e).length>6)delete o.e._l;await C.setPlayer({...o,at});lastP=j};
 const okStat=()=>stat(oldRules?'บันทึกขึ้นบัญชีแล้ว แต่เพื่อนยังไม่เห็นคำแนะนำตัวกับตู้โชว์ ต้องวาง Rules ชุดใหม่ใน Firebase':'บันทึกขึ้นบัญชีแล้ว');
@@ -552,7 +561,7 @@ const openProf=f=>{PR=f;const D=$('prof'),me=!!f.me,V=$('pview'),M=$('pmore');$(
   $('hsc').innerHTML=bgSvg((f.e||{}).bg||'');$('hpt').innerHTML=f.a?petSvg(f.a,f.e):'';
   const fm=el('div','fam');fm.append(el('b','',nf(f.f)),'Famous ของตัวนี้รวมของที่ใส่');const fs=el('div','facts'),fact=(a,b)=>{const d=el('div');d.append(el('b','',a),b);fs.append(d)};
   fact(nf(f.t),'คะแนนรวม');fact(f.r+'%','รอบดีที่สุด');fact(nf(f.k),'คำที่จำได้');
-  V.replaceChildren(...(me?[]:[el('h2','',f.nm||'เพื่อน'),...(f.b?[el('p','bio',f.b)]:[])]),fm,rankRow(f.kp,f.kw,f.kl),fs);
+  V.replaceChildren(...(me?[]:[el('h2','',f.nm||'เพื่อน'),...(f.b?[el('p','bio',f.b)]:[])]),fm,rankRow(f.kp,f.kw,f.kl),vRow(f.vr),fs);
   const out=[el('h3','','ตู้โชว์')],sh=f.s.length?f.s:f.a?[{i:f.a,e:f.e}]:[];
   if(sh.length){const g=el('div','show');g.append(...sh.map(x=>{const c=el('div','cell');c.append(thumb(x.i,x.e),el('b','',PETS[x.i].n),chip(PETS[x.i].r));return c}));out.push(g)}else out.push(el('p','p',me?'ยังไม่มีสัตว์เลี้ยง ไปสุ่มหรือซื้อตัวแรกก่อน':'ยังไม่มีสัตว์เลี้ยง'));
   const ps=[...f.p].sort((a,b)=>PETS[b].f-PETS[a].f);
@@ -634,7 +643,7 @@ const choices=i=>{const ini=k=>W[k][0][0].toUpperCase(),p=W[i][1].split(',')[0],
   add(near,j=>W[j][1].split(',')[0]===p,4);add(near,()=>1,4);if(out.length<3)add(all,j=>W[j][1].split(',')[0]===p,4);
   return mix(out)};
 // เติมคำ: ตัวหลอกต้องชนิดเดียวกัน และไม่ใช่คำที่ใส่ช่องเดียวกันแล้วถูกด้วย
-const gaps=i=>{const ini=W[i][0][0].toUpperCase(),p=W[i][1].split(',')[0],out=[i],bad=new Set(X[i][3]),all=mix(W.map((w,j)=>j).filter(j=>j!==i&&W[j][0][0].toUpperCase()===ini&&W[j][0]!==W[i][0]));
+const gaps=(i,ban=[])=>{const ini=W[i][0][0].toUpperCase(),p=W[i][1].split(',')[0],out=[i],bad=new Set([...X[i][3],...ban]),all=mix(W.map((w,j)=>j).filter(j=>j!==i&&W[j][0][0].toUpperCase()===ini&&W[j][0]!==W[i][0]));
   const add=f=>{for(const j of all)if(out.length<4&&!out.includes(j)&&f(j))out.push(j)};
   add(j=>W[j][1].split(',')[0]===p&&!bad.has(j)&&!clash(i,j));add(j=>!bad.has(j)&&!clash(i,j)&&!W[j][1].split(',').includes(p));add(j=>!bad.has(j)&&!clash(i,j));add(()=>1);return mix(out)};
 const begin=()=>{stop();const Z=mode==='z';if(Z&&!X)return;const q=mix(pool()).slice(0,qz.n);G={q,at:0,pts:0,ok:0,run:0,top:0,ms:0,miss:[],s:Z?qz.z:qz.s,L,z:Z};view('run');scrollTo(0,0);ask()};
@@ -661,11 +670,11 @@ const finish=()=>{const g=G,n=g.q.length,key=(g.z?'z':'')+n+'-'+g.s,old=best[key
   if(rec){best[key]=g.pts;bdirty=1;keep();save&&save()}
   const pct=Math.floor(g.ok/n*100),slow=g.ms/n/(g.s*1000),m=MED.find(x=>pct>=x[0]),fast=slow<=FAST,win=m&&slow<=SLOW&&n>=10?Math.round(g.ok*m[2]*(fast?1.5:1)*(g.z?2:1)):0;
   E.t+=g.pts;E.g++;const score=Math.round(g.pts/n/2),lt=g.z||g.L==='*'?'':g.L,full=W.filter(w=>w[0][0].toUpperCase()===lt).length,cnt=lt&&n>=Math.min(10,full),was=E.rl[lt]||0;
-  if(n>=10&&!g.z)E.r=Math.max(E.r,score);if(cnt)E.rl=bestL(E.rl,{[lt]:score});E.c+=win;touch();
+  if(n>=10&&!g.z)E.r=Math.max(E.r,score);if(cnt)E.rl=bestL(E.rl,{[lt]:score});E.c+=win;const bk=Math.min(E.xd,g.ok*PAY);E.xd-=bk;touch();
   const wb=el('div','won'),wt=el('div');
   if(win){wb.innerHTML=medal(m);wt.append(el('b','','เหรียญ'+m[1]+' +'+fmt(win)),'ถูก '+pct+'%'+(fast?' และเร็วมาก ได้ ×1.5':'')+' มีทั้งหมด '+fmt(E.c)+' เหรียญ')}
   else wt.append(el('b','','รอบนี้ยังไม่ได้เหรียญ'),n<10?'ต้องเล่นอย่างน้อย 10 ข้อ':!m?'ถูก '+pct+'% ต้องได้ 70% ขึ้นไป':'ถูก '+pct+'% แล้ว แต่เฉลี่ยต้องไม่เกิน '+(g.s*SLOW).toFixed(1)+' วิต่อข้อ');
-  wb.append(wt);
+  if(bk)wt.append(el('br'),'เก็บ EXP คืน '+bk+(E.xd?' เหลืออีก '+nf(E.xd):' ครบแล้ว'));wb.append(wt);
   const fact=(a,b)=>{const d=el('div','');d.append(el('b','',a),b);return d},fs=el('div','facts');
   fs.append(fact(g.ok+' / '+n,'ตอบถูก'),fact((g.ms/n/1000).toFixed(1)+' วิ','เฉลี่ยต่อข้อ'),fact(String(g.top),'ถูกติดกันสูงสุด'));
   const pt=el('p','',fmt(g.pts));pt.id='pts';
@@ -692,6 +701,7 @@ const badge=p=>{const i=tierOf(p),c=RK[i][6],l=RK[i][7],n=step3(p)+1,x=[[50],[40
   '<path d="M50 12l34 12v34c0 24-16 40-34 48C32 98 16 82 16 58V24z" fill="'+c+'"/><path d="M50 21l26 9v28c0 18-12 31-26 38-14-7-26-20-26-38V30z" fill="'+l+'"/>'+
   '<path d="M50 49c-5-5-12-6-19-5v25c7-1 14 0 19 5 5-5 12-6 19-5V44c-7-1-14 0-19 5z" fill="#fff" stroke="'+c+'" stroke-width="3" stroke-linejoin="round"/><path d="M50 49v25M36 52l8 2M36 60l8 2M64 52l-8 2M64 60l-8 2" stroke="'+c+'" stroke-width="2.5" stroke-linecap="round"/>'+
   x.map(a=>'<circle cx="'+a+'" cy="36" r="4.5" fill="'+c+'"/>').join('')+(i===5?'<path d="M34 14l-3-13 10 6 9-7 9 7 10-6-3 13z" fill="#ffd24a" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round"/>':'')+'</svg>'};
+const vRow=r=>{const d=el('div','du-rk vrow'),p=el('div'),t=el('div');p.innerHTML=tree(r);t.append(el('b','',VR[r][0]),el('span','','แรงค์คำศัพท์ ขั้น '+(r+1)+' จาก '+VR.length));d.append(p,t);return d};
 const rankRow=(p,w,l)=>{const i=tierOf(p),d=el('div','du-rk'),t=el('div'),bar=el('div','du-bar'),f=el('i'),pic=el('div');pic.innerHTML=badge(p);
   f.style.width=(i===5?100:Math.round((p-RK[i][1])/(RK[i+1][1]-RK[i][1])*100))+'%';bar.append(f);
   t.append(el('b','',rname(p)),bar,el('span','',nf(p)+' แต้ม'+(i<5?' อีก '+nf(RK[i+1][1]-p)+' ถึง'+RK[i+1][0]:'')+' · ชนะ '+nf(w)+' แพ้ '+nf(l)));d.append(pic,t);return d};
@@ -710,7 +720,7 @@ const enter=m=>{if(m.id in E.mt||E.md.includes(m.id))return;E.c=Math.max(0,E.c-m
 const settle=(d,role,ev)=>{if(!(d.id in E.mt))return null;const b=E.mt[d.id],w=ev.win,me=role==='h'?d.rh:d.rg,op=role==='h'?d.rg:d.rh,o={b,w,from:E.kp,dk:0};
   delete E.mt[d.id];E.md=[...E.md,d.id].slice(-40);
   if(w==='x'||w==='')E.c+=b;else{o.dk=delta(me,op,w===role);E.kp=Math.max(0,E.kp+o.dk);if(w===role){E.c+=b*2;E.kw++}else E.kl++}
-  touch();return o};
+  E.xd=Math.max(0,E.xd-ev.s[role]*PAY);touch();return o};
 const dstop=()=>{if(!DU)return;clearInterval(DU.iv);clearTimeout(DU.t);clearTimeout(DU.t2);if(DU.un)DU.un();DU.un=null};
 const dshow=(...x)=>{$('dbox').className='';$('dbox').replaceChildren(...x);const D=$('duel');if(!D.open)D.showModal();D.scrollTop=0;drawInv()};
 const live=()=>!!DU&&DU.ph==='play';
@@ -785,7 +795,7 @@ const fin=m=>{const d=m.d,ev=m.ev,o=settle(d,m.role,ev)||{b:d.bet,w:ev.win,from:
   if(ms.length)out.push(big('ทวน '+ms.length+' คำที่ไม่ได้แต้ม',()=>{dclose();setMode('c',1);deal(ms);scrollTo(0,0)},' two'));
   dshow(...out);stats()};
 
-const drawInv=()=>{const v=$('inv'),d=INV;if(!d||(DU&&DU.ph!=='wait')||!LV[d.h]&&!(d.h in LV)){v.hidden=true;return}
+const drawInv=()=>{const v=$('inv'),d=INV;if(!d||EX||(DU&&DU.ph!=='wait')||!LV[d.h]&&!(d.h in LV)){v.hidden=true;return}
   (document.querySelector('dialog[open]')||document.body).append(v);if(!v.hidden&&v.dataset.id===d.id)return;v.hidden=false;v.dataset.id=d.id;
   const poor=E.c<d.bet,ok=el('button','','รับคำท้า'),no=el('button','','ไม่รับ'),b=el('div');ok.disabled=poor||(d.md==='z'&&!X);b.append(ok,no);
   ok.onclick=()=>take(d);no.onclick=()=>{INV=null;v.hidden=true;C.match.set(d.id,{st:'no',to:''}).catch(()=>{})};
@@ -805,6 +815,76 @@ const resume=async()=>{let mine='';try{mine=localStorage.getItem('admduel')||''}
     if(ev.end){const o=settle(d,role,ev);$('dmsg').textContent='การแข่งที่ค้างไว้: '+(ev.win==='x'?'ยกเลิก ได้เดิมพันคืน':ev.win===''?'เสมอ ได้เดิมพันคืน':ev.win===role?'ชนะ'+(o&&o.b?' +'+nf(o.b)+' เหรียญ':''):'แพ้'+(o&&o.b?' −'+nf(o.b)+' เหรียญ':''));drawRank()}
     else if(!DU){const m=DU={id,role,op:d.h===U.id?d.g:d.h,ph:'ready',d};wait('กำลังกลับเข้าห้องแข่ง',what(d));hook(m)}}};
 $('dgo').onclick=pick;
+
+// ===== แรงค์คำศัพท์ =====
+// จำได้ 1 คำ = 10 EXP เท่ากันทุกคำ คิดจาก st[] สดๆ ส่วน E.xd คือ EXP ที่ถูกหักเพราะสอบตก เก็บคืนได้ด้วยการตอบถูก (ข้อละ PAY)
+// [ชื่อ, จำนวนคำที่ต้องจำได้, เหรียญรางวัล] ขั้นสุดท้ายต้องครบทุกคำ
+const VR=[['เมล็ด',0,0],['ต้นอ่อน',50,200],['ต้นกล้า',120,400],['ไม้พุ่ม',220,700],['ไม้ดอก',360,1100],['ไม้ผล',550,1600],['ไม้ใหญ่',800,2300],['สวนป่า',1110,3200],['ป่าลึก',1460,4500],['ต้นไม้แห่งคำ',0,10000]],VMAX=VR.length-1,PAY=5,XSEC=90;
+const vNeed=r=>(r===VMAX?W.length:VR[r][1])*10,vNet=()=>Math.max(0,known()*10-E.xd),vStep=r=>vNeed(r+1)-vNeed(r),vPen=r=>Math.round(vStep(r)*.02)*10,vReady=()=>E.vr<VMAX&&vNet()>=vNeed(E.vr+1);
+const tree=r=>{const g='#3f9c5a',g2='#69bf7c',b='#8a5a36',y='#f3b62f',p='#f07fa0',c=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>',leaf=(x,y,a,s)=>'<path d="M0 0C6-14 22-16 30-10 26 2 12 6 0 0z" transform="translate('+x+' '+y+') rotate('+a+') scale('+(s||1)+')" fill="'+g+'"/>',stem=(h,w)=>'<path d="M50 88V'+(88-h)+'" stroke="'+(r>4?b:g)+'" stroke-width="'+w+'" stroke-linecap="round"/>',
+    big=(x,s,f,f2)=>'<g transform="translate('+x+' 88) scale('+s+')"><path d="M0 0V-34M0-16L14-30M0-12L-13-26" stroke="'+b+'" stroke-width="8" stroke-linecap="round" fill="none"/>'+c(-17,-42,17,f)+c(17,-42,17,f)+c(0,-57,21,f2)+c(0,-40,16,f)+'</g>';
+  const a=[()=>'<ellipse cx="50" cy="82" rx="9" ry="12" fill="'+b+'"/><path d="M46 76q4-6 8-1" stroke="#fff8" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+    ()=>stem(24,4)+leaf(50,66,-8,.8)+'<g transform="matrix(-1 0 0 1 100 0)">'+leaf(50,66,-8,.8)+'</g>',
+    ()=>stem(46,4.5)+leaf(50,70,0,.9)+'<g transform="matrix(-1 0 0 1 100 0)">'+leaf(50,62,0,.9)+'</g>'+leaf(50,46,-34,.9),
+    ()=>c(32,72,16,g)+c(68,72,16,g)+c(50,62,21,g2)+c(50,78,14,g),
+    ()=>c(32,70,17,g)+c(68,70,17,g)+c(50,58,22,g2)+c(50,76,15,g)+[[34,64],[52,50],[66,68],[48,74]].map(q=>c(q[0],q[1],5.5,p)+c(q[0],q[1],2,y)).join(''),
+    ()=>big(50,1,g,g2)+[[34,48],[52,32],[66,50],[48,52]].map(q=>c(q[0],q[1],4.5,'#e2503f')).join(''),
+    ()=>big(50,1.12,g,g2),
+    ()=>big(28,.72,g,g2)+big(70,.95,g,g2),
+    ()=>big(20,.7,'#2f7d48',g)+big(80,.7,'#2f7d48',g)+big(50,1.05,g,g2),
+    ()=>big(50,1.12,y,'#ffd76a')+'<g font-family="Georgia,serif" font-weight="700" font-size="15" fill="#7a4b12" text-anchor="middle"><text x="32" y="47">A</text><text x="50" y="30">B</text><text x="69" y="47">Z</text></g>'];
+  return '<svg viewBox="'+(['27 53 46 46','19 39 62 62','14 28 72 72','9 18 82 82','9 18 82 82'][r]||'0 0 100 100')+'" aria-hidden="true"><ellipse cx="50" cy="91" rx="42" ry="7" fill="'+b+'" opacity=".35"/>'+a[r]()+'</svg>'};
+let vDone=-1;const drawV=()=>{if(!W.length)return;const b=$('vbar'),r=E.vr,n=vNet(),top=r===VMAX,to=top?1:vNeed(r+1),lo=vNeed(r),ok=vReady();b.hidden=false;
+  if(vDone!==r){b.firstElementChild.innerHTML=tree(r);vDone=r}
+  $('vnm').textContent=VR[r][0];$('vxp').textContent=top?'ครบทุกขั้นแล้ว':ok?'พร้อมสอบเลื่อนเป็น'+VR[r+1][0]:nf(n)+' / '+nf(to)+' EXP';b.classList.toggle('vok',ok);
+  $('vfl').style.width=(top||ok?100:Math.max(0,Math.min(100,(n-lo)/(to-lo)*100)))+'%'};
+let RD=null,rw=null,EX=null;const loadR=()=>RD?Promise.resolve(1):rw||(rw=fetch('read.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{RD=j.map(t=>({t,w:[...t.matchAll(/\[(\d+)\|([^\]]+)\]/g)].map(m=>[+m[1],m[2]])}));return 1}).catch(()=>0).then(v=>{rw=null;return v}));
+const xshow=(...x)=>{$('xbox').replaceChildren(...x);const D=$('exam');if(!D.open)D.showModal();D.scrollTop=0;drawInv()};
+const xclose=()=>{if(EX)return;if($('exam').open)$('exam').close()};
+$('exam').addEventListener('cancel',e=>{e.preventDefault();xclose()});$('exam').addEventListener('close',()=>{if(EX)$('exam').showModal();else drawInv()});
+const xhead=t=>{const d=el('div','du-top'),b=el('button','','ปิด');b.onclick=xclose;d.append(el('h2','',t),b);return d};
+const vOpen=()=>{if(EX||!W.length)return;const r=E.vr,top=r===VMAX,n=vNet(),last=r+1===VMAX,ok=vReady(),box=el('div','du-sum'),hd=el('div','vhd'),pic=el('div'),tx=el('div');
+  pic.innerHTML=tree(r);tx.append(el('b','',VR[r][0]),el('span','','จำได้ '+nf(known())+' คำ = '+nf(known()*10)+' EXP'+(E.xd?' ถูกหัก '+nf(Math.min(E.xd,known()*10)):'')));hd.append(pic,tx);box.append(hd);
+  if(top)box.append(el('p','','คุณผ่านครบทุกขั้นแล้ว'));
+  else{const q=vNeed(r+1)-n,go=el('button','big',ok?'เริ่มสอบเลื่อนเป็น'+VR[r+1][0]:'อีก '+nf(q)+' EXP ถึงจะสอบได้');go.id='xgo';go.disabled=!ok;go.onclick=()=>xstart();
+    box.append(el('p','',last?'ขั้นสุดท้าย: บทอ่าน 10 ข้อจากทุกคำ ผิดข้อเดียวคือไม่ผ่าน':'บทอ่าน 5 ข้อ สุ่มจากคำที่คุณกดว่าจำได้แล้ว ต้องถูก 4 ข้อขึ้นไป'),
+      el('p','p','ข้อละ '+XSEC+' วิ ผ่านได้ '+nf(VR[r+1][2])+' เหรียญ ไม่ผ่านหัก '+nf(vPen(r))+' EXP และคำที่ตอบผิดกลับไปเป็น "ยังไม่ได้" ออกกลางคันนับว่าไม่ผ่าน'),go)}
+  if(E.xd)box.append(el('p','p','EXP ที่ถูกหักเก็บคืนได้ ตอบถูกในตอบเร็ว เติมคำ หรือแข่งสด ข้อละ '+PAY+' EXP'));
+  const ul=el('ol','vls');VR.forEach((v,i)=>{const li=el('li',i===r?'vme':i<r?'':'vlk'),p=el('div');p.innerHTML=tree(i);const t=el('div');t.append(el('b','',v[0]),el('small','',i?nf(vNeed(i)/10)+' คำ':'เริ่มต้น'));li.append(p,t,i?(i<=r?el('span','','ผ่านแล้ว'):coin(v[2])):el('span','',''));ul.append(li)});
+  xshow(xhead('แรงค์คำศัพท์'),box,el('h3','','ทุกขั้น'),ul)};
+const xpick=n=>{const at=new Map();RD.forEach((p,k)=>p.w.forEach(([i,f])=>at.set(i,[k,f])));const ks=mix(W.map((w,i)=>i).filter(i=>st[i]===2&&at.has(i))),out=[],used=new Set();
+  for(const twice of [0,1])for(const i of ks){if(out.length>=n)break;const [k,f]=at.get(i);if(out.some(q=>q.i===i)||(!twice&&used.has(k)))continue;used.add(k);out.push({i,k,f})}
+  return mix(out).map((q,j)=>{const ban=RD[q.k].w.map(x=>x[0]).filter(x=>x!==q.i),same=q.f.toLowerCase()===W[q.i][0].toLowerCase(),gap=same&&j%2===0,c=gaps(q.i,ban);q.gap=gap;
+    if(gap)q.o=c;else{const me=X[q.i][0],seen=new Set(me.map(x=>x.toLowerCase())),o=[[q.i,me[0]]],more2=[...c,...mix(W.map((w,x)=>x).filter(x=>W[x][1].split(',')[0]===W[q.i][1].split(',')[0]&&!X[q.i][3].includes(x)&&!clash(q.i,x)))];
+      for(const x of more2){if(o.length===4)break;const s=X[x][0][0];if(x===q.i||!s||seen.has(s.toLowerCase())||o.some(y=>y[0]===x))continue;seen.add(s.toLowerCase());o.push([x,s])}q.o=mix(o)}
+    return q})};
+const xstart=async()=>{if(!vReady()||EX)return;$('xgo').disabled=true;$('xgo').textContent='กำลังเตรียมข้อสอบ…';const ok=await loadR()&&await loadX();
+  if(!ok){$('xgo').disabled=false;$('xgo').textContent='โหลดข้อสอบไม่ได้ ต่อเน็ตแล้วกดอีกครั้ง';return}
+  const r=E.vr,n=r+1===VMAX?10:5,q=xpick(n);if(q.length<n)return vOpen();
+  // หักไว้ก่อน แล้วคืนให้เมื่อผ่าน ปิดแอปกลางสอบจึงเท่ากับไม่ผ่าน
+  const pen=Math.max(0,Math.min(vPen(r),vStep(r)-E.xd));E.xd+=pen;touch();stop();view('set');EX={r,q,n,at:0,ok:0,bad:[],pen,pass:n===10?10:4};xask()};
+const xtext=(q,done)=>{const p=el('p','en vtx');RD[q.k].t.split(/(\[\d+\|[^\]]+\])/).forEach(s=>{const m=/^\[(\d+)\|([^\]]+)\]$/.exec(s);if(!m)p.append(s);else if(+m[1]!==q.i)p.append(m[2]);else if(q.gap&&!done)p.append(el('u','',' '));else p.append(el('b','',m[2]))});return p};
+const xask=()=>{const m=EX,q=m.q[m.at];m.done=0;m.t0=performance.now();const bar=el('div','du-top'),out=el('button','','เลิกสอบ'),ck=el('div','du-clock'),card=el('div','vpg'),op=el('div','du-ops'),nx=el('button','big',m.at+1<m.n?'ข้อต่อไป':'ดูผลสอบ'),fb=el('p');let y=0;
+  nx.id='xnx';nx.hidden=true;nx.onclick=xnext;fb.id='xfb';fb.setAttribute('aria-live','polite');ck.append(el('i'));
+  out.onclick=()=>{if(!y++){out.textContent='กดอีกครั้ง = ไม่ผ่าน';setTimeout(()=>{y=0;out.textContent='เลิกสอบ'},3000);return}xend(1)};
+  const dt=el('div','du-dots');for(let k=0;k<m.n;k++)dt.append(el('i',k<m.at?(m.bad.includes(m.q[k].i)?'op':'me'):k===m.at?'cur':''));
+  bar.append(el('span','','ข้อ '+(m.at+1)+' / '+m.n+' สอบเลื่อนเป็น'+VR[m.r+1][0]),out);card.append(xtext(q),el('p','vq',q.gap?'คำใดเติมช่องว่างได้เหมาะที่สุด':'คำว่า “'+q.f+'” ในบทอ่าน ใกล้เคียงกับข้อใดที่สุด'),fb);
+  op.append(...q.o.map((o,c)=>{const j=q.gap?o:o[0],b=el('button','en');b.dataset.j=j;b.append(el('span','',q.gap?low(W[j][0]):o[1]));b.onclick=()=>xans(j);return b}));
+  xshow(bar,dt,ck,card,op,nx);clearInterval(m.iv);m.iv=setInterval(()=>{if(EX!==m||m.done)return;const k=Math.max(0,1-(performance.now()-m.t0)/(XSEC*1000)),e=$('xbox').querySelector('.du-clock');e.firstElementChild.style.transform='scaleX('+k+')';e.classList.toggle('hot',k<.2);if(!k)xans(-1)},200)};
+const xans=j=>{const m=EX;if(!m||m.done)return;m.done=1;const q=m.q[m.at],good=j===q.i,op=$('xbox').querySelector('.du-ops'),fb=$('xfb');
+  if(good)m.ok++;else{m.bad.push(q.i);mark(q.i,1)}
+  op.classList.add('done');for(const b of op.children){const x=+b.dataset.j;if(x===q.i)b.classList.add('ok');else if(x===j)b.classList.add('no');b.append(el('small','mth',q.gap?W[x][2]:W[x][0]))}
+  $('xbox').querySelector('.vtx').replaceWith(xtext(q,1));fb.textContent=(good?'ถูก':j<0?'หมดเวลา':'ผิด')+' · '+W[q.i][0]+' = '+W[q.i][2];fb.style.color=good?'':'var(--red)';
+  const b=$('xnx');if(m.n===10&&!good)b.textContent='ดูผลสอบ';b.hidden=false;b.scrollIntoView({block:'nearest'})};
+const xnext=()=>{const m=EX;if(!m||!m.done)return;m.at++;if(m.at>=m.n||(m.n===10&&m.bad.length))xend();else xask()};
+const xend=quit=>{const m=EX;if(!m)return;clearInterval(m.iv);EX=null;const ok=!quit&&m.ok>=m.pass,v=VR[m.r+1],box=el('div','du-sum'),pic=el('div','vbig'),ln=(a,b)=>{const x=el('div','ln');x.append(el('span','',a),el('b','',b));return x};
+  if(ok){E.xd=Math.max(0,E.xd-m.pen);E.vr=Math.max(E.vr,m.r+1);E.c+=v[2];touch()}
+  pic.innerHTML=tree(E.vr);box.append(pic,ln('ตอบถูก',m.ok+' / '+m.n),ok?ln('เหรียญรางวัล','+'+nf(v[2])):ln('EXP ที่ถูกหัก','−'+nf(m.pen)),ln('EXP ตอนนี้',nf(vNet())));
+  const out=[xhead(ok?'ผ่านแล้ว! คุณคือ'+v[0]:'ยังไม่ผ่าน'),box];
+  if(!ok)out.push(el('p','p',(quit?'ออกกลางคันนับว่าไม่ผ่าน ':'ต้องถูก '+m.pass+' ข้อ ')+'เก็บ EXP คืนได้ด้วยการตอบถูกในตอบเร็ว เติมคำ หรือแข่งสด ข้อละ '+PAY+' EXP'));
+  if(m.bad.length)out.push(big('ทวน '+m.bad.length+' คำที่ผิดด้วยการ์ด',()=>{xclose();setMode('c',1);deal(m.bad);scrollTo(0,0)}));
+  out.push(big('ดูแรงค์ทั้งหมด',vOpen,m.bad.length?' two':''));xshow(...out);stats();list()};
+$('vbar').onclick=vOpen;
 
 const sync=async()=>{
   if(!U)return;const ref=C.save('progress');let t=0,busy=0,ok=0;
