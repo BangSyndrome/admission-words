@@ -1108,7 +1108,7 @@ const pCard=()=>{const q=PQ,B=$('phr'),bar=el('div','nbar'),bk1=el('button','','
 // para.json: p = พารากราฟ [{l ระดับ 1-3, t ชื่อ, h ชื่อไทย, x ข้อความที่มีช่อง {0} {1}, b ตัวเลือกของแต่ละช่อง (ตัวแรกคือคำตอบ), c ช่องที่ขึ้นต้นประโยค, r คำแปล}], n = {ตัวเลือก: [รหัสการ์ดใน conj.json]}
 // เพิ่มพารากราฟใหม่ต่อท้ายเท่านั้น สถานะอยู่ที่ E.ph['zp'+ลำดับ] 1 ทำแล้ว 2 ถูกครบ
 // เหรียญ = นาทีที่ฝึกจริง x CRATE x สัดส่วนที่ถูก  หยุดนับเมื่อออกจากหน้าหรือไม่แตะจอเกิน CIDLE
-var zk='z',CP=null;const CRATE=200,CMAX=[0,180,240,300],CIDLE=75000,CLV=['ทุกระดับ','ง่าย','กลาง','ยาก'],CSK='admpara';let CD=null,cw=null,clv=0,cLast=0,cPrev=0,cAt=-1;
+var zk='z',CP=null;const CRATE=150,CMAX=[0,180,240,300],CIDLE=75000,CLV=['ทุกระดับ','ง่าย','กลาง','ยาก'],CSK='admpara';let CD=null,cw=null,clv=0,cLast=0,cPrev=0,cAt=-1;
 try{const o=JSON.parse(localStorage.getItem(CSK)||'{}');if(o.z==='c')zk='c';clv=[1,2,3].includes(o.lv)?o.lv:0;if(o.p&&Number.isInteger(o.p.i)&&Array.isArray(o.p.a)&&Array.isArray(o.p.o))CP={i:o.p.i,a:o.p.a,o:o.p.o,ms:num(o.p.ms,3e5),t:String(o.p.t||'')}}catch(e){}
 const cKeep=()=>{try{localStorage.setItem(CSK,JSON.stringify({z:zk,lv:clv,p:CP&&!CP.done?{i:CP.i,a:CP.a,o:CP.o,ms:Math.round(CP.ms),t:CP.t}:null}))}catch(e){}};
 const loadC=()=>CD&&PD.j?Promise.resolve(1):cw||(cw=Promise.all([CD||fetch('para.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json()}),loadPh('j')]).then(([j,v])=>{if(!v)throw 0;CD=j;if(CP&&(!j.p[CP.i]||j.p[CP.i].t!==CP.t||CP.a.length!==j.p[CP.i].b.length))CP=null;return 1}).catch(()=>0).then(v=>{cw=null;return v}));
