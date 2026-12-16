@@ -1,7 +1,7 @@
 // เปิดแอปได้ตอนไม่มีเน็ต: ใช้ของใหม่จากเน็ตก่อน ถ้าไม่ได้ค่อยใช้ที่เก็บไว้
-// แก้ pets.js ext.json read.json phrases.json หรือ novels.json เมื่อไหร่ ให้เปลี่ยนเลข ?v= ทั้งในไฟล์นี้และใน index.html
-const C = 'admwords-14';
-const FILES = ['./', 'index.html', 'words.json', 'ext.json?v=1', 'read.json?v=1', 'novels.json?v=3','phrases.json?v=1', 'pets.js?v=7', 'cloud.js', 'firebase-config.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+// แก้ pets.js ext.json forms.json conj.json read.json phrases.json หรือ novels.json เมื่อไหร่ ให้เปลี่ยนเลข ?v= ทั้งในไฟล์นี้และใน index.html
+const C = 'admwords-15';
+const FILES = ['./', 'index.html', 'words.json', 'ext.json?v=1', 'forms.json?v=1', 'conj.json?v=1', 'read.json?v=1', 'novels.json?v=3','phrases.json?v=1', 'pets.js?v=7', 'cloud.js', 'firebase-config.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('admwords-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
