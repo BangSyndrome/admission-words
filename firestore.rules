@@ -49,7 +49,7 @@ service cloud.firestore {
 
     // อันดับรวมทั้งเซิร์ฟ แยกตามรอบ รอบละ 72 ชั่วโมง (เที่ยงคืนเวลาไทย): คนที่ล็อกอินอ่านได้ เขียนได้เฉพาะแถวตัวเองของรอบนี้
     // พอขึ้นรอบใหม่ ของเก่าแก้ไม่ได้อีก จึงใช้ตัดสินรางวัลได้
-    // รอบ 2972 เริ่มจันทร์ 14 ธ.ค. 2026 เป็นรอบสัปดาห์สุดท้าย จบ 20 ธ.ค. 00:00 หลังจากนั้นเลขรอบเพิ่มทีละ 1 ทุก 72 ชั่วโมง
+    // รอบ 2973 เริ่ม 18 ธ.ค. 2026 00:00 หลังจากนั้นเลขรอบเพิ่มทีละ 1 ทุก 72 ชั่วโมง ก่อนหน้านั้นคือรอบ 2972
     match /weeks/{w}/s/{uid} {
       allow read: if signedIn();
       allow create: if mine(uid) && int(w) == weekNo() && boardRow(request.resource.data)
@@ -68,9 +68,9 @@ service cloud.firestore {
         && request.resource.data.at == request.time;
     }
     function mine(uid) { return signedIn() && request.auth.uid == uid; }
-    function cyc() { return math.floor((request.time.toMillis() - 1797181200000) / 259200000.0); }
-    function weekNo() { return cyc() < 2 ? 2972 : 2971 + cyc(); }
-    function weekSec() { return (request.time.toMillis() - 1797181200000 - (cyc() < 2 ? 0 : cyc() * 259200000)) / 1000; }
+    function cyc() { return math.floor((request.time.toMillis() - 1797526800000) / 259200000.0); }
+    function weekNo() { return cyc() < 0 ? 2972 : 2973 + cyc(); }
+    function weekSec() { return (request.time.toMillis() - 1797526800000 - (cyc() < 0 ? -345600000 : cyc() * 259200000)) / 1000; }
     function boardRow(d) {
       return d.keys().hasOnly(['nm', 's', 'a', 'e', 'at']) && d.at == request.time
         && d.nm is string && d.nm.size() <= 20 && d.s is int && d.s >= 0
@@ -82,7 +82,7 @@ service cloud.firestore {
     match /gardens/{uid} {
       allow get: if mine(uid) || pal(uid);
       allow create, update: if mine(uid) && gardenOk(request.resource.data);
-      allow update: if pal(uid) && robbed(resource.data, request.resource.data);
+      allow update: if pal(uid) && robbed(uid, resource.data, request.resource.data);
       match /cats/{id} {
         allow read: if mine(uid) || pal(uid);
         allow create: if (mine(uid) && catOk(request.resource.data)) || swapIn(uid, id, request.resource.data);
@@ -105,26 +105,37 @@ service cloud.firestore {
     }
     function pal(uid) { return signedIn() && request.auth.uid != uid && exists(/databases/$(database)/documents/friends/$(pair(request.auth.uid, uid))); }
     function gardenOk(d) {
-      return d.keys().hasOnly(['fu', 'fk', 'sl', 'lv', 'cn', 'dd', 'st', 'sb', 'sn']) && d.fu is int && d.fu <= request.time.toMillis() + 90000000
-        && d.fk is int && num(d.fk, 9) && d.sl is int && d.sl >= 3 && d.sl <= 8 && d.lv is int && d.lv >= 1 && d.lv <= 6 && num(d.cn, 20) && num(d.get('dd', 0), 100000);
+      return d.keys().hasOnly(['fu', 'fk', 'sl', 'lv', 'cn', 'dd', 'st', 'sb', 'sn', 'si', 'sm', 'dc', 'ow', 'up', 'sc']) && d.fu is int && d.fu <= request.time.toMillis() + 176400000
+        && d.fk is int && num(d.fk, 9) && d.sl is int && d.sl >= 3 && d.sl <= 8 && d.lv is int && d.lv >= 1 && d.lv <= 12 && num(d.cn, 20) && num(d.get('sc', 0), 12)
+        && d.get('dc', []) is list && d.get('dc', []).size() <= 40 && d.get('ow', {}) is map && d.get('ow', {}).size() <= 300
+        && d.get('up', {}) is map && d.get('up', {}).size() <= 12;
     }
     function catOk(d) {
-      return d.keys().hasOnly(['b', 'c', 'y', 'x', 'n', 'bd', 'cd', 'pu', 'pf', 'of']) && d.keys().hasAll(['b', 'c', 'y', 'x', 'n', 'bd', 'cd', 'pu', 'pf', 'of'])
+      return d.keys().hasOnly(['b', 'c', 'y', 'x', 'n', 'bd', 'cd', 'pu', 'pf', 'of', 'ar']) && d.keys().hasAll(['b', 'c', 'y', 'x', 'n', 'bd', 'cd', 'pu', 'pf', 'of'])
         && d.b is string && d.b.matches('^[a-z]{3}$') && d.c is int && num(d.c, 20) && d.y is int && num(d.y, 20) && d.x in ['f', 'm']
         && d.n is string && d.n.size() <= 16 && d.bd is int && d.bd <= request.time.toMillis() + 600000
         && d.cd is int && d.cd <= request.time.toMillis() + 29400000 && d.pu is int && d.pu <= request.time.toMillis() + 7800000
-        && (d.pf == null || (d.pf is map && d.pf.size() <= 4)) && d.of is string && d.of.size() <= 40;
+        && (d.pf == null || (d.pf is map && d.pf.size() <= 4)) && d.of is string && d.of.size() <= 40
+        && d.get('ar', 0) is int && d.get('ar', 0) <= request.time.toMillis() + 600000;
     }
-    function robbed(a, b) {
-      return b.diff(a).affectedKeys().hasOnly(['st', 'sb', 'sn']) && b.st == request.time && b.sb == request.auth.uid
-        && b.sn is string && b.sn.size() <= 16 && a.fu < request.time.toMillis()
-        && (!('st' in a) || request.time > a.st + duration.value(1, 'h'));
+    // ขโมยได้สองทาง: อาหารหมดและยังไม่โดนในหนึ่งชั่วโมง หรือชนะตั๋วขโมยแมว (sm = เลขห้องแข่ง ใช้ซ้ำไม่ได้)  si = แมวตัวที่หายไป
+    function robbed(uid, a, b) {
+      return b.diff(a).affectedKeys().hasOnly(['st', 'sb', 'sn', 'si', 'sm']) && b.st == request.time && b.sb == request.auth.uid
+        && b.sn is string && b.sn.size() <= 16 && b.si is string && b.si.size() <= 40
+        && ((b.get('sm', '') == a.get('sm', '') && a.fu < request.time.toMillis()
+            && (!('st' in a) || request.time > a.st + duration.value(1, 'h')))
+          || (b.get('sm', '') != a.get('sm', '') && b.sm is string && b.sm.matches('^[A-Za-z0-9]{6,40}$')
+            && won(uid, get(/databases/$(database)/documents/matches/$(b.sm)).data)));
+    }
+    function won(uid, m) {
+      return m.get('sl', 0) == 1 && m.h == request.auth.uid && m.g == uid && m.st in ['play', 'done']
+        && (m.fo == 'g' || (m.fo == '' && m.log.size() >= 10)) && request.time < m.up + duration.value(15, 'm');
     }
     // แมวหายจากสวน {uid} ได้ต่อเมื่อไปโผล่ในสวนคนขโมยหรือคนรับพร้อมกันในครั้งเดียว
     function stolen(uid, id) {
-      return pal(uid) && get(/databases/$(database)/documents/gardens/$(uid)).data.fu < request.time.toMillis()
-        && getAfter(/databases/$(database)/documents/gardens/$(uid)).data.sb == request.auth.uid
+      return pal(uid) && getAfter(/databases/$(database)/documents/gardens/$(uid)).data.sb == request.auth.uid
         && getAfter(/databases/$(database)/documents/gardens/$(uid)).data.st == request.time
+        && getAfter(/databases/$(database)/documents/gardens/$(uid)).data.si == id
         && existsAfter(/databases/$(database)/documents/gardens/$(request.auth.uid)/cats/$(id));
     }
     function given(uid, id) {
@@ -139,7 +150,7 @@ service cloud.firestore {
       return signedIn() && exists(/databases/$(database)/documents/gardens/$(request.auth.uid)/in/$(uid))
         && get(/databases/$(database)/documents/gardens/$(request.auth.uid)/in/$(uid)).data.w == id
         && !existsAfter(/databases/$(database)/documents/gardens/$(request.auth.uid)/cats/$(id))
-        && catOk(d) && d.diff(get(/databases/$(database)/documents/gardens/$(request.auth.uid)/cats/$(id)).data).affectedKeys().hasOnly(['of']);
+        && catOk(d) && d.diff(get(/databases/$(database)/documents/gardens/$(request.auth.uid)/cats/$(id)).data).affectedKeys().hasOnly(['of', 'ar']);
     }
 
     // ใครเปิดแอปอยู่: at = เวลาล่าสุดที่เปิดหน้าจอ, b = โดนระเบิดถึงเมื่อไหร่ (มิลลิวินาที) เพื่อนอ่านได้
@@ -176,7 +187,7 @@ service cloud.firestore {
       allow create: if signedIn() && newMatch(request.resource.data);
       allow update: if signedIn() && step(resource.data, request.resource.data, request.auth.uid);
     }
-    // ท้าได้เฉพาะเพื่อน เดิมพันไม่เกิน 10,000  sl = ตั๋วขโมย (% ของเหรียญคนถูกท้า) lt = เหรียญที่คนถูกท้าต้องปกป้อง
+    // ท้าได้เฉพาะเพื่อน เดิมพันไม่เกิน 10,000  sl = ตั๋วขโมย (% ของเหรียญคนถูกท้า, 1 = ตั๋วขโมยแมว) lt = เหรียญที่คนถูกท้าต้องปกป้อง
     function newMatch(d) {
       return d.keys().hasOnly(['h', 'g', 'to', 'st', 'md', 'l', 'q', 'o', 'bet', 'rh', 'rg', 's', 'log', 'fo', 'up', 'sl'])
         && d.h == request.auth.uid && d.g is string && d.g != d.h && d.to == d.g
@@ -185,7 +196,7 @@ service cloud.firestore {
         && d.q is list && d.q.size() == 15 && d.o is list && d.o.size() == 60
         && d.bet is int && num(d.bet, 10000) && num(d.rh, 1000000) && d.rg == 0 && d.s == 0
         && d.log is list && d.log.size() == 0 && d.fo == '' && d.up == request.time
-        && d.get('sl', 0) in [0, 10, 15] && (d.get('sl', 0) == 0 || d.bet == 0);
+        && d.get('sl', 0) in [0, 1, 10, 15] && (d.get('sl', 0) == 0 || d.bet == 0);
     }
     // ลำดับห้อง: wait -> ready (คนถูกท้ารับ) -> play (คนท้าเริ่ม) -> done หรือ no (ยกเลิก)
     function step(a, b, me) {
