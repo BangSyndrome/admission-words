@@ -1,5 +1,5 @@
 // สัตว์เลี้ยง เสื้อผ้า และฉาก วาดบนหุ่นเดียวกันขนาด 200 x 262 ของทุกชิ้นจึงใส่ได้กับสัตว์ทุกตัว
-// r = ระดับ 0 Common, 1 Uncommon, 2 Rare, 3 Mystic, 4 Secret, 5 Exclusive (ได้จากกล่องพิเศษของอันดับ 1-3 ประจำสัปดาห์เท่านั้น ไม่มีราคา)  ราคา (c) กับ Famous (f) คำนวณจากลำดับในตารางด้านล่าง
+// r = ระดับ 0 Common, 1 Uncommon, 2 Rare, 3 Mystic, 4 Secret, 5 Exclusive (ได้จากกล่องพิเศษของอันดับ 1-3 ประจำรอบเท่านั้น ไม่มีราคา)  ราคา (c) กับ Famous (f) คำนวณจากลำดับในตารางด้านล่าง
 const R=['Common','Uncommon','Rare','Mystic','Secret','Exclusive'];
 const SLOT={head:'หมวก',eyes:'แว่น',neck:'คอ',body:'เสื้อ',back:'หลัง',hand:'ของถือ',bg:'ฉาก'};
 const PETS={

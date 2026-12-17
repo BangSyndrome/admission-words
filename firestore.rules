@@ -47,8 +47,9 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.uid in request.resource.data.m;
     }
 
-    // อันดับรวมทั้งเซิร์ฟ แยกตามสัปดาห์ (จันทร์ 00:00 เวลาไทย): คนที่ล็อกอินอ่านได้ เขียนได้เฉพาะแถวตัวเองของสัปดาห์นี้
-    // พอขึ้นสัปดาห์ใหม่ ของเก่าแก้ไม่ได้อีก จึงใช้ตัดสินรางวัลได้
+    // อันดับรวมทั้งเซิร์ฟ แยกตามรอบ รอบละ 72 ชั่วโมง (เที่ยงคืนเวลาไทย): คนที่ล็อกอินอ่านได้ เขียนได้เฉพาะแถวตัวเองของรอบนี้
+    // พอขึ้นรอบใหม่ ของเก่าแก้ไม่ได้อีก จึงใช้ตัดสินรางวัลได้
+    // รอบ 2972 เริ่มจันทร์ 14 ธ.ค. 2026 เป็นรอบสัปดาห์สุดท้าย จบ 20 ธ.ค. 00:00 หลังจากนั้นเลขรอบเพิ่มทีละ 1 ทุก 72 ชั่วโมง
     match /weeks/{w}/s/{uid} {
       allow read: if signedIn();
       allow create: if mine(uid) && int(w) == weekNo() && boardRow(request.resource.data)
@@ -57,7 +58,7 @@ service cloud.firestore {
         && request.resource.data.s - resource.data.s
           <= 300 * ((request.time.toMillis() - resource.data.at.toMillis()) / 1000) + 5000;
     }
-    // รับรางวัลของสัปดาห์ที่จบแล้ว ได้สัปดาห์ละครั้งต่อบัญชี แก้หรือลบไม่ได้
+    // รับรางวัลของรอบที่จบแล้ว ได้รอบละครั้งต่อบัญชี แก้หรือลบไม่ได้
     match /weeks/{w}/c/{uid} {
       allow get: if mine(uid);
       allow create: if mine(uid) && int(w) < weekNo() && int(w) >= weekNo() - 5
@@ -67,13 +68,78 @@ service cloud.firestore {
         && request.resource.data.at == request.time;
     }
     function mine(uid) { return signedIn() && request.auth.uid == uid; }
-    function weekMs() { return request.time.toMillis() + 284400000; }
-    function weekNo() { return math.floor(weekMs() / 604800000.0); }
-    function weekSec() { return (weekMs() % 604800000) / 1000; }
+    function cyc() { return math.floor((request.time.toMillis() - 1797181200000) / 259200000.0); }
+    function weekNo() { return cyc() < 2 ? 2972 : 2971 + cyc(); }
+    function weekSec() { return (request.time.toMillis() - 1797181200000 - (cyc() < 2 ? 0 : cyc() * 259200000)) / 1000; }
     function boardRow(d) {
       return d.keys().hasOnly(['nm', 's', 'a', 'e', 'at']) && d.at == request.time
         && d.nm is string && d.nm.size() <= 20 && d.s is int && d.s >= 0
         && d.a is string && d.a.size() <= 12 && d.e is map && d.e.size() <= 7;
+    }
+
+    // สวนแมว: fu = อาหารในชามหมดเมื่อไหร่ (มิลลิวินาที) sl = ช่องเลี้ยง lv = ขั้นสวน  เพื่อนเข้ามาดูได้
+    // เพื่อนขโมยได้เฉพาะตอนอาหารหมด และสวนหนึ่งโดนได้ชั่วโมงละตัว st/sb/sn = โดนล่าสุดเมื่อไหร่ โดยใคร ชื่อแมวอะไร
+    match /gardens/{uid} {
+      allow get: if mine(uid) || pal(uid);
+      allow create, update: if mine(uid) && gardenOk(request.resource.data);
+      allow update: if pal(uid) && robbed(resource.data, request.resource.data);
+      match /cats/{id} {
+        allow read: if mine(uid) || pal(uid);
+        allow create: if (mine(uid) && catOk(request.resource.data)) || swapIn(uid, id, request.resource.data);
+        allow update: if mine(uid) && catOk(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n', 'cd', 'pu', 'pf', 'of']);
+        allow delete: if mine(uid) || stolen(uid, id) || given(uid, id);
+      }
+      // ข้อเสนอจากเพื่อน {from}: c = แมวที่จะให้ w = แมวที่ขอแลก (ว่าง = ให้ฟรี)
+      match /in/{from} {
+        allow get, delete: if mine(uid) || mine(from);
+        allow list: if mine(uid);
+        allow create, update: if mine(from) && pal(uid)
+          && request.resource.data.keys().hasOnly(['c', 'g', 'w', 'wg', 'at'])
+          && request.resource.data.c is string && request.resource.data.w is string && request.resource.data.w.size() <= 40
+          && request.resource.data.g is map && request.resource.data.g.size() <= 6
+          && request.resource.data.wg is map && request.resource.data.wg.size() <= 6
+          && request.resource.data.at == request.time
+          && exists(/databases/$(database)/documents/gardens/$(from)/cats/$(request.resource.data.c));
+      }
+    }
+    function pal(uid) { return signedIn() && request.auth.uid != uid && exists(/databases/$(database)/documents/friends/$(pair(request.auth.uid, uid))); }
+    function gardenOk(d) {
+      return d.keys().hasOnly(['fu', 'fk', 'sl', 'lv', 'cn', 'dd', 'st', 'sb', 'sn']) && d.fu is int && d.fu <= request.time.toMillis() + 90000000
+        && d.fk is int && num(d.fk, 9) && d.sl is int && d.sl >= 3 && d.sl <= 8 && d.lv is int && d.lv >= 1 && d.lv <= 6 && num(d.cn, 20) && num(d.get('dd', 0), 100000);
+    }
+    function catOk(d) {
+      return d.keys().hasOnly(['b', 'c', 'y', 'x', 'n', 'bd', 'cd', 'pu', 'pf', 'of']) && d.keys().hasAll(['b', 'c', 'y', 'x', 'n', 'bd', 'cd', 'pu', 'pf', 'of'])
+        && d.b is string && d.b.matches('^[a-z]{3}$') && d.c is int && num(d.c, 20) && d.y is int && num(d.y, 20) && d.x in ['f', 'm']
+        && d.n is string && d.n.size() <= 16 && d.bd is int && d.bd <= request.time.toMillis() + 600000
+        && d.cd is int && d.cd <= request.time.toMillis() + 29400000 && d.pu is int && d.pu <= request.time.toMillis() + 7800000
+        && (d.pf == null || (d.pf is map && d.pf.size() <= 4)) && d.of is string && d.of.size() <= 40;
+    }
+    function robbed(a, b) {
+      return b.diff(a).affectedKeys().hasOnly(['st', 'sb', 'sn']) && b.st == request.time && b.sb == request.auth.uid
+        && b.sn is string && b.sn.size() <= 16 && a.fu < request.time.toMillis()
+        && (!('st' in a) || request.time > a.st + duration.value(1, 'h'));
+    }
+    // แมวหายจากสวน {uid} ได้ต่อเมื่อไปโผล่ในสวนคนขโมยหรือคนรับพร้อมกันในครั้งเดียว
+    function stolen(uid, id) {
+      return pal(uid) && get(/databases/$(database)/documents/gardens/$(uid)).data.fu < request.time.toMillis()
+        && getAfter(/databases/$(database)/documents/gardens/$(uid)).data.sb == request.auth.uid
+        && getAfter(/databases/$(database)/documents/gardens/$(uid)).data.st == request.time
+        && existsAfter(/databases/$(database)/documents/gardens/$(request.auth.uid)/cats/$(id));
+    }
+    function given(uid, id) {
+      return signedIn() && exists(/databases/$(database)/documents/gardens/$(request.auth.uid)/in/$(uid))
+        && existsAfter(/databases/$(database)/documents/gardens/$(request.auth.uid)/cats/$(id))
+        && paid(uid, id, get(/databases/$(database)/documents/gardens/$(request.auth.uid)/in/$(uid)).data);
+    }
+    function paid(uid, id, o) {
+      return o.c == id && (o.w == '' || existsAfter(/databases/$(database)/documents/gardens/$(uid)/cats/$(o.w)));
+    }
+    function swapIn(uid, id, d) {
+      return signedIn() && exists(/databases/$(database)/documents/gardens/$(request.auth.uid)/in/$(uid))
+        && get(/databases/$(database)/documents/gardens/$(request.auth.uid)/in/$(uid)).data.w == id
+        && !existsAfter(/databases/$(database)/documents/gardens/$(request.auth.uid)/cats/$(id))
+        && catOk(d) && d.diff(get(/databases/$(database)/documents/gardens/$(request.auth.uid)/cats/$(id)).data).affectedKeys().hasOnly(['of']);
     }
 
     // ใครเปิดแอปอยู่: at = เวลาล่าสุดที่เปิดหน้าจอ, b = โดนระเบิดถึงเมื่อไหร่ (มิลลิวินาที) เพื่อนอ่านได้

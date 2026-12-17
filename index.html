@@ -177,7 +177,31 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 </main>
 
 <style>
-#pets,#pals{padding-top:18px;padding-bottom:40px}
+#pets,#pals{padding-top:18px;padding-bottom:40px}#pets{padding-top:10px}
+#pkw{margin-bottom:12px}#pky{position:relative}#ydot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-left:6px;vertical-align:3px}[data-pk=y] #pshop,[data-pk=s] #yard{display:none}
+#yvis{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:19px}#yvis b{font-weight:600}#yvis button{background:var(--card);border-radius:12px;padding:0 14px;font-size:15px;font-weight:600}
+#yst{position:relative;aspect-ratio:400/460;max-height:72svh;width:min(100%,62.6svh);margin:auto;border-radius:18px;overflow:hidden;background:#9fdcff;user-select:none;-webkit-user-select:none;touch-action:manipulation}#ysc,#ycats{position:absolute;inset:0}#ysc svg{width:100%;height:100%;display:block}#ybw{position:absolute;left:53%;top:69.5%;width:13%;transform:translate(-50%,-62%)}#ybw svg{display:block;width:100%}
+#yhud{position:absolute;left:8px;right:8px;top:8px;display:flex;flex-wrap:wrap;gap:6px;z-index:999;pointer-events:none}#yhud span{background:#fffffff0;color:#15162b;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:600}#yhud .bad{background:#c01528;color:#fff}#yhud .lo{background:#ffe08a}
+.yc{position:absolute;left:0;top:0;width:30%;padding:0;min-height:0;will-change:transform;transform-origin:50% 94%;-webkit-tap-highlight-color:transparent}.yf,.yf svg{display:block;width:100%;overflow:visible;pointer-events:none}
+.yb{position:absolute;left:50%;top:-4%;transform:translate(-50%,-100%) scale(.6);opacity:0;background:#fff;color:#15162b;border-radius:12px;padding:3px 11px;font-size:15px;font-weight:600;white-space:nowrap;transition:transform .2s,opacity .2s;pointer-events:none;box-shadow:0 2px 8px #0003}.yb.on{opacity:1;transform:translate(-50%,-100%)}
+@keyframes yl1{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}@keyframes yl2{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}@keyframes ytl{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}@keyframes ybo{from{transform:translateY(0)}to{transform:translateY(-3px)}}@keyframes yey{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.1)}}@keyframes yhd{0%,60%,100%{transform:rotate(0)}70%,88%{transform:rotate(-9deg)}}@keyframes yet{0%,100%{transform:translateY(13px) rotate(13deg)}50%{transform:translateY(19px) rotate(16deg)}}@keyframes yjp{0%,100%{transform:translateY(0)}30%{transform:translateY(4px) scaleY(.94)}60%{transform:translateY(-24px) rotate(-5deg)}}@keyframes ybr{from{transform:translateY(var(--lo))}to{transform:translateY(calc(var(--lo) - 2.500px))}}
+.yc .tl{animation:ytl 1.6s var(--d) ease-in-out infinite alternate}.yc .ey{animation:yey 4.6s var(--d) infinite}.yc .bd{transform-origin:100px 150px}
+:is([data-m=walk],[data-m=run]) .lg.a{animation:yl1 .42s ease-in-out infinite alternate}:is([data-m=walk],[data-m=run]) .lg.b{animation:yl2 .42s ease-in-out infinite alternate}:is([data-m=walk],[data-m=run]) .bd{animation:ybo .21s ease-in-out infinite alternate}[data-m=run] .lg{animation-duration:.2s!important}[data-m=run] .bd{animation-duration:.1s}
+:is([data-m=sit],[data-m=sleep]) .lgs{opacity:0}[data-m=sit] .bd{transform:translateY(var(--lo))}[data-m=sleep] .bd{animation:ybr 1.8s ease-in-out infinite alternate}[data-m=sit] .hd{animation:yhd 5s var(--d) infinite}[data-m=sleep] .hd{transform:translateY(9px) rotate(8deg)}[data-m=eat] .hd{animation:yet .5s infinite}[data-m=play] .bd{animation:yjp .8s infinite}
+[data-m=sleep] .yf::after{content:"z z";position:absolute;right:6%;top:2%;font-size:15px;font-weight:600;color:#fff;text-shadow:0 1px 3px #0007}
+@keyframes ytw{50%{opacity:.25}}@keyframes yfl{0%,100%{transform:translate(0,0);opacity:.1}50%{transform:translate(16px,-22px);opacity:1}}@keyframes ypt{from{transform:translate(var(--x),150px) rotate(0)}to{transform:translate(calc(var(--x) - 130px),440px) rotate(400deg);opacity:.2}}@keyframes ycl{from{transform:translateX(-18px)}to{transform:translateX(26px)}}@keyframes yfs{from{transform:translateX(-12px)}to{transform:translateX(20px)}}
+#ysc .tw2{animation:ytw 2.6s infinite}#ysc .tw2:nth-of-type(3n){animation-delay:-1.3s}#ysc .ffl{animation:yfl 5s infinite;transform-box:fill-box}#ysc .ptl{animation:ypt 12s linear infinite}#ysc .fsh{animation:yfs 5s ease-in-out infinite alternate}
+#ybody{margin-top:12px}#ybody h3,#cbox h3{font-size:18px;font-weight:600;margin:20px 0 8px}#ybody h2{font-size:24px;font-weight:600}.ymsg{font-weight:600;line-height:1.45}.ymsg:empty{display:none}#ybody .ymsg{margin-bottom:10px}
+.yact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.yact button{background:var(--card);border-radius:14px;padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;line-height:1.3}.yact b{font-weight:600;font-size:16px;margin-top:2px}.yact small{font-size:13px;color:var(--soft)}.yact .hot{box-shadow:inset 0 0 0 2.5px var(--red)}.ypi{display:block;width:54px}.ypi svg{display:block;width:100%}
+.ylist{display:grid;gap:8px}.yfd{display:grid;gap:8px;margin-top:12px}.yrow{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);border-radius:14px;padding:8px 12px 8px 8px}.yrow .ypi{width:78px}.yfd .ypi{width:56px;margin:auto}.yrow:disabled{opacity:.5}.ytx b{display:block;font-weight:600;font-size:17px;line-height:1.3}.ytx small{display:block;font-size:13.5px;line-height:1.45;color:var(--soft)}.yrow .coin{font-weight:600}
+.ynw{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:8px 8px 8px 14px;margin-bottom:8px;line-height:1.45}.ynw button{font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:0 8px}.yof{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:10px}.yof b{font-weight:600}.yp2{display:flex;align-items:center;justify-content:center;gap:10px;font-size:24px}.yp2 .ypi{width:104px}.yb2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.yb2 .big{margin-top:10px}
+#catd{background:var(--bg)}#cbox .big+.p,#cbox .ylist+.p{margin-top:12px}#cbox .yctr:not(:first-child){margin-top:10px}#cbox summary::after{content:'';width:8px;height:8px;margin:-4px 0 0 10px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}#cbox details[open]>summary::after{margin-top:4px;transform:rotate(225deg)}@media(max-width:400px){header h1{font-size:19px}}#cbox{padding:16px 16px 24px}#cbox .yrow,#cbox .yrt{background:var(--card)}#cbox input{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;margin-top:10px;font-size:17px}.ybig{display:block;width:min(250px,70%);margin:8px auto 4px}.ybig svg,.yegg svg,.ysm svg{display:block;width:100%}.yegg{display:block;width:130px;margin:10px auto}.yctr{text-align:center;line-height:1.5}#cbox .big:disabled{opacity:.5}
+.yrt{list-style:none;margin:8px 0 0;padding:4px 14px;border-radius:14px}.yrt li{display:flex;justify-content:space-between;align-items:center;padding:6px 0}.yrt b{font-weight:600;font-variant-numeric:tabular-nums}#cbox summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.ytwo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ycol{display:grid;gap:8px;align-content:start}.ycol h3{margin:14px 0 0!important}.ycd{background:var(--card);border-radius:14px;padding:6px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.35;border:2.5px solid transparent}.ycd[aria-pressed=true]{border-color:var(--ink)}.ycd:disabled{opacity:.55}.ycd .ypi{width:96px}.ycd b{font-weight:600}.ycd small{font-size:13px;color:var(--soft)}
+.yup{background:var(--card);border-radius:14px;padding:12px 14px 14px;margin-top:12px}.yup b{font-weight:600;font-size:18px}.ysm{display:block;border-radius:10px;overflow:hidden;margin-bottom:10px}.ysm svg{height:190px}
+.ybk{background:var(--card);border-radius:14px;margin-top:8px;padding:2px 12px}.ybk summary{gap:12px;padding:6px 0}.ybk summary .ypi{width:76px;flex:none}.ygr{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:6px 0 10px;text-align:center}.ygr .ypi{width:100%}.ygr b{display:block;font-weight:500;font-size:14px;line-height:1.3}.ygr small{font-size:12.5px;color:var(--soft)}.ybk>.p{padding-bottom:12px;font-size:15px}
+.ynew{text-align:center;display:flex;flex-direction:column;align-items:center;margin-bottom:14px;animation:pop .4s}.ynew h2{font-size:24px;font-weight:600;margin:8px 0 2px}.sqw{font-size:clamp(32px,10vw,46px);text-align:center;margin:18px 0}.sqo{display:grid;gap:9px}.sqo button{background:var(--card);border-radius:12px;min-height:56px;padding:8px 14px;font-size:17px;line-height:1.35}.sqo .ok{background:light-dark(#bdebca,#1f5a39)}.sqo .no{background:light-dark(#ffd0d4,#6a2430)}
+.yegw{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:10px 16px;margin-top:12px}.yegs{display:block;width:52px;flex:none}.yegs svg{display:block;width:100%}.yegw b{font-weight:600;line-height:1.4}
 #stage{position:relative;height:clamp(260px,42svh,400px);border-radius:14px;overflow:hidden;background:#ffeccb}
 #stage>*{position:absolute;inset:0}#stage>div svg{width:100%;height:100%;display:block}
 #pet{inset:10px 0 8px!important}#pet svg{overflow:visible;animation:bob 2.6s ease-in-out infinite;transform-origin:50% 95%}
@@ -206,13 +230,17 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 #stage .tw,#prof .hero .tw,#roll .one .tw{animation:twk 2.2s ease-in-out infinite}#stage .tw:nth-child(2n),#prof .hero .tw:nth-child(2n){animation-delay:-1.1s}
 </style>
 <main class="in" id="pets" hidden>
+<div class="seg" id="pkw" role="group" aria-label="หน้าสัตว์เลี้ยง"><button id="pky">สวนแมว<i id="ydot" hidden></i></button><button id="pks">ตัวโชว์และร้าน</button></div>
+<div id="yard"><div id="yvis" hidden><b id="yvn"></b><button id="yback">กลับสวนของฉัน</button></div><div id="yst"><div id="ysc"></div><div id="ybw"></div><div id="ycats"></div><div id="yhud"></div></div><div id="ybody"></div></div>
+<div id="pshop">
 <div id="stage"><div id="scene"></div><div id="pet"></div><span id="tag"></span></div>
 <div class="deal"><div><h2 id="dn"></h2><p id="dd" aria-live="polite"></p></div><button id="buy"></button></div>
 <p id="skl" hidden></p>
 <div id="slots" role="group" aria-label="หมวดในร้าน"></div>
 <div class="fil"><span id="have"></span><button id="mine" aria-pressed="false">เฉพาะที่มี</button></div>
-<div id="shop"></div>
+<div id="shop"></div></div>
 </main>
+<dialog id="catd" aria-label="สวนแมว"><div class="box" id="cbox"></div></dialog>
 
 <style>
 #gacha{padding-top:18px;padding-bottom:40px}
@@ -293,7 +321,7 @@ html.mir main,html.mir dialog>:not(.ovl){transform:scaleX(-1)}
 </style>
 <dialog id="bagd" aria-label="กระเป๋า"><div id="bbox"></div></dialog>
 <div id="ink" class="ovl" hidden></div><div id="walk" class="ovl" hidden></div><div id="horn" class="ovl" role="status" hidden></div><div id="gift" class="ovl" hidden></div><div id="tst" class="ovl" role="status" hidden></div>
-<dialog id="win" aria-label="รางวัลประจำสัปดาห์"><div class="box" id="wbox"></div></dialog>
+<dialog id="win" aria-label="รางวัลประจำรอบ"><div class="box" id="wbox"></div></dialog>
 <dialog id="exam" aria-label="แรงค์คำศัพท์"><div id="xbox"></div></dialog>
 <dialog id="duel" aria-label="แข่งสด"><div id="dbox"></div></dialog>
 <div id="inv" role="alertdialog" aria-label="มีคนท้าแข่ง" hidden></div>
@@ -308,7 +336,7 @@ html.mir main,html.mir dialog>:not(.ovl){transform:scaleX(-1)}
 <div class="pane" id="pDuel" hidden><h2>แข่งสดกับเพื่อน</h2><div id="myrk"></div><p id="dmsg" aria-live="polite"></p><button class="big" id="dgo">ท้าเพื่อนแข่ง</button>
 <details><summary>แรงค์คิดยังไง</summary><div class="tbl"><table><thead><tr><th>แรงค์</th><th>แต้มขั้นต่ำ</th><th>ชนะ</th><th>แพ้</th><th>เวลาต่อข้อ</th></tr></thead><tbody id="rkt"></tbody></table></div><p class="p">ยิ่งสูงยิ่งได้แต้มน้อยลง เสียมากขึ้น และมีเวลาตอบสั้นลง ชนะคนที่แรงค์สูงกว่าได้แต้มเพิ่ม แพ้คนที่แรงค์ต่ำกว่าเสียหนักขึ้น เสมอไม่ได้ไม่เสีย</p></details></div>
 <div class="pane" id="pAll"><div class="alh"><h2>อันดับรวมทั้งเซิร์ฟ</h2><button class="lnk" id="alr" hidden>รีเฟรช</button></div><p class="p" id="alt" style="font-size:14px;margin:2px 0 4px"></p><div id="prz" hidden></div><ol class="bd" id="all"></ol><p class="p" id="alm" aria-live="polite"></p><button class="big two" id="alx" hidden>ดูอันดับถัดไป</button>
-<details><summary>รางวัลประจำสัปดาห์</summary><ul class="przl" id="przl"></ul><p class="p" style="font-size:14px;margin-top:8px">ตัดอันดับจันทร์ 00:00 เวลาไทย จากคะแนนที่ส่งขึ้นบอร์ดก่อนเที่ยงคืน คะแนนเท่ากันได้อันดับและรางวัลเท่ากัน กดรับได้ภายใน 4 สัปดาห์</p></details><p class="p" style="font-size:14px;margin-top:8px">ทุกคนที่ล็อกอินเห็นชื่อเล่น สัตว์ที่พาออกมา และคะแนนสัปดาห์นี้ของกันและกัน ไม่เห็นอีเมล</p></div>
+<details><summary>รางวัลประจำรอบ</summary><ul class="przl" id="przl"></ul><p class="p" style="font-size:14px;margin-top:8px">ตัดอันดับทุก 72 ชั่วโมง ตอนเที่ยงคืนเวลาไทย จากคะแนนที่ส่งขึ้นบอร์ดก่อนหมดรอบ คะแนนเท่ากันได้อันดับและรางวัลเท่ากัน กดรับได้ภายใน 4 รอบ</p></details><p class="p" style="font-size:14px;margin-top:8px">ทุกคนที่ล็อกอินเห็นชื่อเล่น สัตว์ที่พาออกมา และคะแนนสัปดาห์นี้ของกันและกัน ไม่เห็นอีเมล</p></div>
 <div class="pane"><h2>อันดับเพื่อน</h2><div class="seg" id="sortby" role="group" aria-label="เรียงตาม"></div><div id="byl" role="group" aria-label="เลือกหมวดของรอบดีที่สุด" hidden></div><p class="p" id="wkn" style="font-size:14px;margin:8px 0 4px"></p><p class="p" id="onl" style="font-size:14px;margin:2px 0 4px" hidden></p><ol class="bd" id="board"></ol></div>
 <div class="pane" id="pAcc"><h2>บัญชี</h2>
 <div id="out"><p class="p" id="why" style="margin-top:6px">ล็อกอินเพื่อให้เหรียญ คะแนน และสัตว์เลี้ยงตามไปทุกเครื่อง และแข่งกับเพื่อนแบบสด</p>
@@ -398,7 +426,7 @@ html.mir main,html.mir dialog>:not(.ovl){transform:scaleX(-1)}
 <p class="foot">คำแปลของรูปคำบางส่วนดัดแปลงจากพจนานุกรมของเนคเทค: This product is created by the adaptation of LEXiTRON developed by NECTEC (http://www.nectec.or.th/).</p>
 </div></section>
 
-<script src="firebase-config.js"></script><script src="cloud.js"></script><script src="pets.js?v=7"></script>
+<script src="firebase-config.js"></script><script src="cloud.js"></script><script src="pets.js?v=7"></script><script src="cats.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -508,10 +536,11 @@ $('q').oninput=()=>{lim=100;list()};$('more').onclick=()=>{lim+=100;list()};
 const SLOW=.7,FAST=.35,MED=[[100,'เพชร',5,'#3f6fd8','#a8ecfb','#3fa9cf'],[90,'ทอง',3,'#d8343f','#f8cf45','#c48a12'],[80,'เงิน',2,'#4477b8','#dfe4ec','#8f99ab'],[70,'ทองแดง',1,'#2f8f6b','#dd9a62','#9a5a2a']];
 const medal=m=>'<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M14 2h14l8 26-12 6zM46 2H32l-8 26 12 6z" fill="'+m[3]+'"/><path d="M14 2h7l10 28-7 4z" fill="#0002"/><circle cx="30" cy="46" r="21" fill="'+m[5]+'"/><circle cx="30" cy="46" r="17" fill="'+m[4]+'"/><path d="M30 34l3.6 7.6 8.2 1-6 5.8 1.5 8.2L30 52.6l-7.3 4 1.5-8.2-6-5.8 8.2-1z" fill="'+m[5]+'"/><path d="M17 40a15 15 0 0 1 10-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
 for(const m of [...MED].reverse()){const d=el('div');d.innerHTML=medal(m);d.append(el('b','',m[1]),(m[0]===100?'ถูกครบ':m[0]+'% ขึ้นไป'),el('br'),el('span','',''));$('tiers').append(d)}
-const GK='admgame1',fresh=()=>({u:Math.random().toString(36).slice(2,12),c:0,t:0,g:0,r:0,p:[],i:[],a:'',e:{},nm:'',fr:{},del:{},bio:'',show:[],rl:{},kp:0,kw:0,kl:0,mt:{},md:[],vr:0,xd:0,rd:{},ph:{},tw:0,wk:0,bx:0,wr:0,b1:0,b2:0,b3:0,b4:0,b5:0,b6:0,b7:0,b8:0,b9:0,b10:0,b11:0,sh:0,lk:0,mx:0,base:{c:0,t:0,g:0},pend:0});
-const ADD=['c','t','g','kp','kw','kl','xd','tw','bx','b1','b2','b3','b4','b5','b6','b7','b8','b9','b10','b11','sh'],baseOf=o=>({...Object.fromEntries(ADD.map(k=>[k,num(o[k])])),ph:{...o.ph}});
-// คะแนนบนบอร์ดเริ่มนับใหม่ทุกวันจันทร์เที่ยงคืนเวลาไทย เหมือนกันทุกเครื่อง: tw = คะแนนสัปดาห์นี้, wk = เลขสัปดาห์, t = คะแนนตลอดมา (ไม่รีเซ็ต)
-const WKMS=6048e5,WKOFF=2592e5+252e5,weekNo=()=>Math.floor((Date.now()+WKOFF)/WKMS),weekLeft=()=>(weekNo()+1)*WKMS-WKOFF-Date.now();
+const GK='admgame1',fresh=()=>({u:Math.random().toString(36).slice(2,12),c:0,t:0,g:0,r:0,p:[],i:[],a:'',e:{},nm:'',fr:{},del:{},bio:'',show:[],rl:{},kp:0,kw:0,kl:0,mt:{},md:[],vr:0,xd:0,rd:{},ph:{},tw:0,wk:0,bx:0,wr:0,b1:0,b2:0,b3:0,b4:0,b5:0,b6:0,b7:0,b8:0,b9:0,b10:0,b11:0,eg:0,sh:0,lk:0,mx:0,base:{c:0,t:0,g:0},pend:0});
+const ADD=['c','t','g','kp','kw','kl','xd','tw','bx','b1','b2','b3','b4','b5','b6','b7','b8','b9','b10','b11','eg','sh'],baseOf=o=>({...Object.fromEntries(ADD.map(k=>[k,num(o[k])])),ph:{...o.ph}});
+// คะแนนบนบอร์ดเริ่มนับใหม่ทุก 72 ชั่วโมง ตอนเที่ยงคืนเวลาไทย เหมือนกันทุกเครื่อง: tw = คะแนนรอบนี้, wk = เลขรอบ, t = คะแนนตลอดมา (ไม่รีเซ็ต)
+// รอบ 2972 เริ่มจันทร์ 14 ธ.ค. 2026 ตอนยังเป็นรอบสัปดาห์ จึงยาวสองช่วง จบ 20 ธ.ค. 00:00 คะแนนเดิมจะได้ไม่หาย (ต้องตรงกับ weekNo ใน firestore.rules)
+const WKMS=2592e5,WK0=1797181200000,WKN=2972,weekNo=()=>WKN+Math.max(0,Math.floor((Date.now()-WK0)/WKMS)-1),weekLeft=()=>WK0+(weekNo()-WKN+2)*WKMS-Date.now();
 const roll=o=>{const w=weekNo();if(!(o.wk>=w&&o.wk<=w+1)){o.tw=0;o.wk=w;if(o.base)o.base={...o.base,tw:0}}return o};
 const num=(x,m)=>Math.min(Math.max(0,Math.round(+x)||0),m||1e9);
 const bestL=(...a)=>{const o={};for(const m of a)for(const k in m||{})if(/^[A-Z]$/.test(k)){const v=num(m[k],100);if(v&&!(o[k]>=v))o[k]=v}return o};
@@ -586,13 +615,13 @@ const drawG=()=>{const nx=k=>PETS[k].r<5;$('npet').textContent='มีแล้�
 const spin=(kind,n)=>{const T=kind==='p'?PETS:ITEMS,L=kind==='p'?'p':'i';if(E.c<cost(n)){const m='เหรียญไม่พอ ขาดอีก '+nf(cost(n)-E.c);if($('roll').open)$('roll').close();$('gmsg').textContent=m;return}
   E.c-=cost(n);const got=[];for(let j=0;j<n;j++){const k=draw1(T),dup=E[L].includes(k),bc=bk(T[k].r);if(dup)E.c+=bc;else{E[L].push(k);if(kind==='p'&&!E.a)E.a=k}const free=E.a==='cosm'&&rnd(100)<15;if(free)E.c+=COST;got.push({k,dup,free,bc})}
   shopKey='';touch();drawG();reveal(kind,got)};
-// กล่องสัตว์พิเศษ: รางวัลอันดับ 1-3 ประจำสัปดาห์ ซื้อไม่ได้  สุ่ม 0-999: Exclusive 30 เลข, Secret 5, Mystic 120, ที่เหลือ 845 เป็น Rare
+// กล่องสัตว์พิเศษ: รางวัลอันดับ 1-3 ของแต่ละรอบ ซื้อไม่ได้  สุ่ม 0-999: Exclusive 30 เลข, Secret 5, Mystic 120, ที่เหลือ 845 เป็น Rare
 // ออก Exclusive แล้วได้ตัวที่ยังไม่มีก่อนเสมอ มีครบแล้วถึงจะซ้ำ
 const btier=(n,m=1)=>n<30*m?5:n<35*m?4:n<155*m?3:2;
 const boxPic='<svg viewBox="0 0 160 150" aria-hidden="true"><ellipse cx="80" cy="140" rx="62" ry="7" fill="#14163a" opacity=".16"/><path d="M26 66h108v62a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10z" fill="#7a3be0"/><path d="M80 66h54v62a10 10 0 0 1-10 10H80z" fill="#14163a" opacity=".14"/><rect x="18" y="46" width="124" height="26" rx="7" fill="#9a5cff"/><path d="M68 46h24v92H68z" fill="#ffd84a"/><path d="M80 46Q44 46 42 26Q44 8 62 16Q76 24 80 46Q84 24 98 16Q116 8 118 26Q116 46 80 46Z" fill="none" stroke="#ffd84a" stroke-width="9" stroke-linejoin="round"/><path d="M80 82l6 12 13 2-9.500 9 2 13-11.500-6-11.500 6 2-13-9.500-9 13-2z" fill="#fff"/></svg>';
 $('bpic').innerHTML=boxPic;
 $('bxs').append(...Object.keys(PETS).filter(k=>PETS[k].r===5).map(k=>{const c=el('div','cell');c.append(thumb(k),el('b','',PETS[k].n));c.dataset.k=k;c.append(el('small'));return c}));
-const drawBox=()=>{$('bxn').textContent=E.bx?'คุณมี '+nf(E.bx)+' กล่อง':'ยังไม่มีกล่อง ติดอันดับ 1–3 ของบอร์ดรวมทั้งเซิร์ฟประจำสัปดาห์ถึงจะได้';const b=$('bxo');b.disabled=!E.bx;b.textContent=E.bx?'เปิดกล่อง':'ไม่มีกล่อง';for(const c of $('bxs').children)c.lastChild.textContent=E.p.includes(c.dataset.k)?'มีแล้ว':'ยังไม่มี'};
+const drawBox=()=>{$('bxn').textContent=E.bx?'คุณมี '+nf(E.bx)+' กล่อง':'ยังไม่มีกล่อง ติดอันดับ 1–3 ของบอร์ดรวมทั้งเซิร์ฟตอนหมดรอบถึงจะได้';const b=$('bxo');b.disabled=!E.bx;b.textContent=E.bx?'เปิดกล่อง':'ไม่มีกล่อง';for(const c of $('bxs').children)c.lastChild.textContent=E.p.includes(c.dataset.k)?'มีแล้ว':'ยังไม่มี'};
 const openBox=()=>{if(!E.bx)return;E.bx--;const x=btier(rnd(1e5)/100,luck());let ks=Object.keys(PETS).filter(k=>PETS[k].r===x);const nw=x===5?ks.filter(k=>!E.p.includes(k)):[];if(nw.length)ks=nw;
   const k=ks[rnd(ks.length)],dup=E.p.includes(k),bc=bk(x);if(dup)E.c+=bc;else{E.p.push(k);if(!E.a)E.a=k}shopKey='';touch();drawG();reveal('b',[{k,dup,bc}])};
 $('bxo').onclick=openBox;
@@ -628,7 +657,7 @@ const sendF=async()=>{const {l:_,kp:_1,kw:_2,kl:_3,vr:_4,tw:_5,...d}=card4(),j=J
   if(!oldRules)try{await C.setPlayer({...d,at});lastP=j;return}catch(e){if(e.code!=='permission-denied')throw e;oldRules=1}
   const {f,b,p,s,...o}=d;o.e={...o.e};delete o.e.hand;if(Object.keys(o.e).length>6)delete o.e._l;await C.setPlayer({...o,at});lastP=j};
 // ===== อันดับรวมทั้งเซิร์ฟ =====
-// weeks/{เลขสัปดาห์}/s/{uid} = {nm,s,a,e}  พอขึ้นสัปดาห์ใหม่ Rules ไม่ให้แก้ของเก่า รางวัลจึงคิดจากของที่นิ่งแล้ว
+// weeks/{เลขรอบ}/s/{uid} = {nm,s,a,e}  พอขึ้นรอบใหม่ Rules ไม่ให้แก้ของเก่า รางวัลจึงคิดจากของที่นิ่งแล้ว
 // รางวัล [เหรียญ, กล่องพิเศษ] ของอันดับ 1-10
 const PRZ=[[3000,3],[2000,2],[1000,1],[500,0],[450,0],[400,0],[350,0],[300,0],[250,0],[200,0]],AGAP=60000,ALLR='ต้องวาง Rules ชุดใหม่ใน Firebase ก่อน บอร์ดรวมถึงจะใช้ได้';
 const pzT=([c,b])=>(b?'กล่องพิเศษ '+b+' กล่อง + ':'')+nf(c)+' เหรียญ';
@@ -640,17 +669,17 @@ const loadAll=async more=>{if(!U||!C.board||AL.busy)return;const w=weekNo();if(!
     a.me=a.rows.some(x=>x.id===U.id)?null:await C.board.rank(w)}
   catch(e){a.er=e&&e.code==='permission-denied'?ALLR:'โหลดบอร์ดรวมไม่ได้ เช็กอินเทอร์เน็ตแล้วกดรีเฟรช'}a.busy=0;if(mode==='f')drawAll()};
 const left=()=>{const h=Math.max(1,Math.ceil(weekLeft()/36e5)),d=Math.floor(h/24);return d?d+' วัน'+(h%24?' '+h%24+' ชม.':''):h+' ชม.'};
-const drawAll=()=>{const a=AL,on=!!U&&!!C.board;$('alr').hidden=!on;$('alt').textContent=on?'คะแนนสัปดาห์นี้ของทุกคนที่ล็อกอิน ตัดอันดับในอีก '+left():'ล็อกอินเพื่อดูอันดับและลุ้นรางวัลทุกสัปดาห์';
+const drawAll=()=>{const a=AL,on=!!U&&!!C.board;$('alr').hidden=!on;$('alt').textContent=on?'คะแนนรอบนี้ของทุกคนที่ล็อกอิน ตัดอันดับในอีก '+left():'ล็อกอินเพื่อดูอันดับและลุ้นรางวัลทุก 72 ชั่วโมง';
   const row=(x,rk)=>{const me=U&&x.id===U.id,li=el('li',me?'me':''),pic=el('div','pic'),n=el('div','nm'),p=x.s>0&&PRZ[rk-1];if(PETS[x.a])pic.innerHTML=petSvg(x.a,eqOf(x.e));
     n.append(String(x.nm||'').slice(0,20)||'ยังไม่ตั้งชื่อ');if(me||x.id in LV)n.append(el('span','tg',me?'ฉัน':'เพื่อน'));n.append(el('small','',p?pzT(p):''));li.append(el('div','rk',nf(rk)),pic,n,el('div','pt',nf(num(x.s))));return li};
   const out=on?a.rows.map(x=>row(x,1+a.rows.findIndex(y=>y.s===x.s))):[];if(on&&a.me)out.push(el('li','gp','…'),row({...a.me,id:U.id,nm:E.nm,a:E.a,e:wear(E.a)},a.me.rank));$('all').replaceChildren(...out);
-  $('alm').textContent=!on?'':a.er||(a.busy&&!a.rows.length?'กำลังโหลด…':bErr?'คะแนนล่าสุดของคุณยังไม่ขึ้นบอร์ด เช็กวันและเวลาในเครื่อง แล้วจะลองใหม่เอง':a.rows.length?'':'สัปดาห์นี้ยังไม่มีใครขึ้นบอร์ด');$('alx').hidden=!on||!a.more||!!a.er;$('alx').disabled=$('alr').disabled=!!a.busy;
+  $('alm').textContent=!on?'':a.er||(a.busy&&!a.rows.length?'กำลังโหลด…':bErr?'คะแนนล่าสุดของคุณยังไม่ขึ้นบอร์ด เช็กวันและเวลาในเครื่อง หรือเจ้าของแอปยังไม่ได้วาง Rules ชุดใหม่ใน Firebase':a.rows.length?'':'รอบนี้ยังไม่มีใครขึ้นบอร์ด');$('alx').hidden=!on||!a.more||!!a.er;$('alx').disabled=$('alr').disabled=!!a.busy;
   const z=$('prz');z.hidden=!RW.length;if(RW.length)z.replaceChildren(el('b','','คุณมีรางวัลอันดับที่ยังไม่ได้รับ'),big('ดูรางวัล',winOpen))};
 $('alr').onclick=()=>{AL.at=0;loadAll()};$('alx').onclick=()=>loadAll(1);
-// หารางวัลของสัปดาห์ที่จบไปแล้ว ย้อนหลังไม่เกิน 4 สัปดาห์ ทำหลังส่งคะแนนสัปดาห์นี้สำเร็จเท่านั้น จึงมั่นใจได้ว่าเวลาในเครื่องตรง
+// หารางวัลของรอบที่จบไปแล้ว ย้อนหลังไม่เกิน 4 รอบ ทำหลังส่งคะแนนรอบนี้สำเร็จเท่านั้น จึงมั่นใจได้ว่าเวลาในเครื่องตรง
 const prize=async()=>{const now=weekNo(),u=U;chkW=now;const a=[];try{for(let w=Math.max(E.wr+1,now-4);w<now;w++){const r=await C.board.rank(w);if(r&&r.s>0&&PRZ[r.rank-1])a.push({w,...r})}}catch(e){chkW=0;return}
   if(U!==u)return;RW=a;if(!a.length){if(E.wr!==now-1){E.wr=now-1;touch()}return}if(mode==='f')drawAll();if(!document.querySelector('dialog[open]')&&!document.body.classList.contains('play'))winOpen();else seen=0};
-const wkT=w=>{const n=weekNo()-w;return n===1?'สัปดาห์ที่แล้ว':n+' สัปดาห์ก่อน'};
+const wkT=w=>{const n=weekNo()-w;return n===1?'รอบที่แล้ว':n+' รอบก่อน'};
 const winOpen=()=>{if(!RW.length)return;seen=1;const B=$('wbox'),r=RW[0],p=PRZ[r.rank-1],pic=el('div'),m=el('p','p');pic.id='wpic';pic.innerHTML=p[1]?boxPic:medal(MED[3]);m.setAttribute('aria-live','polite');
   const ok=big('รับรางวัล',async()=>{ok.disabled=true;m.textContent='กำลังรับ…';try{const got=await claim(r);won(r,p,got)}catch(e){ok.disabled=false;m.textContent='รับไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่'}});
   B.replaceChildren(pic,el('h2','',wkT(r.w)+'คุณได้อันดับ '+r.rank),el('p','p','ทำไป '+nf(r.s)+' คะแนน'),el('p','',pzT(p)),m,ok,big('ไว้ก่อน',()=>$('win').close(),' two'));if(!$('win').open)$('win').showModal()};
@@ -666,7 +695,7 @@ const SORT={tw:['คะแนน',''],kp:['แรงค์',''],f:['Famous',''],
 let bl='';
 const letL=()=>[...new Set(W.map(w=>w[0][0].toUpperCase()))],val=f=>by==='r'&&bl?f.l[bl]||0:f[by];
 const drawPals=()=>{drawAll();loadAll();
-  $('wkn').hidden=by!=='tw';if(by==='tw')$('wkn').textContent='คะแนนสัปดาห์นี้ เริ่มนับใหม่ทุกวันจันทร์ เหลืออีก '+left();
+  $('wkn').hidden=by!=='tw';if(by==='tw')$('wkn').textContent='คะแนนรอบนี้ เริ่มนับใหม่ทุก 72 ชั่วโมง เหลืออีก '+left();
   $('byl').hidden=by!=='r';if(W.length&&!$('byl').children.length)$('byl').append(...['',...letL()].map(x=>{const b=el('button',x?'en':'',x||'ทั้งหมด');b.dataset.l=x;b.onclick=()=>{bl=x;drawPals()};return b}));
   for(const b of $('byl').children)b.setAttribute('aria-pressed',b.dataset.l===bl);
   $('sortby').replaceChildren(...Object.keys(SORT).map(k=>{const b=el('button','',SORT[k][0]);b.setAttribute('aria-pressed',by===k);b.onclick=()=>{by=k;drawPals()};return b}));
@@ -686,7 +715,7 @@ const openProf=f=>{PR=f;const D=$('prof'),me=!!f.me,V=$('pview'),M=$('pmore');$(
   $('hsc').innerHTML=bgSvg((f.e||{}).bg||'');$('hpt').innerHTML=f.a?petSvg(f.a,f.e):'';
   const fm=el('div','fam');fm.append(el('b','',nf(f.f)),'Famous ของตัวนี้รวมของที่ใส่');const fs=el('div','facts'),fact=(a,b)=>{const d=el('div');d.append(el('b','',a),b);fs.append(d)};
   fact(nf(f.t),'คะแนนตลอดมา');fact(f.r+'%','รอบดีที่สุด');fact(nf(f.k),'คำที่จำได้');
-  V.replaceChildren(...(me?[]:[el('h2','',f.nm||'เพื่อน'),stEl('p',f.u),...(f.b?[el('p','bio',f.b)]:[])]),fm,rankRow(f.kp,f.kw,f.kl),vRow(f.vr),fs);
+  V.replaceChildren(...(me?[]:[el('h2','',f.nm||'เพื่อน'),stEl('p',f.u),...(C&&C.cat?[big('ไปดูสวนแมว',()=>{$('prof').close();yVisit(f.u)},' two')]:[]),...(f.b?[el('p','bio',f.b)]:[])]),fm,rankRow(f.kp,f.kw,f.kl),vRow(f.vr),fs);
   const out=[el('h3','','ตู้โชว์')],sh=f.s.length?f.s:f.a?[{i:f.a,e:f.e}]:[];
   if(sh.length){const g=el('div','show');g.append(...sh.map(x=>{const c=el('div','cell');c.append(thumb(x.i,x.e),el('b','',PETS[x.i].n),chip(PETS[x.i].r));return c}));out.push(g)}else out.push(el('p','p',me?'ยังไม่มีสัตว์เลี้ยง ไปสุ่มหรือซื้อตัวแรกก่อน':'ยังไม่มีสัตว์เลี้ยง'));
   const ps=[...f.p].sort((a,b)=>PETS[b].f-PETS[a].f);
@@ -719,7 +748,7 @@ $('bout').onclick=async()=>{stat('กำลังบันทึกก่อน�
   if(unsaved()){stat('ยังบันทึกไม่ครบ ต่ออินเทอร์เน็ตแล้วลองออกอีกครั้ง');return}
   save=saveG=null;if(C.live)await C.live.off().catch(()=>{});await C.signOut();try{[K,GK,UK,'admfx'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
 $('warn').firstElementChild.onclick=()=>{setMode('f');$('pAcc').scrollIntoView({block:'start'})};
-const signed=async u=>{U=u;lastB='';RW=[];chkW=0;AL={w:0,rows:[],more:null,me:null,at:0,busy:0,er:''};$('out').hidden=!!u;$('inn').hidden=!u;$('pAdd').hidden=!u;$('warn').hidden=!!u||!C;if(unF){unF();unF=null}if(unI){unI();unI=null}inv([]);fxStart(u);LV={};
+const signed=async u=>{U=u;lastB='';RW=[];chkW=0;AL={w:0,rows:[],more:null,me:null,at:0,busy:0,er:''};$('out').hidden=!!u;$('inn').hidden=!u;$('pAdd').hidden=!u;$('warn').hidden=!!u||!C;if(unF){unF();unF=null}if(unI){unI();unI=null}inv([]);fxStart(u);yardStart(null);LV={};
   if(!u){drawPals();return}
   $('who').textContent=u.email;stat('กำลังโหลดข้อมูล…');$('pw').value='';
   let o='';try{o=localStorage.getItem(UK)||'';localStorage.setItem(UK,u.id)}catch(e){}
@@ -727,7 +756,7 @@ const signed=async u=>{U=u;lastB='';RW=[];chkW=0;AL={w:0,rows:[],more:null,me:nu
   unF=C.watchFriends(d=>{LV=d;if(mode==='f')drawPals()},()=>say('โหลดรายชื่อเพื่อนไม่ได้'));
   C.code().then(c=>{$('mycode').textContent=c}).catch(()=>{$('mycode').textContent='ยังโหลดไม่ได้'});
   unI=C.match&&C.match.invites(a=>{noRule=0;inv(a);drawRank()},e=>{noRule=e&&e.code==='permission-denied'?1:0;drawRank()});
-  await sync().catch(()=>{});resume();if(mode==='f')drawPals();if(mode==='p'){shopKey='';drawPets()}if(mode==='g')drawG()};
+  await sync().catch(()=>{});resume();if(U===u)yardStart(u);if(mode==='f')drawPals();if(mode==='p'){shopKey='';drawPets()}if(mode==='g')drawG()};
 let flush=async()=>{};
 $('imp').onclick=()=>{const t=$('impt').value.replace(/\s+/g,''),m=/AWX\.([\w-]+)\.([a-z0-9]+)\./.exec(t),o=x=>{$('impm').textContent=x};
   if(!m||chk(m[1])!==m[2])return o('ข้อมูลไม่ครบหรือไม่ถูกต้อง คัดลอกมาใหม่ทั้งหมด');let d;try{d=JSON.parse(un64(m[1]))}catch(e){return o('อ่านข้อมูลไม่ได้')}
@@ -757,7 +786,7 @@ const stop=()=>{if(G){cancelAnimationFrame(G.raf);clearTimeout(G.t);G=null}};
 const TABS={c:['mc','cards'],q:['mq','quiz'],z:['mz','quiz'],n:['mn','novel'],p:['mp','pets'],g:['mg','gacha'],f:['mf','pals']};
 const setMode=(m,quiet)=>{if(quiet&&m==='c'&&booted)setCk('v',1);booted=1;mode=m;HOLD=null;stop();view('set');document.body.dataset.mode=m;$('shuf').hidden=m==='q'||m==='z';$('dir').hidden=m==='z';
   for(const k in TABS){$(TABS[k][0]).setAttribute('aria-pressed',k===m);$(TABS[k][1]).hidden=TABS[k][1]!==TABS[m][1]}
-  keep();setup();if(m==='p'){tryOn=null;drawPets()}if(m==='f')drawPals();if(m==='g')drawG();nClose();if(m==='n')drawN();cClose();if(m==='z'&&zk==='c')drawC();if(m==='z')loadX().then(v=>{if(!v&&mode==='z')$('go').textContent='โหลดประโยคไม่ได้ ต่อเน็ตแล้วกดแท็บเติมคำใหม่'});if(!quiet&&m==='c'&&ck==='v')deal();if(m==='c')drawCk()};
+  keep();setup();if(m==='p'){tryOn=null;pk==='y'?drawY():drawPets()}if(m==='f')drawPals();if(m==='g')drawG();nClose();if(m==='n')drawN();cClose();if(m==='z'&&zk==='c')drawC();if(m==='z')loadX().then(v=>{if(!v&&mode==='z')$('go').textContent='โหลดประโยคไม่ได้ ต่อเน็ตแล้วกดแท็บเติมคำใหม่'});if(!quiet&&m==='c'&&ck==='v')deal();if(m==='c')drawCk()};
 for(const k in TABS)$(TABS[k][0]).onclick=()=>setMode(k);
 // meanings that overlap would make two choices right
 const toks=i=>W[i][2].replace(/\([^)]*\)/g,'').split(',').map(x=>x.trim().replace(/^(การ|ความ|ทำให้|ซึ่ง|ที่|น่า|มี|เป็น|อย่าง|โดย)/,'')).filter(Boolean);
@@ -793,7 +822,7 @@ const skip=()=>{if(G&&G.done&&performance.now()-G.hit>350)next()};$('ask').oncli
 const next=()=>{if(!G||!G.done)return;clearTimeout(G.t);G.at++;G.at<G.q.length?ask():finish()};
 const finish=()=>{const g=G,n=g.q.length,key=(g.z?'z':'')+n+'-'+g.s,old=best[key]||0,rec=g.pts>old;stop();
   if(rec){best[key]=g.pts;bdirty=1;keep();save&&save()}
-  const pct=Math.floor(g.ok/n*100),slow=g.ms/n/(g.s*1000),m=MED.find(x=>pct>=x[0]),fast=slow<=FAST,base=m&&slow<=SLOW&&n>=10?g.ok*m[2]*(fast?1.5:1)*(g.z?2:1):0,px=PETS[E.a]?PETS[E.a].mo:0,mon=E.mx>Date.now(),win=base?Math.round(base*(1+(px+pw(g.z?'z':'q'))/100)*(mon?POT:1))+pw('f')+(g.ok===n?pw('p'):0):0,drop=n>=10&&pct>=70?dropIt():[];
+  const pct=Math.floor(g.ok/n*100),slow=g.ms/n/(g.s*1000),m=MED.find(x=>pct>=x[0]),fast=slow<=FAST,base=m&&slow<=SLOW&&n>=10?g.ok*m[2]*(fast?1.5:1)*(g.z?2:1):0,px=PETS[E.a]?PETS[E.a].mo:0,mon=E.mx>Date.now(),win=base?Math.round(base*(1+(px+pw(g.z?'z':'q'))/100)*(mon?POT:1))+pw('f')+(g.ok===n?pw('p'):0):0,drop=n>=10&&pct>=70?dropIt():[],eggs=Array.from({length:g.ok}).filter(()=>rnd(1000)<EGGP).length;E.eg+=eggs;
   roll(E);E.t+=g.pts-(g.bl||0);E.tw+=g.pts-(g.bl||0);E.g++;const score=Math.round(g.pts/n/2),lt=g.z||g.L==='*'?'':g.L,full=W.filter(w=>w[0][0].toUpperCase()===lt).length,cnt=lt&&n>=Math.min(10,full),was=E.rl[lt]||0;
   if(n>=10&&!g.z)E.r=Math.max(E.r,score);if(cnt)E.rl=bestL(E.rl,{[lt]:score});E.c+=win;const xk=Math.min(E.xd,g.ok*(PAY+pw('x')));E.xd-=xk;touch();
   const wb=el('div','won'),wt=el('div');
@@ -803,7 +832,7 @@ const finish=()=>{const g=G,n=g.q.length,key=(g.z?'z':'')+n+'-'+g.s,old=best[key
   const fact=(a,b)=>{const d=el('div','');d.append(el('b','',a),b);return d},fs=el('div','facts');
   fs.append(fact(g.ok+' / '+n,'ตอบถูก'),fact((g.ms/n/1000).toFixed(1)+' วิ','เฉลี่ยต่อข้อ'),fact(String(g.top),'ถูกติดกันสูงสุด'));
   const pt=el('p','',fmt(g.pts));pt.id='pts';
-  const out=[el('h2','','คะแนนรอบนี้'),pt,el('p','p','เต็ม '+fmt(n*200)+(rec?old?' ทำลายสถิติเดิม '+fmt(old):' บันทึกเป็นสถิติแรกแล้ว':' สถิติสูงสุด '+fmt(old))),el('p','p','ได้ '+score+'% ของคะแนนเต็ม'+(!lt?'':!cnt?' หมวด '+lt+' ต้องเล่นอย่างน้อย '+Math.min(10,full)+' ข้อถึงจะนับรอบดีที่สุด':score>was?' รอบดีที่สุดใหม่ของหมวด '+lt+(was?' เดิม '+was+'%':''):' รอบดีที่สุดของหมวด '+lt+' คือ '+was+'%')),wb,...(g.bl?[el('p','bad','โดนระเบิดระหว่างเล่น คะแนน '+fmt(g.bl)+' ไม่ถูกนับขึ้นบอร์ด')]:[]),...(drop.length?[dropV(drop)]:[]),fs];
+  const out=[el('h2','','คะแนนรอบนี้'),pt,el('p','p','เต็ม '+fmt(n*200)+(rec?old?' ทำลายสถิติเดิม '+fmt(old):' บันทึกเป็นสถิติแรกแล้ว':' สถิติสูงสุด '+fmt(old))),el('p','p','ได้ '+score+'% ของคะแนนเต็ม'+(!lt?'':!cnt?' หมวด '+lt+' ต้องเล่นอย่างน้อย '+Math.min(10,full)+' ข้อถึงจะนับรอบดีที่สุด':score>was?' รอบดีที่สุดใหม่ของหมวด '+lt+(was?' เดิม '+was+'%':''):' รอบดีที่สุดของหมวด '+lt+' คือ '+was+'%')),wb,...(g.bl?[el('p','bad','โดนระเบิดระหว่างเล่น คะแนน '+fmt(g.bl)+' ไม่ถูกนับขึ้นบอร์ด')]:[]),...(eggs?[(()=>{const d=el('div','yegw');d.append(pic(eggSvg(1),'yegs'),el('b','','ได้ไข่แมว '+eggs+' ฟอง! ไปฟักที่สวนแมวในแท็บสัตว์'));return d})()]:[]),...(drop.length?[dropV(drop)]:[]),fs];
   const a=el('button','big','เล่นอีกรอบ');a.onclick=begin;out.push(a);
   if(win){const c=el('button','big two','ไปร้านสัตว์เลี้ยง');c.onclick=()=>{setMode('p');scrollTo(0,0)};out.push(c)}
   if(g.miss.length){const c=el('button','big two','ทวน '+g.miss.length+' คำที่ผิดด้วยการ์ด');c.onclick=()=>{setMode('c',1);deal(g.miss);scrollTo(0,0)};out.push(c)}
@@ -1038,7 +1067,7 @@ const stTick=now=>{const c=myC();if(c!==canC){canC=c;canT=now}if(U&&onT&&c!==sen
   const want=U&&C.live&&C.live.look&&!document.hidden&&(mode==='f'||$('duel').open)?Object.keys(LV).sort():[],k=want.join();if(k!==lkKey){if(unL)unL();unL=null;lkKey=k;ST=Object.fromEntries(want.filter(u=>ST[u]!==undefined).map(u=>[u,ST[u]]));if(want.length)unL=C.live.look(want,(u,w)=>{if(lkKey===k){ST[u]=w;paintAll()}})}
   if(want.length&&now-stN>10000){stN=now;paintAll()}};
 const ping=async()=>{if(!U||!C.live||document.hidden)return;const c=sentC=myC(),b=bombed()?Math.floor(FX.bomb.t/10)*10+c:c;try{if(onT)await C.live.still(b);else{skew=await C.live.beat(b);if(Math.abs(skew)<1500)skew=0;onT=1}}catch(e){}};
-function fxStart(u){if(unH){unH();unH=null}onT=0;sentC=-1;ST={};if(!u||!C.live)return;ping().then(()=>{if(U===u)unH=C.live.watch(onHits,()=>{})})}
+function fxStart(u){if(unH){unH();unH=null}onT=0;sentC=-1;ST={};if(!u||!C.live)return;ping().then(()=>{if(U===u){unH=C.live.watch(onHits,()=>{});yCheck()}})}
 setInterval(ping,60000);
 document.addEventListener('visibilitychange',()=>{if(!U||!C.live)return;if(document.hidden)C.live.off().catch(()=>{});else{ping();onHits(lastH);inv(lastI)}});
 // หน้ากระเป๋า
@@ -1059,6 +1088,140 @@ const aim=async(k,n,t,msg)=>{const B=$('bbox'),ids=Object.keys(LV),m=bmsg(msg),u
       if(B.contains(m))openBag(s);else toast(s)};
     b.onclick=()=>{if(E[k]<1)return openBag();if(t==='tk')return steal(u);if(t!=='horn')return fire(t==='pet'?E.a||'cat':'');const l=el('div','hmsg');l.append(...HORN.map((h,i)=>{const z=el('button','',h);z.onclick=()=>fire(String(i));return z}));B.replaceChildren(bhd('ตะโกนใส่ '+frN(u),()=>aim(k,n,t)),m,l)};li.append(pic,tx,b);return li}));
   say1(t==='tk'?'คนที่เปิดแอปอยู่จะถูกดึงเข้าแข่งทันที 10 ข้อ ไม่มีผลกับแต้มแรงค์':'ใช้ได้เฉพาะเพื่อนที่เปิดแอปอยู่ ถ้าเขาไม่อยู่ ไอเทมไม่หาย',[ul,big('เช็กใหม่ว่าใครเปิดแอปอยู่',()=>aim(k,n,t),' two')])};
+
+// ===== สวนแมว =====
+// ของอยู่บนเซิร์ฟเวอร์: gardens/{uid} = {fu อาหารหมดเมื่อไหร่, fk ชนิดอาหาร, sl ช่อง, lv ขั้นสวน, cn จำนวนแมว, st/sb/sn โดนขโมยล่าสุด}
+// gardens/{uid}/cats/{id} = {b,c,y,x พันธุ์ สี ตา เพศ, n ชื่อ, bd เกิด, cd พักผสมถึง, pu ท้องถึง, pf พ่อ, of เสนอให้ใครอยู่}  ไข่อยู่ที่ E.eg เหรียญอยู่ที่ E.c
+const HR=36e5,EGGP=5,ER=[44,31.4,21.5,3,.1],BOWL=24*HR,STARVE=48*HR,STEP=6*HR,BCD=8*HR,PREG=2*HR,GROW=8*HR,SLOTC=[0,0,0,0,1000,2500,5000,9000,15000],LVC=[0,0,1500,4000,8000,15000,25000],RUSH=[2000,4000],HOMEC=[20,40,100,500,3000,5000];
+// โอกาสผสมติดตามระดับที่ห่างกัน / ระดับลูก: ขึ้น 1 ระดับ, เท่าเดิม (ที่เหลือลง 1 ระดับ) คิดจากพ่อและแม่คนละครึ่ง
+const BOK=[90,75,60,45,30,20],BUP=[16,10,4.5,1.2,2,0],BKE=[84,70,60,40,25,15],STQ=[[5,1,10],[8,1,9],[12,1,8],[16,1,7],[22,1,6],[30,0,5]];
+var pk='y';let CG={u:'',g:null,c:[],i:[],g1:0,c1:0,er:'',news:[]},unC=null,VS=null,unV=null,SQ=null,ySeen={},yDel=new Set(),yBusy=0,yPv='';const YA=new Map(),YRULE='ต้องวาง Rules ชุดใหม่ใน Firebase ก่อน สวนแมวถึงจะใช้ได้';
+try{const o=JSON.parse(localStorage.getItem('admyard')||'{}');if(o.k==='s')pk='s';ySeen=o.s&&typeof o.s==='object'?o.s:{};CG.news=Array.isArray(o.n)?o.n.map(String).slice(0,6):[]}catch(e){}
+const yKeep=()=>{try{localStorage.setItem('admyard',JSON.stringify({k:pk,s:ySeen,n:CG.news}))}catch(e){}};
+const tr=c=>(BREED[c.b]||BREED.dsh).r,bn=c=>(BREED[c.b]||BREED.dsh).n,cnm=c=>String(c.n||'').slice(0,16)||bn(c),eyN=c=>CEYE[(BREED[c.b].y[c.y]||BREED[c.b].y[0])[0]][0],okC=c=>c&&BREED[c.b]&&BREED[c.b].c[c.c]&&BREED[c.b].y[c.y];
+const kid=c=>snow()-c.bd<GROW,due=c=>c.pu>0&&snow()>=c.pu,bowl=g=>g?g.fu-snow():0,dur=t=>{const m=Math.max(1,Math.ceil(t/6e4)),h=Math.floor(m/60);return h>=48?Math.floor(h/24)+' วัน':h?h+' ชม.'+(m%60?' '+m%60+' น.':''):m+' นาที'};
+const wpick=a=>{const t=a.reduce((n,x)=>n+x[x.length-1],0);let v=rnd(1e6)/1e6*t;for(let i=0;i<a.length;i++){v-=a[i][a[i].length-1];if(v<0)return i}return a.length-1},pOf=(a,i)=>a[i][a[i].length-1]/a.reduce((n,x)=>n+x[x.length-1],0)*100,rareT=p=>p<5?'หายากมาก':p<16?'หายาก':'ทั่วไป',pct=p=>+p.toFixed(p<1?2:1)+'%';
+const tierBy=w=>{let v=rnd(1e6)/1e4;for(let x=5;x>0;x--){v-=w[x]||0;if(v<0)return x}return 0};
+const mkCat=(b,x)=>({b,c:wpick(BREED[b].c),y:wpick(BREED[b].y),x:x||(rnd(2)?'f':'m'),n:'',bd:snow()-GROW,cd:0,pu:0,pf:null,of:''});
+const ofTier=t=>Object.keys(BREED).filter(k=>BREED[k].r===t),hatch=()=>{const t=tierBy(ER),ks=ofTier(t);return mkCat(ks[rnd(ks.length)])};
+// ระดับลูกเป็น % ของแต่ละระดับ
+const kitT=(a,b)=>{const w=[0,0,0,0,0,0];for(const t of [a,b]){w[Math.min(5,t+1)]+=BUP[t]/2;w[t]+=BKE[t]/2;w[Math.max(0,t-1)]+=(100-BUP[t]-BKE[t])/2}return w};
+const kitten=(m,f)=>{const t=tierBy(kitT(tr(m),tr(f))),ps=[m,f].filter(p=>tr(p)===t),ks=ofTier(t),b=ps.length&&rnd(100)<75?ps[rnd(ps.length)].b:ks[rnd(ks.length)],k=mkCat(b),sm=ps.filter(p=>p.b===b);k.bd=snow();if(sm.length){if(rnd(100)<60)k.c=sm[rnd(sm.length)].c;if(rnd(100)<60)k.y=sm[rnd(sm.length)].y}return k};
+// แมวหิวเกิน 48 ชม. เริ่มจากไปทีละตัว ทุก 6 ชม. เริ่มจากระดับต่ำสุด  dd = จากไปแล้วกี่ตัวตั้งแต่อาหารหมดรอบนี้
+const goners=(g,c)=>{const t=-bowl(g)-STARVE;return !g||t<0?[]:[...c].sort((a,b)=>tr(a)-tr(b)||a.bd-b.bd||(a.id<b.id?-1:1)).slice(0,Math.max(0,Math.floor(t/STEP)+1-num(g.dd)))};
+const yNews=t=>{CG.news=[t,...CG.news].slice(0,6);yKeep()};
+const yErr=e=>e&&e.code==='permission-denied'?YRULE:e&&e.code==='gone'?'ข้อเสนอนี้หมดอายุแล้ว แมวไม่อยู่ในสวนเดิม':'ทำไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่';
+function yardStart(u){if(unC){unC();unC=null}yLeave(1);CG={u:u?u.id:'',g:null,c:[],i:[],g1:0,c1:0,er:'',news:CG.news};yDel=new Set();if(!u||!C.cat)return drawY();const me=CG;
+  unC=C.cat.watch(u.id,(k,v,ok)=>{if(CG!==me)return;me.er='';if(k==='g'){me.g=v;if(ok)me.g1=1}else if(k==='c'){me.c=v.filter(okC);if(ok){me.c1=1;yDiff()}}else me.i=v.filter(x=>okC(x.g)&&(!x.w||okC(x.wg)));yCheck();drawY()},e=>{if(CG===me){me.er=yErr(e);drawY()}})}
+// เปิดสวนครั้งแรก: ชามมีอาหาร 6 ชม. กับไข่ฟรี 1 ฟอง รอให้โหลดเหรียญจากบัญชีเสร็จก่อน ไข่จะได้ไม่หาย
+const yInit=()=>{const me=CG;if(!U||!gok||!onT||!me.g1||me.g||me.mk)return;me.mk=1;C.cat.garden({fu:Math.round(snow()+6*HR),fk:1,sl:3,lv:1,cn:0,dd:0}).then(()=>{E.eg++;touch();yNews('ยินดีต้อนรับสู่สวนแมว มีไข่ฟองแรกให้ฟรี แตะไข่เพื่อฟักได้เลย');drawY()}).catch(e=>{me.er=yErr(e);drawY()})};
+// เทียบกับแมวที่เห็นครั้งก่อน ตัวที่หายไปโดยเราไม่ได้ทำ = โดนขโมยหรือเพื่อนรับไปแล้ว
+const yDiff=()=>{const was=ySeen.u===CG.u?ySeen.c||{}:{},now={};for(const c of CG.c)now[c.id]=[cnm(c),c.of||''];for(const id in was)if(!now[id]&&!yDel.has(id)){const [n,to]=was[id],me=CG;if(to)yNews(n+' ย้ายไปอยู่กับ '+frN(to)+' แล้ว');else setTimeout(()=>{if(CG!==me)return;yNews(n+' หายไปจากสวน '+(me.g&&me.g.sb&&me.g.sn===n?frN(me.g.sb)+' แอบมาขโมยตอนอาหารหมด':'ตอนอาหารหมด'));drawY()},1500)}
+  for(const id of [...yDel])if(!now[id])yDel.delete(id);ySeen={...Object.fromEntries(Object.entries(ySeen).filter(([k])=>k[0]==='x')),u:CG.u,c:now};yKeep()};
+// ทำเฉพาะเมื่อรู้เวลาเซิร์ฟเวอร์แล้ว เครื่องที่ตั้งนาฬิกาผิดจะได้ไม่ทำแมวหาย
+const yCheck=()=>{yInit();if(!CG.g||!CG.c1||!CG.g1||!U)return;if(!onT)return;const d=goners(CG.g,CG.c).filter(c=>!yDel.has(c.id));if(d.length){for(const c of d)yDel.add(c.id);C.cat.die(d.map(c=>c.id),num(CG.g.dd)+d.length).then(()=>{yNews(d.map(cnm).join(', ')+' จากไปแล้ว เพราะหิวนานเกินไป');drawY()}).catch(()=>{for(const c of d)yDel.delete(c.id)})}
+  else if(CG.g.cn!==CG.c.length&&!yBusy){C.cat.garden({cn:CG.c.length}).catch(()=>{})}};
+// จ่ายเหรียญก่อนแล้วค่อยเขียนเซิร์ฟเวอร์ ถ้าเขียนไม่ผ่านคืนให้ครบ
+const yPay=async(cost,f,eg=0)=>{if(yBusy)return 'กำลังทำรายการก่อนหน้า รอสักครู่';if(E.c<cost)return 'เหรียญไม่พอ ขาดอีก '+nf(cost-E.c);if(E.eg<eg)return 'ยังไม่มีไข่';if(!onT)await ping();if(!onT)return 'ต่อเซิร์ฟเวอร์ไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่';yBusy=1;E.c-=cost;E.eg-=eg;touch();try{await f();return ''}catch(e){E.c+=cost;E.eg+=eg;touch();return yErr(e)}finally{yBusy=0}};
+
+// ---------- แมวเดิน ----------
+const YV=()=>VS?{g:VS.g,c:VS.c,me:0}:{g:CG.g,c:CG.c,me:1},hour=()=>new Date().getHours(),dayT=()=>{const h=hour();return h>=19||h<6?2:h>=17?1:0},BX=212,BY=318;
+const demo=()=>[{id:'d1',b:'dsh',c:1,y:1,x:'f',n:'ส้มจี๊ด',bd:0,cd:0,pu:0},{id:'d2',b:'bsh',c:0,y:0,x:'m',n:'หมอก',bd:0,cd:0,pu:0}];
+const yEl=c=>{const e=el('button','yc'),f=el('span','yf'),b=el('span','yb');b.setAttribute('role','status');e.append(f,b);e.setAttribute('aria-label',cnm(c));e.style.setProperty('--d',-(Math.random()*5).toFixed(2)+'s');return e};
+const yFace=(a,s)=>{const c=a.c,hg=a.hg,k=[c.b,c.c,c.y,c.x,s?1:0,hg?1:0,c.pu>0?1:0].join();if(a.k!==k){a.k=k;a.e.firstChild.innerHTML=catSvg(c,{s,h:hg,p:c.pu>0})}};
+const ySay=(a,t,ms,f)=>{const b=a.e.lastChild;b.replaceChildren(t);b.className='yb on';clearTimeout(a.bt);a.bt=setTimeout(()=>{b.className='yb'},ms||1800);a.tap=f||null};
+const yMode=(a,m,ms)=>{a.m=m;a.t=performance.now()+ms;a.e.dataset.m=m;yFace(a,m==='sleep')};
+const yPlace=a=>{const s=(.66+.34*(a.y-272)/160)*(a.kd?.58:1)*((BREED[a.c.b]||{}).z||1);a.e.style.transform='translate('+(a.x*a.u).toFixed(1)+'px,'+(a.y*a.u).toFixed(1)+'px) translate(-50%,-94%) scale('+s.toFixed(3)+')';a.e.style.zIndex=Math.round(a.y);a.e.firstChild.style.transform=a.dir<0?'scaleX(-1)':''};
+const yGo=(a,x,y,sp,then)=>{a.tx=Math.max(34,Math.min(366,x));a.ty=Math.max(276,Math.min(430,y));a.sp=sp;a.then=then;if(Math.abs(a.tx-a.x)>4)a.dir=a.tx>a.x?1:-1;yMode(a,sp>50?'run':'walk',2e4)};
+const yNext=a=>{const r=Math.random(),n=dayT()===2,all=[...YA.values()],o=all.filter(x=>x!==a)[Math.floor(Math.random()*(all.length-1))],food=a.food;if(a.hg){if(r<.35){yMode(a,'sit',4e3);if(Math.random()<.5)ySay(a,['หิวแล้ว','ขอข้าวหน่อย','ท้องร้องแล้ว'][Math.floor(Math.random()*3)],2600);return}return yGo(a,r<.65?BX+(Math.random()<.5?-38:38):40+Math.random()*320,r<.65?BY+6:280+Math.random()*145,16)}
+  if(food&&r<.13)return yGo(a,BX+(Math.random()<.5?-36:36),BY+4+Math.random()*8,30,()=>{a.dir=a.x<BX?1:-1;yMode(a,'eat',4e3+Math.random()*4e3)});
+  if(r<.5)return yGo(a,40+Math.random()*320,280+Math.random()*145,20+Math.random()*16);if(r<(n?.6:.68))return yMode(a,'sit',3e3+Math.random()*5e3);if(r<(n?.92:.8))return yMode(a,'sleep',9e3+Math.random()*16e3);
+  if(o&&r<.95)return yGo(a,o.x+(a.x<o.x?-40:40),o.y+3,a.kd?90:72,()=>{a.dir=a.x<o.x?1:-1;yMode(a,'play',2600);if(o.m==='sit'||o.m==='walk'){o.dir=-a.dir;yMode(o,'play',2600)}ySay(a,Math.random()<.5?'♥':'♪',1600)});yMode(a,'play',2400)};
+const ySync=()=>{const v=YV(),L=$('ycats');if(!L)return;const cs=v.me&&!U?demo():v.c,u=L.clientWidth/400,ids=new Set(cs.map(c=>c.id)),hg=!!v.g&&bowl(v.g)<=0,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  for(const [id,a] of YA)if(!ids.has(id)){a.e.remove();YA.delete(id)}
+  cs.forEach((c,i)=>{let a=YA.get(c.id);if(!a){a={e:yEl(c),x:60+(i*83+Math.random()*40)%290,y:285+(i*47+Math.random()*20)%140,dir:Math.random()<.5?1:-1,k:''};a.e.onclick=()=>{if(a.tap&&a.e.lastChild.classList.contains('on')&&a.tapT>Date.now()-4000)return a.tap();a.tapT=Date.now();yMode(a,'play',1500);ySay(a,U||!v.me?cnm(a.c)+' ♥ แตะดูข้อมูล':cnm(a.c)+' ♥',4000,U||VS?()=>catInfo(a.c):null)};YA.set(c.id,a);L.append(a.e)}
+    const was=a.hg;a.c=c;a.hg=hg;a.food=!hg;a.kd=kid(c);a.u=u;if(!a.m||calm)yMode(a,'sit',calm?9e9:500+Math.random()*2500);else{if(was!==hg&&a.m==='sleep')a.t=0;yFace(a,a.m==='sleep')}yPlace(a)})};
+let yLast=0;const yTick=t=>{requestAnimationFrame(yTick);const dt=Math.min(.06,(t-yLast)/1000);yLast=t;if(mode!=='p'||pk!=='y'||document.hidden||!YA.size)return;
+  for(const a of YA.values()){if(a.m==='walk'||a.m==='run'){const dx=a.tx-a.x,dy=a.ty-a.y,d=Math.hypot(dx,dy),q=a.sp*dt;if(d<=q||d<1){a.x=a.tx;a.y=a.ty;yPlace(a);const f=a.then;a.then=null;if(f)f();else yMode(a,'sit',1500+Math.random()*3500);continue}a.x+=dx/d*q;a.y+=dy/d*q;yPlace(a)}else if(t>a.t){yNext(a);yPlace(a)}}};
+requestAnimationFrame(yTick);addEventListener('resize',()=>{if(mode==='p'&&pk==='y')ySync()});
+
+// ---------- หน้าจอ ----------
+const setPk=k=>{pk=k;document.body.dataset.pk=k;$('pky').setAttribute('aria-pressed',k==='y');$('pks').setAttribute('aria-pressed',k==='s');yKeep();if(mode==='p')k==='y'?drawY():drawPets()};
+const ybtn=(t,f,c)=>{const b=el('button',c||'');b.append(...[].concat(t));b.onclick=f;return b},pic=(h,c)=>{const d=el('span',c||'ypi');d.innerHTML=h;return d};
+const catSt=(c,g)=>{const o=[];if(c.pu>0)o.push(due(c)?'พร้อมคลอดแล้ว':'ท้องอยู่ คลอดในอีก '+dur(c.pu-snow()));else if(kid(c))o.push('ลูกแมว โตในอีก '+dur(c.bd+GROW-snow()));else if(c.cd>snow())o.push('พักก่อนผสมอีก '+dur(c.cd-snow()));else o.push('พร้อมผสมพันธุ์');if(c.of)o.push('รอ '+frN(c.of)+' ตอบรับ');return o.join(' · ')};
+const catRow=(c,g,f,act)=>{const b=ybtn([pic(catSvg(c,{p:c.pu>0,h:g&&bowl(g)<=0})),(()=>{const d=el('span','ytx');d.append(el('b','',cnm(c)+(c.x==='f'?' ♀':' ♂')),el('small','',(c.n?bn(c)+' · ':'')+cColN(c.b,c.c)+' ตา'+eyN(c)),el('small','',act||catSt(c,g)));return d})(),chip(tr(c))],f,'yrow');return b};
+let yKey='';const yScene=()=>{const v=YV(),lv=v.g?v.g.lv:1,t=dayT(),f=v.g&&bowl(v.g)>0?v.g.fk:v.me&&!U?1:-1,k=lv+'-'+t+'-'+f;if(k!==yKey){yKey=k;$('ysc').innerHTML=yardSvg(lv,t);$('ybw').innerHTML=foodSvg(f)}};
+const drawY=()=>{if(yardDot(),mode!=='p'||pk!=='y')return;yScene();ySync();const v=YV(),g=v.g,me=v.me,H=$('yhud'),B=$('ybody'),left=bowl(g),n=v.c.length;$('yvis').hidden=me;if(!me)$('yvn').textContent='สวนของ '+frN(VS.u);
+  H.replaceChildren(...(me&&!U?[]:g?[el('span',left<=0?'bad':left<2*HR?'lo':'',left>0?'อาหารเหลือ '+dur(left):'อาหารหมด '+(n?'แมวหิว':'')),el('span','','แมว '+n+'/'+g.sl),el('span','',GNAME[g.lv-1])]:[]));
+  const out=[],msg=el('p','ymsg');msg.id='ymsg';msg.setAttribute('aria-live','polite');msg.textContent=yMsgT;
+  if(me&&!U){out.push(el('h2','','สวนแมว'),el('p','p','เลี้ยงแมวกว่า '+Object.keys(BREED).length+' พันธุ์ ผสมพันธุ์ลุ้นลูกแมวหายาก ไปเที่ยวสวนเพื่อน แลกแมวกัน หรือแอบขโมยตอนเพื่อนลืมให้อาหาร ต้องล็อกอินก่อน แมวจะได้ไม่หายและเพื่อนมาเยี่ยมได้'),big('ไปล็อกอิน',()=>{setMode('f');$('pAcc').scrollIntoView({block:'start'})}),big('ดูแมวทุกพันธุ์',yBook,' two'));return B.replaceChildren(...out)}
+  if(me&&(CG.er||!C.cat))return B.replaceChildren(el('p','bad',CG.er||YRULE));
+  if(!g&&!(me&&CG.g1))return B.replaceChildren(el('p','p',me?'กำลังโหลดสวน…':VS.er||'กำลังเปิดประตูสวน…'));if(!g)return B.replaceChildren(el('p','p',me?'กำลังเตรียมสวนให้คุณ…':'เพื่อนคนนี้ยังไม่ได้เปิดสวนแมว'));
+  if(!me){const hg=left<=0&&n;out.push(msg,el('p','p',hg?'อาหารหมด แมวกำลังหิว คุณตอบศัพท์เพื่อแอบพาแมวกลับสวนได้ แตะแมวที่อยากได้':n?'แมวอิ่มอยู่ ขโมยไม่ได้ ถ้าเจ้าของปล่อยให้อาหารหมดเมื่อไหร่ค่อยมาใหม่':'สวนนี้ยังไม่มีแมว'));
+    const ul=el('div','ylist');ul.append(...v.c.map(c=>catRow(c,g,()=>catInfo(c),hg?'ขโมย: ตอบ '+STQ[tr(c)][0]+' ข้อ ข้อละ '+STQ[tr(c)][2]+' วิ พลาดได้ '+STQ[tr(c)][1]:' ')));out.push(ul);return B.replaceChildren(...out)}
+  for(const x of CG.news)out.push((()=>{const d=el('div','ynw');d.append(el('span','',x),ybtn('ปิด',()=>{CG.news=CG.news.filter(y=>y!==x);yKeep();drawY()}));return d})());
+  for(const o of CG.i)out.push(offerV(o));
+  const acts=el('div','yact'),A=(svg,t,s,f,hot)=>{const b=ybtn([pic(svg),el('b','',t),el('small','',s)],f,hot?'hot':'');acts.append(b)},bs=CG.c.filter(due).length;
+  A(foodSvg(left>0?g.fk:-1),'ให้อาหาร',left>0?'เหลือ '+dur(left):'หมดแล้ว',yFood,left<=0&&n);A(eggSvg(1),'ไข่','มี '+E.eg+' ฟอง',yEgg,E.eg>0);A(HEART,'ผสมพันธุ์',bs?'มีแมวพร้อมคลอด':CG.c.some(c=>c.pu>0)?'ท้องอยู่ '+CG.c.filter(c=>c.pu>0).length+' ตัว':'เลือกคู่',yBreed,bs>0);A(STAR,'อัปเกรด','ขั้น '+g.lv+' · '+g.sl+' ช่อง',yUp);A(HOUSE,'สวนเพื่อน','ไปเที่ยว',yPals);A(BOOK,'สมุดแมว',Object.keys(BREED).length+' พันธุ์',yBook);
+  out.push(msg,acts,el('h3','','แมวของคุณ '+n+'/'+g.sl));if(!n)out.push(el('p','p',E.eg?'แตะไข่ด้านบนเพื่อฟักแมวตัวแรก':'ยังไม่มีแมว ไข่มีโอกาสดรอป 0.5% ต่อคำที่ตอบถูกในตอบเร็วและเติมคำ'));const ul=el('div','ylist');ul.append(...[...CG.c].sort((a,b)=>tr(b)-tr(a)||a.bd-b.bd).map(c=>catRow(c,g,()=>catInfo(c))));out.push(ul);
+  out.push(el('p','foot','อาหารหมดแล้วแมวจะหิว เพื่อนขโมยได้ชั่วโมงละตัว หิวเกิน '+STARVE/HR+' ชม. แมวจะเริ่มจากไปทีละตัวทุก '+STEP/HR+' ชม.'));B.replaceChildren(...out)};
+let yMsgT='',yMt=0;const yMsg=t=>{yMsgT=t||'';const m=$('ymsg');if(m)m.textContent=yMsgT;clearTimeout(yMt);if(t)yMt=setTimeout(()=>yMsg(''),9000)};
+const yardDot=()=>{const b=$('ydot');if(b)b.hidden=!(U&&CG.g&&((CG.c.length&&bowl(CG.g)<=HR)||CG.i.length||CG.c.some(due)||CG.news.length))};
+const IC=d=>'<svg viewBox="0 0 64 60" aria-hidden="true">'+d+'</svg>',HEART=IC('<path d="M32 54C8 38 6 22 14 14c8-7 16-1 18 6 2-7 10-13 18-6 8 8 6 24-18 40z" fill="#ff6f97"/><path d="M16 22c1-5 5-6 8-5" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'),STAR=IC('<path d="M32 4l8 17 19 2-14 13 4 19-17-9-17 9 4-19L5 23l19-2z" fill="#ffc93d"/><path d="M32 13l5 11 12 1-9 8 2 12-10-6z" fill="#ffdf82"/>'),HOUSE=IC('<path d="M12 28h40v26H12z" fill="#ffe3b3"/><path d="M4 30L32 8l28 22z" fill="#ef6a6a"/><path d="M14 16l-3-11 11 5zM50 16l3-11-11 5z" fill="#ef6a6a"/><path d="M24 54V42a8 8 0 0 1 16 0v12z" fill="#a86a3c"/>'),BOOK=IC('<path d="M8 8h22q4 0 4 4v42q-3-4-7-4H8z" fill="#7ea4f5"/><path d="M56 8H34q-4 0-4 4v42q3-4 7-4h19z" fill="#5a83e0"/><g fill="#fff"><ellipse cx="45" cy="32" rx="5" ry="4"/><circle cx="39" cy="26" r="2.200"/><circle cx="43" cy="23" r="2.200"/><circle cx="48" cy="23" r="2.200"/><circle cx="52" cy="26" r="2.200"/></g>');
+// แผ่นเมนู
+const ySheet=(t,kids,back)=>{const D=$('catd');$('cbox').replaceChildren(bhdC(t,back),...kids);if(!D.open)D.showModal();D.scrollTop=0},bhdC=(t,back)=>{const d=el('div','bhd'),x=el('button','',back?'ย้อนกลับ':'ปิด');x.onclick=back||(()=>$('catd').close());d.append(el('h2','',t),x);return d};
+const yNote=t=>{const m=el('p','ymsg',t||'');m.setAttribute('aria-live','polite');return m},cGold=()=>{const p=el('p','p');p.append('คุณมี ',coin(E.c));return p};
+const yDo=async(b,m,p,done)=>{b.disabled=true;m.textContent='กำลังทำรายการ…';const e=await p();if(e){b.disabled=false;m.textContent=e;return}drawY();done&&done()};
+const yFood=()=>{const g=CG.g,n=Math.max(1,CG.c.length),m=yNote(),left=Math.max(0,bowl(g)),ul=el('div','yfd');
+  FOOD.forEach((f,i)=>{const full=left+f[1]*HR>BOWL,c=f[2]*n,b=ybtn([pic(foodSvg(i)),(()=>{const d=el('span','ytx');d.append(el('b','',f[0]),el('small','','อยู่ได้ '+f[1]+' ชม.'+(full?' ชามยังเต็มเกินไป':'')));return d})(),coin(c)],()=>yDo(b,m,()=>yPay(c,()=>C.cat.garden({fu:Math.round(snow()+Math.max(0,bowl(CG.g))+f[1]*HR),fk:i,dd:0})),()=>{$('catd').close();yMsg('เท'+f[0]+'ให้แล้ว อยู่ได้อีก '+dur(left+f[1]*HR))}),'yrow');b.disabled=full;ul.append(b)});
+  ySheet('ให้อาหาร',[el('p','p',(left?'ในชามเหลือ '+dur(left):'ชามว่าง')+' ใส่ได้สูงสุด '+BOWL/HR+' ชม. ราคาคิดตามจำนวนแมว '+n+' ตัว'),cGold(),m,ul])};
+const rateL=(w,t)=>{const ul=el('ul','yrt');w.forEach((p,x)=>{if(p>0){const li=el('li');li.append(chip(x),el('b','',pct(p)));ul.append(li)}});const d=el('details');d.append(el('summary','',t),ul);return d};
+const yEgg=()=>{const full=CG.c.length>=CG.g.sl,m=yNote(full?'สวนเต็มแล้ว อัปช่องเพิ่มหรือหาบ้านใหม่ให้แมวก่อน':''),p=pic(eggSvg(1),'yegg'),b=big(E.eg?'ฟักไข่ 1 ฟอง':'ยังไม่มีไข่',()=>{const c=hatch();c.id=C.cat.newId();yDo(b,m,()=>yPay(0,()=>C.cat.add(c),1),()=>newCat([c],'ฟักออกมาเป็น'))});b.disabled=!E.eg||full;
+  ySheet('ไข่แมว',[p,el('p','yctr','มี '+E.eg+' ฟอง'),m,b,el('p','p','ตอบถูกทุกคำในตอบเร็วและเติมคำ มีโอกาสได้ไข่ 0.5% ต่อคำ'),rateL(ER,'โอกาสของแต่ละระดับ')])};
+const newCat=(cs,t)=>{const inp=cs.map(c=>{const d=el('div','ynew'),i=el('input'),e=BREED[c.b];i.maxLength=16;i.placeholder='ตั้งชื่อแมว';i.setAttribute('aria-label','ตั้งชื่อแมว');d.append(pic(catSvg(c),'ybig'),chip(tr(c)),el('h2','',e.n+(c.x==='f'?' ♀':' ♂')),el('p','',cColN(c.b,c.c)+' '+pct(pOf(e.c,c.c))+' · ตา'+eyN(c)+' '+pct(pOf(e.y,c.y))),el('p','p',e.i),i);return [d,i,c]});
+  ySheet(t,[...inp.map(x=>x[0]),big('รับเข้าสวน',()=>{for(const [,i,c] of inp){const n=i.value.trim().slice(0,16);if(n)C.cat.upd(c.id,{n}).catch(()=>{})}$('catd').close()})])};
+const yNeed=()=>CG.g.sl-CG.c.length;
+const birth=c=>{const m=yNote(),free=yNeed();if(free<1)return ySheet('แมวพร้อมคลอด',[pic(catSvg(c,{p:1}),'ybig'),el('p','p','สวนเต็มแล้ว ลูกแมวยังไม่มีที่อยู่ อัปช่องเพิ่มหรือหาบ้านใหม่ให้แมวก่อน แล้วค่อยกลับมาคลอด'),big('อัปช่องเลี้ยง',yUp)]);
+  const f=okC(c.pf)?c.pf:c,ks=Array.from({length:free>1&&rnd(100)<15?2:1},()=>({...kitten(c,f),id:C.cat.newId()})),b=big('ดูลูกแมว',()=>{yDo(b,m,()=>yPay(0,()=>C.cat.birth(c.id,ks)),()=>newCat(ks,ks.length>1?'ได้ลูกแฝด!':'ลูกแมวเกิดแล้ว'))});ySheet(cnm(c)+' คลอดแล้ว',[pic(catSvg(c,{p:1}),'ybig'),m,b])};
+const fit=c=>!c.pu&&!kid(c)&&c.cd<=snow()&&!c.of;
+const yBreed=()=>{const d=CG.c.filter(due);if(d.length)return birth(d[0]);let F=null,M=null;const m=yNote(),draw=()=>{const col=(x,s)=>{const w=el('div','ycol');w.append(el('h3','',x==='f'?'แม่ ♀':'พ่อ ♂'));const l=CG.c.filter(c=>c.x===x);if(!l.length)w.append(el('p','p','ยังไม่มี'));w.append(...l.map(c=>{const on=s===c,b=ybtn([pic(catSvg(c,{p:c.pu>0})),el('b','',cnm(c)),chip(tr(c)),el('small','',fit(c)?'พร้อม':catSt(c))],()=>{if(x==='f')F=on?null:c;else M=on?null:c;draw()},'ycd');b.setAttribute('aria-pressed',on);b.disabled=!fit(c);return b}));return w},two=el('div','ytwo');two.append(col('f',F),col('m',M));
+    const go=big(F&&M?'ผสมพันธุ์':'เลือกแม่และพ่ออย่างละตัว',()=>yDo(go,m,()=>{if(bowl(CG.g)<=0)return Promise.resolve('แมวหิวอยู่ ให้อาหารก่อนถึงจะผสมได้');const ok=rnd(100)<BOK[Math.abs(tr(F)-tr(M))],t=Math.round(snow());got=ok;return yPay(0,()=>C.cat.upd2(F.id,ok?{cd:t+BCD,pu:t+PREG,pf:{b:M.b,c:M.c,y:M.y}}:{cd:t+BCD},M.id,{cd:t+BCD}))},()=>{$('catd').close();yMsg(got?cnm(F)+' ท้องแล้ว คลอดในอีก 2 ชม.':'รอบนี้ยังไม่ติด พัก 8 ชม. แล้วลองใหม่')}));let got=0;go.disabled=!(F&&M);
+    ySheet('ผสมพันธุ์',[el('p','p','ท้อง 2 ชม. แล้วพักทั้งคู่ 8 ชม. ระดับใกล้กันติดง่ายกว่า ระดับสูงมีโอกาสได้ลูกดีกว่า'),two,m,...(F&&M?[el('p','yctr','โอกาสติด '+BOK[Math.abs(tr(F)-tr(M))]+'%'),Object.assign(rateL(kitT(tr(F),tr(M)),'ถ้าติด ลูกจะเป็นระดับ'),{open:true})]:[]),go])};draw()};
+const yUp=()=>{const g=CG.g,m=yNote(),a=[],up=(h,t,c,d,svg)=>{const x=el('div','yup'),b=c?big([],()=>yDo(b,m,()=>yPay(c,()=>C.cat.garden(d)),yUp)):null;if(b)b.append('อัป ',coin(c));x.append(...(svg?[pic(svg,'ysm')]:[]),el('b','',h),el('p','p',t),...(b?[b]:[]));a.push(x)},s=g.sl+1,l=g.lv+1;
+  up(s>8?'ช่องเลี้ยงเต็ม 8 ช่องแล้ว':'ช่องเลี้ยง '+g.sl+' → '+s,s>8?'เลี้ยงได้สูงสุดแล้ว':'เลี้ยงแมวได้เพิ่มอีก 1 ตัว สูงสุด 8 ตัว',s>8?0:SLOTC[s],{sl:s});up(l>6?'สวนสวยเต็มขั้นแล้ว':'สวนขั้น '+l+' '+GNAME[l-1],l>6?GNAME[5]:'ตอนนี้ขั้น '+g.lv+' '+GNAME[g.lv-1]+' เพื่อนที่มาเที่ยวจะเห็นสวนแบบนี้',l>6?0:LVC[l],{lv:l},yardSvg(Math.min(6,l),0));ySheet('อัปเกรดสวน',[cGold(),m,...a])};
+const yBook=()=>{const o=[el('p','p','ตัวเลขคือโอกาสของสีและสีตาในพันธุ์นั้น ยิ่งน้อยยิ่งหายาก ระดับ Exclusive ได้จากการผสมพันธุ์เท่านั้น')];for(let t=0;t<6;t++){const h=el('h3');h.append(chip(t));o.push(h,...ofTier(t).map(b=>{const B=BREED[b],d=el('details','ybk'),s=el('summary'),x=el('span','ytx');x.append(el('b','',B.n),el('small','',B.i));s.append(pic(catSvg({b,c:0,y:0,x:'f'})),x);d.append(s);d.ontoggle=()=>{if(!d.open||d.children.length>1)return;const g=el('div','ygr');g.append(...B.c.map((c,i)=>{const q=el('div'),p=pOf(B.c,i);q.append(pic(catSvg({b,c:i,y:0,x:'m'})),el('b','',cColN(b,i)),el('small','',pct(p)+' '+rareT(p)));return q}));d.append(g,el('p','p','สีตา '+B.y.map((y,i)=>CEYE[y[0]][0]+' '+pct(pOf(B.y,i))).join(' · ')))};return d}))}ySheet('สมุดแมว',o)};
+// ข้อมูลแมวหนึ่งตัว
+const catInfo=c0=>{const me=!VS,c=(me?CG.c:VS.c).find(x=>x.id===c0.id);if(!c)return;const B=BREED[c.b],m=yNote(),o=[pic(catSvg(c,{p:c.pu>0,h:bowl(YV().g)<=0}),'ybig'),(()=>{const d=el('div','yctr');d.append(chip(tr(c)),el('p','',B.n+' · '+(c.x==='f'?'ตัวเมีย ♀':'ตัวผู้ ♂')),el('p','p','สี'+cColN(c.b,c.c)+' '+pct(pOf(B.c,c.c))+' · ตา'+eyN(c)+' '+pct(pOf(B.y,c.y))),el('p','p',B.i));return d})(),m];
+  if(!me){const q=STQ[tr(c)],lk=num(ySeen['x'+VS.u],9e15)-Date.now(),hr=(VS.g.st||0)+HR-snow(),no=bowl(VS.g)>0?'แมวอิ่มอยู่ ขโมยไม่ได้':goners(VS.g,VS.c).some(x=>x.id===c.id)?'แมวตัวนี้จากไปแล้ว':lk>0?'คุณเพิ่งพลาดสวนนี้ไป รออีก '+dur(lk):hr>0?'สวนนี้เพิ่งโดนขโมย รออีก '+dur(hr):!CG.g?'ต้องเปิดสวนของคุณก่อน':yNeed()<1?'สวนของคุณเต็มแล้ว':'';const b=big('แอบพากลับบ้าน',()=>sqGo(c));b.disabled=!!no;o.push(el('p','p',no||'ตอบศัพท์สุ่ม '+q[0]+' คำจากทั้งหมด '+nf(W.length)+' คำ คำละ '+q[2]+' วินาที '+(q[1]?'พลาดได้ '+q[1]+' คำ':'ห้ามพลาดเลย')+' ถ้าไม่ผ่านต้องรอ 30 นาที'),b);return ySheet(cnm(c),o)}
+  const i=el('input');i.value=c.n;i.maxLength=16;i.placeholder='ตั้งชื่อแมว';i.setAttribute('aria-label','ชื่อแมว');i.onchange=()=>{C.cat.upd(c.id,{n:i.value.trim().slice(0,16)}).then(()=>{m.textContent='เปลี่ยนชื่อแล้ว'}).catch(e=>{m.textContent=yErr(e)})};o.push(i,el('p','yctr',catSt(c,CG.g)));
+  if(due(c))o.push(big('คลอดเลย',()=>birth(c)));else if(c.pu>0){const b=big([],()=>yDo(b,m,()=>yPay(RUSH[0],()=>C.cat.upd(c.id,{pu:1})),()=>birth({...c,pu:1})));b.append('น้ำยาเร่งคลอด ',coin(RUSH[0]));o.push(b)}
+  if(!c.pu&&!kid(c)&&c.cd>snow()){const b=big([],()=>yDo(b,m,()=>yPay(RUSH[1],()=>C.cat.upd(c.id,{cd:0})),()=>{$('catd').close();yMsg(cnm(c)+' พร้อมผสมพันธุ์แล้ว')}));b.append('น้ำยาลบเวลาพัก ',coin(RUSH[1]));o.push(b)}
+  if(c.of){const b=big('ยกเลิกข้อเสนอที่ส่งให้ '+frN(c.of),()=>yDo(b,m,()=>yPay(0,()=>C.cat.cancel(c.of,c.id)),()=>$('catd').close()),' two');o.push(b);C.cat.pending(c.of,c.id).then(y=>{if(!y)C.cat.upd(c.id,{of:''}).catch(()=>{})}).catch(()=>{})}
+  else o.push(big('ให้เพื่อนหรือแลกกับเพื่อน',()=>giveTo(c),' two'));
+  let y=0;const h=big('หาบ้านใหม่ให้ ได้ '+nf(HOMEC[tr(c)])+' เหรียญ',()=>{if(!y++){h.textContent='แน่ใจนะ แมวจะไม่กลับมาอีก แตะอีกครั้ง';setTimeout(()=>{y=0;h.textContent='หาบ้านใหม่ให้ ได้ '+nf(HOMEC[tr(c)])+' เหรียญ'},4000);return}yDel.add(c.id);yDo(h,m,()=>yPay(0,()=>C.cat.del([c.id])),()=>{E.c+=HOMEC[tr(c)];touch();$('catd').close();yMsg(cnm(c)+' ไปอยู่บ้านใหม่แล้ว')})},' two');o.push(h);ySheet(cnm(c),o)};
+// ให้และแลก
+const snap1=c=>({b:c.b,c:c.c,y:c.y,x:c.x,n:c.n||''});
+const giveTo=c=>{const ids=Object.keys(LV);ySheet('ส่ง '+cnm(c)+' ให้ใคร',[el('p','p',ids.length?'เพื่อนต้องกดรับก่อน แมวถึงจะย้ายไป ระหว่างนี้ยังอยู่กับคุณ':'ยังไม่มีเพื่อน แอดโค้ดเพื่อนในแท็บเพื่อนก่อน'),palL(ids,u=>giveHow(c,u))],()=>catInfo(c))};
+const palL=(ids,f,sub)=>{const ul=el('div','ylist');ul.append(...ids.sort((a,b)=>frN(a).localeCompare(frN(b))).map(u=>{const q=fr(u),x=el('span','ytx');x.append(el('b','',frN(u)),el('small','',sub?sub(u):''));return ybtn([pic(PETS[q.a]?petSvg(q.a,q.e,'-14 -50 228 276'):eggSvg(0)),x],()=>f(u),'yrow')}));return ul};
+const giveHow=async(c,u)=>{const m=yNote('กำลังดูแมวของ '+frN(u)+'…'),box=el('div'),send=w=>{const d={c:c.id,g:snap1(c),w:w?w.id:'',wg:w?snap1(w):{}};return yPay(0,()=>C.cat.offer(u,d))},fin=()=>{$('catd').close();yMsg('ส่งข้อเสนอให้ '+frN(u)+' แล้ว รอเขากดรับ')},b=big('ให้ฟรี',()=>yDo(b,m,()=>send(null),fin));ySheet('ให้หรือแลกกับ '+frN(u),[pic(catSvg(c),'ybig'),m,b,el('h3','','หรือขอแลกกับแมวของเขา'),box],()=>giveTo(c));
+  try{const l=(await C.cat.of(u)).filter(okC);m.textContent='';box.className='ylist';if(!l.length)box.append(el('p','p','เขายังไม่มีแมวให้แลก'));box.append(...l.map(w=>{const r=catRow(w,null,()=>yDo(r,m,()=>send(w),fin),'แตะเพื่อขอแลก');return r}))}catch(e){m.textContent=yErr(e)}};
+const offerV=o=>{const d=el('div','yof'),p=el('div','yp2'),m=yNote(),b=big('รับ',()=>{if(!o.w&&yNeed()<1){m.textContent='สวนเต็มแล้ว อัปช่องเพิ่มก่อนถึงจะรับได้';return}if(o.w)yDel.add(o.w);b2.disabled=true;yDo(b,m,()=>yPay(0,()=>C.cat.take(o.f)),()=>yMsg(o.w?'แลกกันเรียบร้อย ดูแลน้องด้วยนะ':'รับ '+cnm(o.g)+' เข้าสวนแล้ว')).then(()=>{b2.disabled=false})}),b2=big('ไม่รับ',()=>yDo(b2,m,()=>yPay(0,()=>C.cat.refuse(o.f))),' two');p.append(pic(catSvg(o.g)),...(o.w?[el('b','','⇄'),pic(catSvg(o.wg))]:[]));const z=el('div','yb2');z.append(b,b2);
+  d.append(el('b','',o.w?frN(o.f)+' ขอแลก '+cnm(o.g)+' กับ '+cnm(o.wg)+' ของคุณ':frN(o.f)+' อยากให้ '+cnm(o.g)+' กับคุณ'),p,el('p','p',R[tr(o.g)]+' '+bn(o.g)+(o.w?' ⇄ '+R[tr(o.wg)]+' '+bn(o.wg):'')),m,z);return d};
+// เที่ยวสวนเพื่อน
+const yPals=async()=>{const ids=Object.keys(LV);if(!ids.length)return ySheet('สวนเพื่อน',[el('p','p','ยังไม่มีเพื่อน แอดโค้ดเพื่อนในแท็บเพื่อนก่อน'),big('ไปแท็บเพื่อน',()=>{$('catd').close();setMode('f')})]);const m=yNote('กำลังดูสวนเพื่อน…');ySheet('สวนเพื่อน',[m]);let g;try{g=await C.cat.peek(ids)}catch(e){m.textContent=yErr(e);return}if(!$('cbox').contains(m))return;const on=ids.filter(u=>g[u]);
+  ySheet('สวนเพื่อน',[el('p','p',on.length?'สวนที่อาหารหมด คุณเข้าไปตอบศัพท์เพื่อขโมยแมวได้':'ยังไม่มีเพื่อนคนไหนเปิดสวนแมว'),palL(on.sort((a,b)=>g[a].fu-g[b].fu),u=>{$('catd').close();yVisit(u)},u=>'แมว '+num(g[u].cn,20)+' ตัว · ขั้น '+g[u].lv+(g[u].cn&&g[u].fu<snow()?' · อาหารหมด แมวหิว':''))])};
+function yLeave(q){if(unV){unV();unV=null}if(VS){VS=null;for(const a of YA.values())a.e.remove();YA.clear();if(!q)drawY()}}
+const yVisit=u=>{yLeave(1);for(const a of YA.values())a.e.remove();YA.clear();yMsgT='';const v=VS={u,g:null,c:[],er:''};setMode('p');setPk('y');scrollTo(0,0);unV=C.cat.watch(u,(k,x)=>{if(VS!==v)return;if(k==='g'){v.g=x;if(!x)v.er='เพื่อนคนนี้ยังไม่ได้เปิดสวนแมว'}if(k==='c')v.c=x.filter(okC);drawY()},e=>{if(VS===v){v.er=yErr(e);drawY()}})};
+// ขโมย: ตอบศัพท์สุ่มจากทุกหมวด
+const sqGo=c=>{const q=STQ[tr(c)];SQ={c,u:VS.u,q:mix(W.map((w,i)=>i)).slice(0,q[0]),at:0,miss:0,max:q[1],s:q[2],iv:0};sqAsk()};
+const sqAsk=()=>{const s=SQ,i=s.q[s.at],ck0=el('div','du-clock'),bar=el('i'),ops=el('div','sqo'),t0=Date.now();ck0.append(bar);s.done=0;ops.append(...choices(i).map(j=>{const b=el('button','',W[j][2]);b.dataset.j=j;b.onclick=()=>sqAns(j);return b}));
+  $('cbox').replaceChildren(bhdC('แอบพา '+cnm(s.c)+' กลับบ้าน',()=>sqEnd(0)),el('p','p','คำที่ '+(s.at+1)+' / '+s.q.length+' · พลาดไปแล้ว '+s.miss+' จากที่ให้ '+s.max),ck0,el('p','en sqw',W[i][0]),ops);clearInterval(s.iv);s.iv=setInterval(()=>{if(SQ!==s||s.done)return clearInterval(s.iv);const k=Math.max(0,1-(Date.now()-t0)/(s.s*1000));bar.style.transform='scaleX('+k+')';ck0.classList.toggle('hot',k<.3);if(!k)sqAns(-1)},100)};
+const sqAns=j=>{const s=SQ;if(!s||s.done)return;s.done=1;clearInterval(s.iv);const i=s.q[s.at],ok=j===i;if(!ok){s.miss++;mark(i,1)}for(const b of $('cbox').querySelectorAll('.sqo button')){b.disabled=true;const x=+b.dataset.j;if(x===i)b.classList.add('ok');else if(x===j)b.classList.add('no')}setTimeout(()=>{if(SQ!==s)return;if(s.miss>s.max)return sqEnd(0);s.at++;s.at>=s.q.length?sqEnd(1):sqAsk()},ok?450:1700)};
+const sqEnd=async win=>{const s=SQ;if(!s)return;SQ=null;clearInterval(s.iv);const m=yNote(),P=pic(catSvg(s.c,{h:!win}),'ybig');if(!win){ySeen['x'+s.u]=Date.now()+18e5;yKeep();return ySheet('โดนจับได้',[P,el('p','yctr',cnm(s.c)+' ร้องลั่นสวน คุณต้องรีบหนี กลับมาลองใหม่ได้ในอีก 30 นาที'),big('กลับไปที่สวน',()=>$('catd').close())])}
+  ySheet('กำลังพากลับบ้าน',[P,m]);m.textContent='ย่องเบาๆ…';const e=yNeed()<1?'สวนของคุณเต็มแล้ว':await yPay(0,()=>C.cat.steal(s.u,s.c));if(e)return ySheet('พากลับมาไม่ได้',[P,el('p','yctr',e===YRULE?'มีคนให้อาหารทัน มีคนขโมยตัดหน้า หรือสวนนี้เพิ่งโดนขโมยไปไม่ถึงชั่วโมง':e),big('ปิด',()=>$('catd').close())]);yLeave(1);drawY();newCat([s.c],'ขโมยสำเร็จ!')};
+$('catd').addEventListener('cancel',e=>{if(SQ){e.preventDefault();sqEnd(0)}});$('catd').addEventListener('click',e=>{if(e.target===$('catd')&&!SQ)$('catd').close()});
+$('pky').onclick=()=>setPk('y');$('pks').onclick=()=>setPk('s');$('yback').onclick=()=>yLeave();
+setInterval(()=>{if(!U||document.hidden)return;yCheck();if($('catd').open)return yardDot();drawY()},20000);
 
 // ===== สำนวนคุยจริง =====
 // phrases.json: d = หมวด [{id, ชื่อ, คำอธิบาย, c: [สำนวน, คำแปล, ตัวอย่าง, คำแปลตัวอย่าง, หมายเหตุ, ระดับความหยาบ 0-2]}]
@@ -1145,6 +1308,7 @@ const cRes=()=>{const c=CP,p=CD.p[c.i],n=p.b.length,R=$('cres'),w=el('div','won'
   const th=el('div','cth',p.r),hd=s=>{const h=el('h2','',s);h.style.cssText='font-size:19px;margin-top:22px';return h};
   R.replaceChildren(w,big('พารากราฟต่อไป',cNext),...(c.miss.length?[big('ทวน '+c.miss.length+' คำเชื่อมที่ผิดด้วยการ์ด',()=>{const m=c.miss;CP=null;setMode('c',1);setCk('j');pDeal('ตัวที่ผิดในพารากราฟ',m,m)},' two')]:[]),big('ทำพารากราฟนี้อีกรอบ',()=>cOpen(c.i),' two'),hd('เฉลยทีละช่อง'),ul,hd('คำแปลทั้งพารากราฟ'),th)};
 const cKey=e=>{if(e.key==='Escape'&&!$('cpop').hidden){cClose();cFill()}else if(/^[1-4]$/.test(e.key)&&!$('cpop').hidden){const b=$('cpop').querySelectorAll('.cop button')[e.key-1];b&&b.click()}};
+setPk(pk);
 for(const t of ['pointerdown','keydown','scroll','touchmove'])addEventListener(t,()=>{cLast=Date.now()},{passive:true,capture:true});
 setInterval(()=>{const n=Date.now(),d=Math.min(n-cPrev,1500);cPrev=n;if(!CP||!CP.open||CP.done||!CD||mode!=='z'||zk!=='c'||document.hidden||n-cLast>CIDLE)return;CP.ms=Math.min(CMAX[CD.p[CP.i].l]*1000,CP.ms+d);cCoin();if(n%5000<1000)cKeep()},1000);
 $('zkz').onclick=()=>setZk('z');$('zkc').onclick=()=>setZk('c');setZk(zk);
