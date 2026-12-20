@@ -34,7 +34,7 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 .two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lnk{text-decoration:underline;text-underline-offset:3px;padding:0}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-radius:12px;background:var(--hl);padding:3px}
 .seg button{border-radius:9px;font-weight:600;padding:0 1px;font-size:14px}
-[data-mode=p] .abc,[data-mode=p] .opt,[data-mode=p] .list,[data-mode=f] .abc,[data-mode=f] .opt,[data-mode=f] .list,[data-mode=g] .abc,[data-mode=n] .abc,[data-mode=g] .opt,[data-mode=n] .opt,[data-mode=g] .list,[data-mode=n] .list{display:none}.seg button[aria-pressed=true]{background:var(--card)}
+[data-mode=p] .abc,[data-mode=p] .opt,[data-mode=p] .list,[data-mode=f] .abc,[data-mode=f] .opt,[data-mode=f] .list,[data-mode=g] .abc,[data-mode=n] .abc,[data-mode=g] .opt,[data-mode=n] .opt,[data-mode=g] .list,[data-mode=n] .list,[data-mode=w] .abc,[data-mode=w] .opt,[data-mode=w] .list{display:none}.seg button[aria-pressed=true]{background:var(--card)}
 #modes .seg{display:flex}#modes .seg button{flex:1 1 auto;padding:0 2px}
 .play #modes,.play .abc,.play .opt,.play .list,.play header{display:none}
 .abc{display:flex;gap:4px;overflow-x:auto;padding:12px 16px 8px;max-width:760px;margin:auto;scrollbar-width:none}
@@ -48,7 +48,7 @@ h1{font-size:clamp(22px,5.5vw,32px);font-weight:700}
 .opt button[aria-pressed=true]{background:var(--card);border-color:var(--card);font-weight:500}
 </style>
 <header class="in"><h1 class="en">Admission Words</h1><p id="tot"><span class="coin" id="hc"><i></i><b id="cn">0</b> เหรียญ</span><br>จำได้ <span id="kn">0</span> / 1,855 คำ</p><button id="bag" aria-label="กระเป๋า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM8 9V7a4 4 0 0 1 8 0v2M4 14h16M10 13v3h4v-3"/></svg><i id="bagn" hidden></i></button><button id="theme" aria-label="เปลี่ยนเป็นโหมดมืด"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button></header>
-<div class="in" id="modes"><div class="seg" role="group" aria-label="โหมด"><button id="mc" aria-pressed="true">การ์ด</button><button id="mq" aria-pressed="false">ตอบเร็ว</button><button id="mz" aria-pressed="false">เติมคำ</button><button id="mn" aria-pressed="false">นิยาย</button><button id="mp" aria-pressed="false">สัตว์</button><button id="mg" aria-pressed="false">ตู้สุ่ม</button><button id="mf" aria-pressed="false">เพื่อน</button></div></div>
+<div class="in" id="modes"><div class="seg" role="group" aria-label="โหมด"><button id="mc" aria-pressed="true">การ์ด</button><button id="mq" aria-pressed="false">ตอบเร็ว</button><button id="mz" aria-pressed="false">เติมคำ</button><button id="mn" aria-pressed="false">นิยาย</button><button id="mw" aria-pressed="false">เขียน</button><button id="mp" aria-pressed="false">สัตว์</button><button id="mg" aria-pressed="false">ตู้สุ่ม</button><button id="mf" aria-pressed="false">เพื่อน</button></div></div>
 <div class="in" id="fxs" hidden></div>
 <div class="in" id="warn" hidden><button>ยังไม่ได้ล็อกอิน เหรียญอยู่แค่ในเครื่องนี้ แตะเพื่อล็อกอิน</button></div>
 <div class="in" id="vwrap"><button id="vbar" hidden><span class="vic"></span><span class="vmn"><span class="vln"><b id="vnm"></b><span id="vxp"></span></span><span class="du-bar"><i id="vfl"></i></span></span></button></div>
@@ -336,6 +336,7 @@ html.mir main,html.mir dialog>:not(.ovl){transform:scaleX(-1)}
 <div id="pedit"><label for="nm">ชื่อที่เพื่อนจะเห็น</label><input id="nm" maxlength="20" placeholder="ตั้งชื่อเล่น" autocomplete="off"><label for="bio">แนะนำตัว</label><input id="bio" maxlength="60" placeholder="เช่น ตั้งใจติดหมอปีนี้" autocomplete="off"></div>
 <div id="pmore"></div></div></dialog>
 <main class="in" id="novel" hidden></main>
+<div class="in" id="wkw"><div class="seg" role="group" aria-label="แบบฝึกเขียน"><button id="wkw1">แต่งประโยค</button><button id="wkw2">สะกดคำ</button></div></div><main class="in" id="write" hidden></main>
 <div id="npop" role="dialog" aria-label="คำแปล" hidden></div>
 <main class="in" id="pals" hidden>
 <div class="pane" id="me"><div class="th" id="mpic"></div><div><h2 id="mnm"></h2><p id="mbio"></p><button id="mopen">แก้โปรไฟล์และตู้โชว์</button></div></div>
@@ -366,7 +367,27 @@ html.mir main,html.mir dialog>:not(.ovl){transform:scaleX(-1)}
 .cop{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cop button{min-height:54px;border-radius:12px;background:var(--bg);font-size:18px;line-height:1.25;padding:6px 10px}.cop button[aria-pressed=true]{background:var(--fill);color:var(--bg)}
 .cex{list-style:none;margin:8px 0 0;padding:0;background:var(--card);border-radius:14px}.cex li{border-top:1px solid var(--line);padding:11px 16px}.cex li:first-child{border:0}.cex p{line-height:1.5}.cex .en{font-size:18.5px;font-weight:600}.cex .th2{font-size:15.5px}.cex .w{font-size:14.5px;color:var(--red);margin-top:3px}.cex .jt{font-size:13px;padding:1px 8px;margin:0 3px}.cth{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:10px;font-size:16.5px;line-height:1.75}
 .cls{list-style:none;margin:12px 0 0;padding:0;background:var(--card);border-radius:14px}.cls li{border-top:1px solid var(--line)}.cls li:first-child{border:0}.cls button{width:100%;min-height:62px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:8px 16px}.cls b{display:block;font-size:18px;line-height:1.3;font-weight:500}.cls small{font-size:14px;color:var(--soft);display:block;line-height:1.4}.cls .st{font-size:13px;font-weight:600;color:var(--soft);text-align:right}.cls .st.k{color:var(--ink)}
-#novel{padding-top:18px;padding-bottom:40px}.nhd{font-size:24px;font-weight:600}
+#novel{padding-top:18px;padding-bottom:40px}
+#wkw{display:none}[data-mode=w] #wkw{display:block;padding-top:10px}#write{padding-top:16px;padding-bottom:48px}#write h3{font-size:16px;font-weight:600;margin:18px 0 8px}
+.wcd{background:var(--card);border-radius:16px;padding:14px 16px;margin-top:14px}.wtop{display:flex;align-items:center;gap:10px}.wen{font:400 30px/1.2 "Libre Caslon Text",Georgia,serif;flex:1;min-width:0;overflow-wrap:anywhere}
+.wsay{flex:none;width:48px;height:48px;border-radius:12px;background:var(--bg);display:grid;place-items:center;color:var(--ink)}.wpos{color:var(--soft);font-size:14px}.wth{font-size:17px;margin-top:4px;line-height:1.45}.wth.big1{font-size:21px;font-weight:600;flex:1;min-width:0;margin:2px 0}
+.wrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.wrow button{flex:1 1 auto;min-height:44px;border-radius:11px;background:var(--bg);font-weight:600;font-size:15px;padding:0 12px}#write>.wrow button{background:var(--card)}
+#wta,#spi{display:block;width:100%;margin-top:14px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:18px;line-height:1.5}#wta{min-height:132px;resize:vertical}#wta:focus,#spi:focus{outline:2.5px solid var(--ink);outline-offset:1px}
+.wcnt{font-size:13px;color:var(--soft);text-align:right;margin-top:5px}#wmsg{color:var(--red);font-weight:500;margin-top:8px}#wmsg:empty{display:none}#write .big:disabled{opacity:.5}
+#wres{margin-top:6px;transition:opacity .2s}#wres.old{opacity:.45}.wv{font-size:20px;font-weight:600;margin-top:18px;line-height:1.35}.wv.bad{color:var(--red)}.wv.ok{color:light-dark(#17703a,#86e3a8)}
+.wsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.wsum div{background:var(--card);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--soft);line-height:1.35}.wsum b{display:block;font-size:16px;color:var(--ink)}.wsum .no b{color:var(--red)}
+.ks{--k:light-dark(#c01528,#ff8f96)}.kg,.kw{--k:light-dark(#a35400,#ffb35c)}.kp{--k:light-dark(#1f5fc0,#8fc2ff)}.kn{--k:light-dark(#7a3fc0,#cfa8ff)}
+.wtx{background:var(--card);border-radius:14px;padding:12px 14px;font-size:18px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}.wtx mark{color:inherit;background:color-mix(in srgb,var(--k) 16%,transparent);border-bottom:3px solid var(--k);border-radius:3px 3px 0 0;padding:0 1px}.wtx sup{font-size:11px;font-weight:700;color:var(--k);margin-left:1px}
+.wis{list-style:none;margin:0;padding:0}.wis li{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:8px;line-height:1.45;border-left:5px solid var(--k)}.wk{display:inline-block;font-size:13px;font-weight:600;color:var(--k);margin-right:8px}.wbad{font-weight:600;overflow-wrap:anywhere}
+.wmsg{font-size:14.5px;color:var(--soft);margin-top:3px}.wmsg.wt2{font-size:15.5px;color:var(--ink)}.wfx{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}.wfl{font-size:13px;color:var(--soft);margin-right:2px}.wfx button{min-height:40px;padding:0 13px;border-radius:10px;background:var(--bg);font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.wnote{margin-top:14px;color:var(--soft)}.wpay{margin-top:14px;font-size:18px;font-weight:600}.wex{background:var(--card);border-radius:14px;margin-top:14px;padding:4px 14px}.wex summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.wex .p{font-size:14.5px;margin:4px 0 10px}.wexs{font:400 18px/1.5 "Libre Caslon Text",Georgia,serif;margin:4px 0 8px}
+.wft{font-size:13px;color:var(--soft);margin-top:22px;line-height:1.5}.wft a{color:inherit;font-weight:600}
+.wsg{display:flex;margin-top:2px}.wsg button{flex:1}.wtg{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:10px;font-size:16px}.wtg input{width:22px;height:22px;accent-color:var(--fill)}
+.sptop{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--soft)}.sptop span:nth-child(2){flex:1}.sptop .spx{min-height:44px;padding:0 14px;border-radius:10px;background:var(--card);font-weight:600;color:var(--ink)}
+.spat{font:600 24px/1.4 ui-monospace,Menlo,monospace;margin-top:12px;overflow-wrap:anywhere;color:var(--ink)}#spi{font-size:22px;letter-spacing:.04em}.spf .big{margin-top:10px}
+.spfb p{margin-top:12px;font-weight:600;font-size:17px}.spok{color:light-dark(#17703a,#86e3a8)}.spbad{color:var(--red)}.spnote{color:var(--soft);font-weight:400!important;font-size:15px!important}
+.sdr{display:flex;align-items:baseline;gap:10px;margin-top:6px}.sdr small{flex:none;width:66px;color:var(--soft);font-size:13px}.sdf{font:600 22px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.sdf .x{color:var(--red);text-decoration:line-through}.sdf .m{color:light-dark(#17703a,#86e3a8);text-decoration:underline;text-underline-offset:4px}
+.spm{list-style:none;margin:0;padding:0}.spm li{border-top:1px solid var(--line);padding:9px 0;line-height:1.4}.spm .en{font-size:18px;font-weight:600;margin-right:8px}.spm small{color:var(--soft);font-size:14px}.nhd{font-size:24px;font-weight:600}
 .nls{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}.nls button{width:100%;display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;text-align:left;background:var(--card);border-radius:14px;padding:0;overflow:hidden;align-items:stretch}.ncv{min-height:132px}.ncv svg{width:100%;height:100%;display:block}
 .nls button>div:last-child{padding:12px 14px 12px 0}.nls b{display:block;font-size:20px;line-height:1.25;font-weight:600;margin:2px 0 4px}.nls p{font-size:15px;line-height:1.5}.nls small{display:block;font-size:13px;color:var(--soft);margin-top:4px}.ntg{font-size:13px;font-weight:600;color:var(--red)}
 .nbar{display:flex;justify-content:space-between;align-items:center}.nbar button{min-height:44px;font-weight:600}.nbar div{display:flex;gap:6px}.nbar div button{min-width:48px;border-radius:10px;background:var(--card);font-size:17px}
@@ -399,7 +420,7 @@ html.mir main,html.mir dialog>:not(.ovl){transform:scaleX(-1)}
 .du-big{font-size:clamp(64px,22vw,110px);font-weight:600;line-height:1.1;text-align:center;margin:22px 0}
 #dbox:not(.run) .du-vs{margin:14px 0 10px}.du-c{text-align:center}.du-sum{background:var(--card);border-radius:14px;padding:16px;margin-top:14px}
 .du-sum .ln{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:17px}.du-sum .ln b{font-weight:600;font-variant-numeric:tabular-nums}
-#vwrap{padding-top:10px}[data-mode=p] #vwrap,[data-mode=g] #vwrap,[data-mode=f] #vwrap,[data-mode=n] #vwrap,.play #vwrap{display:none}
+#vwrap{padding-top:10px}[data-mode=p] #vwrap,[data-mode=g] #vwrap,[data-mode=f] #vwrap,[data-mode=n] #vwrap,[data-mode=w] #vwrap,.play #vwrap{display:none}
 #vbar{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:var(--card);border-radius:12px;padding:6px 12px 6px 8px;min-height:54px}#vbar[hidden]{display:none}.vic svg{width:40px;height:40px;display:block}
 .vln{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:14px}.vln b{font-weight:600;font-size:16px}#vbar .du-bar{display:block;margin:3px 0 0;height:8px}#vbar.vok #vxp{font-weight:600;color:var(--red)}#vbar.vok #vfl{background:var(--red)}
 .vhd{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}.vhd svg{width:84px;height:84px;display:block}.vhd b{display:block;font-size:24px;font-weight:600;line-height:1.3}.vhd span{font-size:15px;color:var(--soft)}#xbox .du-sum p{margin-top:10px}#xbox .du-sum .p{font-size:15px}#xbox h3{font-size:18px;font-weight:600;margin:22px 0 4px}#xbox>.p{margin-top:12px}
@@ -440,7 +461,7 @@ const K='admwords1',POS={N:'คำนาม','V':'คำกริยา',Adj:'�
 const pos=p=>p.split(',').map(x=>POS[x.replace('.','')]||x).join(', ')+' ('+p.replace(',',', ')+')';
 let ck='v',mode='c',qz={n:10,s:8,z:25},best={},bdirty=0,G=null;
 let W=[],st=[],dirty={},L='A',dir=0,shuf=0,hide=1,Q=[],at=0,hist=[],round={y:0,miss:[]},lim=100,save=null;
-try{const o=JSON.parse(localStorage.getItem(K)||'{}');if(typeof o.s==='string')st=[...o.s].map(Number);dirty=o.d||{};L=o.L||'A';dir=o.dir?1:0;shuf=o.shuf?1:0;hide=o.hide===0?0:1;ck=o.ck==='p'||o.ck==='j'?o.ck:'v';mode='qznpfg'.includes(o.mode||'-')?o.mode:'c';if(o.qz)qz={n:+o.qz.n||10,s:+o.qz.s||8,z:+o.qz.z||25};best=o.best||{};bdirty=o.bd?1:0}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(K)||'{}');if(typeof o.s==='string')st=[...o.s].map(Number);dirty=o.d||{};L=o.L||'A';dir=o.dir?1:0;shuf=o.shuf?1:0;hide=o.hide===0?0:1;ck=o.ck==='p'||o.ck==='j'?o.ck:'v';mode='qznpfgw'.includes(o.mode||'-')?o.mode:'c';if(o.qz)qz={n:+o.qz.n||10,s:+o.qz.s||8,z:+o.qz.z||25};best=o.best||{};bdirty=o.bd?1:0}catch(e){}
 const keep=()=>{try{localStorage.setItem(K,JSON.stringify({ck,s:st.join(''),d:dirty,L,dir,shuf,hide,mode,qz,best,bd:bdirty}))}catch(e){}};
 const mark=(i,v)=>{st[i]=v;dirty[i]=v;keep();save&&save();stats();setup()};
 const inL=i=>L==='*'||W[i][0][0].toUpperCase()===L;
@@ -517,7 +538,7 @@ $('no').onclick=()=>rate(1);$('yes').onclick=()=>rate(2);$('undo').onclick=undo;
 $('dir').onclick=()=>{dir=1-dir;keep();press();show()};
 $('shuf').onclick=()=>{shuf=1-shuf;keep();press();deal()};
 $('hide').onclick=()=>{hide=1-hide;keep();press();deal()};
-addEventListener('keydown',e=>{if(e.target.matches('input')||e.metaKey||e.ctrlKey||e.altKey||!W.length)return;
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey||!W.length)return;
   if(mode==='c'&&ck==='p')return pKey(e);
   if(mode!=='c'){if(mode==='z'&&zk==='c')return cKey(e);if((mode==='q'||mode==='z')&&G&&!$('run').hidden&&/^[1-4]$/.test(e.key)){const b=[...$('ops').children].sort((x,y)=>(+x.style.order||0)-(+y.style.order||0))[e.key-1];b&&b.click()}return}
   if(e.target.matches('button')&&(e.key===' '||e.key==='Enter'))return;
@@ -789,10 +810,10 @@ const setup=()=>{if(!W.length)return;const n=pool().length,Z=mode==='z',sec=Z?qz
 for(const [id,k,v,u] of [['pn','n',[10,20,30],' ข้อ'],['ps','s',[5,8,12],' วิ'],['pz','z',[15,25,40],' วิ']])for(const x of v){const b=el('button','',x+u);b.dataset.v=x;b.onclick=()=>{qz[k]=x;keep();setup()};$(id).append(b)}
 const view=v=>{for(const x of ['set','run','res'])$(x).hidden=x!==v;document.body.classList.toggle('play',v==='run')};
 const stop=()=>{if(G){cancelAnimationFrame(G.raf);clearTimeout(G.t);G=null}};
-const TABS={c:['mc','cards'],q:['mq','quiz'],z:['mz','quiz'],n:['mn','novel'],p:['mp','pets'],g:['mg','gacha'],f:['mf','pals']};
+const TABS={c:['mc','cards'],q:['mq','quiz'],z:['mz','quiz'],n:['mn','novel'],w:['mw','write'],p:['mp','pets'],g:['mg','gacha'],f:['mf','pals']};
 const setMode=(m,quiet)=>{if(quiet&&m==='c'&&booted)setCk('v',1);booted=1;mode=m;HOLD=null;stop();view('set');document.body.dataset.mode=m;$('shuf').hidden=m==='q'||m==='z';$('dir').hidden=m==='z';
   for(const k in TABS){$(TABS[k][0]).setAttribute('aria-pressed',k===m);$(TABS[k][1]).hidden=TABS[k][1]!==TABS[m][1]}
-  keep();setup();if(m==='p'){tryOn=null;pk==='y'?drawY():drawPets()}if(m==='f')drawPals();if(m==='g')drawG();nClose();if(m==='n')drawN();cClose();if(m==='z'&&zk==='c')drawC();if(m==='z')loadX().then(v=>{if(!v&&mode==='z')$('go').textContent='โหลดประโยคไม่ได้ ต่อเน็ตแล้วกดแท็บเติมคำใหม่'});if(!quiet&&m==='c'&&ck==='v')deal();if(m==='c')drawCk()};
+  keep();setup();if(m==='p'){tryOn=null;pk==='y'?drawY():drawPets()}if(m==='f')drawPals();if(m==='g')drawG();nClose();if(m==='n')drawN();if(m==='w')drawW();cClose();if(m==='z'&&zk==='c')drawC();if(m==='z')loadX().then(v=>{if(!v&&mode==='z')$('go').textContent='โหลดประโยคไม่ได้ ต่อเน็ตแล้วกดแท็บเติมคำใหม่'});if(!quiet&&m==='c'&&ck==='v')deal();if(m==='c')drawCk()};
 for(const k in TABS)$(TABS[k][0]).onclick=()=>setMode(k);
 // meanings that overlap would make two choices right
 const toks=i=>W[i][2].replace(/\([^)]*\)/g,'').split(',').map(x=>x.trim().replace(/^(การ|ความ|ทำให้|ซึ่ง|ที่|น่า|มี|เป็น|อย่าง|โดย)/,'')).filter(Boolean);
@@ -993,7 +1014,7 @@ $('dgo').onclick=pick;
 
 // ===== กระเป๋าและไอเทม =====
 // [รหัสใน E, ชื่อ, โอกาสดรอป % ต่อรอบ, คำอธิบาย, ชนิด]  ทุกชิ้นสุ่มแยกกัน รอบเดียวได้หลายชิ้นได้ ต้องเล่นครบ 10 ข้อและถูก 70% ขึ้นไป
-const BAG=[['b1','ระเบิด',1,'คนที่โดนหาคะแนนไม่ได้ 10 นาที','bomb'],['b2','ดินสอสี',4,'หน้าจอคนที่โดนเลอะสี 1 นาที','ink'],['b3','น้ำยา Lucky',5,'โอกาสออกของดีจากตู้ กล่องพิเศษ และไอเทมดรอป ×'+POT+' นาน '+PMIN+' นาที','lk'],['b4','น้ำยาเงิน',8,'เหรียญจากตอบเร็วและเติมคำ ×'+POT+' นาน '+PMIN+' นาที','mx'],['b5','ตั๋วขโมย',1,'บังคับเพื่อนที่เปิดแอปอยู่ให้แข่งทันที ชนะแล้วขโมย 10% ของเหรียญเขา แพ้หรือเสมอถือว่าเขาป้องกันได้','tk'],['b12','ตั๋วขโมยแมว',.2,'บังคับเพื่อนที่เปิดแอปอยู่ให้แข่งทันที ชนะแล้วเลือกแมวในสวนเขาได้ 1 ตัว แม้อาหารยังไม่หมด แล้วตอบศัพท์ตามระดับแมวให้ผ่านเหมือนเดิม','ct'],
+const BAG=[['b1','ระเบิด',1,'คนที่โดนหาคะแนนไม่ได้ 5 นาที','bomb'],['b2','ดินสอสี',4,'หน้าจอคนที่โดนเลอะสี 1 นาที','ink'],['b3','น้ำยา Lucky',5,'โอกาสออกของดีจากตู้ กล่องพิเศษ และไอเทมดรอป ×'+POT+' นาน '+PMIN+' นาที','lk'],['b4','น้ำยาเงิน',8,'เหรียญจากตอบเร็วและเติมคำ ×'+POT+' นาน '+PMIN+' นาที','mx'],['b5','ตั๋วขโมย',1,'บังคับเพื่อนที่เปิดแอปอยู่ให้แข่งทันที ชนะแล้วขโมย 10% ของเหรียญเขา แพ้หรือเสมอถือว่าเขาป้องกันได้','tk'],['b12','ตั๋วขโมยแมว',.2,'บังคับเพื่อนที่เปิดแอปอยู่ให้แข่งทันที ชนะแล้วเลือกแมวในสวนเขาได้ 1 ตัว แม้อาหารยังไม่หมด แล้วตอบศัพท์ตามระดับแมวให้ผ่านเหมือนเดิม','ct'],
 ['b6','กระจกกลับด้าน',3,'ตัวหนังสือบนจอคนที่โดนกลับด้านเหมือนส่องกระจก 2 นาที','mir'],['b7','สัตว์จอมกวน',4,'สัตว์ที่คุณพาออกมาไปเดินบังจอเพื่อน 45 วินาที แตะแล้วมันก็แค่กระโดดหนี','pet'],['b8','เปลือกกล้วย',3,'ตัวเลือกคำตอบของคนที่โดนลื่นสลับที่กันเรื่อยๆ 45 วินาที','nana'],['b9','โทรโข่ง',5,'ตะโกนประโยคแซวขึ้นกลางจอเพื่อน เลือกประโยคได้','horn'],['b10','กล่องปริศนา',3,'ส่งของขวัญให้เพื่อน ครึ่งหนึ่งเขาได้ 50–150 เหรียญ อีกครึ่งโดนเค้กครีมปาเต็มจอ','gift'],['b11','โล่ฟองสบู่',2,'กันระเบิดหรือของแกล้งชิ้นต่อไปได้ 1 ครั้ง เปิดทิ้งไว้จนกว่าจะโดน','sh']];
 const HORN=['อ่านศัพท์ครบหรือยังจ๊ะ','แซงแล้วนะ บ๊ายบาย','คะแนนแค่นี้เองเหรอ','มาแข่งกันหน่อย กลัวเหรอ','ง่วงก็ไปนอนเถอะ','ตอบผิดอีกแล้วใช่มั้ย','ขอยืมเหรียญหน่อยสิ','เก่งมาก สู้ๆ นะ'];
 const BICO={b12:'<g transform="rotate(-12 32 32)"><path d="M4 18h56v9a5 5 0 0 0 0 10v9H4v-9a5 5 0 0 0 0-10z" fill="#ff7a4d"/><path d="M44 18v28" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 4"/><path d="M13 24l1-5 6 4h8l6-4 1 5q3 5 1 10-4 8-12 8t-12-8q-2-5 1-10z" fill="#15162b"/><circle cx="19" cy="31" r="2.600" fill="#ffe27a"/><circle cx="29" cy="31" r="2.600" fill="#ffe27a"/><path d="M22 36q2 2 4 0" stroke="#fff" stroke-width="1.600" fill="none" stroke-linecap="round"/></g>',
@@ -1013,7 +1034,7 @@ const dropX=k=>(lucky()?POT:1)*(E.a==='ser'?1.5:1)*(1+pw('d')/100)*(k&&pw('i')&&
 function dropIt(){const a=BAG.filter(b=>rnd(1e6)/1e4<b[2]*dropX(b[0]));for(const b of a)E[b[0]]++;return a}
 const dropV=a=>{const w=el('div'),d=el('div','drp');w.setAttribute('role','status');d.append(...a.map(b=>{const x=el('div');x.innerHTML=bico(b[0]);x.append(b[1]);return x}));w.append(el('h3','','ได้ไอเทม เก็บเข้ากระเป๋าแล้ว'),d);return w};
 // เวลาเซิร์ฟเวอร์โดยประมาณ ใช้กับของที่เพื่อนส่งมา เครื่องที่ตั้งนาฬิกาเพี้ยนจึงยังนับถูก
-let skew=0,unH=null,onT=0,tT=0;const snow=()=>Date.now()+skew,DUR={bomb:600000,ink:60000,mir:120000,pet:45000,nana:45000,horn:0,gift:0},LAST=['bomb','ink','mir','pet','nana'],TH=Object.fromEntries(BAG.map(b=>[b[4],b[1]]));
+let skew=0,unH=null,onT=0,tT=0;const snow=()=>Date.now()+skew,DUR={bomb:300000,ink:60000,mir:120000,pet:45000,nana:45000,horn:0,gift:0},LAST=['bomb','ink','mir','pet','nana'],TH=Object.fromEntries(BAG.map(b=>[b[4],b[1]]));
 // FX[ชนิด] = {t: หมดเมื่อไหร่, by: ชื่อคนใช้, x: รายละเอียด}
 let FX={};const noFX=()=>Object.fromEntries(LAST.map(k=>[k,{t:0,by:'',x:''}])),fxOf=k=>Math.max(0,FX[k].t-snow());
 try{const f=JSON.parse(localStorage.getItem('admfx')||'{}');FX=noFX();for(const k of LAST)if(f[k]&&f[k].t)FX[k]={t:num(f[k].t,9e15),by:String(f[k].by||'').slice(0,20),x:String(f[k].x||'').slice(0,12)}}catch(e){FX=noFX()}
@@ -1056,15 +1077,15 @@ const onHits=a=>{const N=noFX(),was=FX.bomb.t;lastH=a;for(const x of a){const ag
     const nm=frN(x.f),it=TH[x.k],p=E.a,soft=x.k==='horn'||x.k==='gift',coins=x.k==='gift'&&rnd(2)?Math.round((50+rnd(101))*(1+pw('w')/100)):0;let r='hit';
     if(coins)r='coin';else if(!soft){if(p==='saku'||(p==='void'&&rnd(2)))r='dodge';else if(p==='raiju'&&!x.bk&&rnd(2))r='back';else if(E.sh>0){r='shield';E.sh--}}
     C.live.reply(x.id,r).then(()=>{if(r==='shield')touch();if(coins){E.c+=coins;touch()}if(x.k==='horn')return shout(nm,x.f,x.x);if(x.k==='gift')return gotGift(nm,coins);if(r==='back')C.live.hit(x.f,x.k,1,x.x).catch(()=>{});
-      toast(r==='hit'?(x.bk?it+'สะท้อนกลับมาโดนคุณ':nm+' ใช้'+it+'ใส่คุณ')+(x.k==='bomb'?' คะแนนจะไม่นับ 10 นาที':''):r==='shield'?'โล่ฟองสบู่แตก แต่กัน'+it+'ของ '+nm+' ไว้ให้แล้ว':(p==='raiju'?'สายฟ้าสะท้อน':p==='saku'?'ม่านซากุระกัน':'เงาล่องหนหลบ')+it+'ของ '+nm+(r==='back'?' กลับไปแล้ว':' ได้'))}).catch(()=>{acting.delete(key);if(r==='shield')E.sh++})}
+      toast(r==='hit'?(x.bk?it+'สะท้อนกลับมาโดนคุณ':nm+' ใช้'+it+'ใส่คุณ')+(x.k==='bomb'?' คะแนนจะไม่นับ 5 นาที':''):r==='shield'?'โล่ฟองสบู่แตก แต่กัน'+it+'ของ '+nm+' ไว้ให้แล้ว':(p==='raiju'?'สายฟ้าสะท้อน':p==='saku'?'ม่านซากุระกัน':'เงาล่องหนหลบ')+it+'ของ '+nm+(r==='back'?' กลับไปแล้ว':' ได้'))}).catch(()=>{acting.delete(key);if(r==='shield')E.sh++})}
   FX=N;try{localStorage.setItem('admfx',JSON.stringify(FX))}catch(e){}fxTick();if(was!==FX.bomb.t)ping()};
 let lastH=[];
 // ===== สถานะเพื่อน =====
 // หลักสุดท้ายของ b ใน on/{uid} บอกว่ากำลังทำอะไร (ที่เหลือคือเวลาหมดของระเบิด) จึงไม่ต้องแก้ Rules
-const STT=['อยู่ในแอป','กำลังเล่นตอบเร็ว','กำลังเล่นเติมคำ','กำลังแข่งสด','กำลังสอบเลื่อนแรงค์','กำลังอ่านนิยาย','กำลังท่องการ์ด','กำลังดูสัตว์เลี้ยง','เปิดแอปทิ้งไว้ ไม่ได้แตะจอ'];
+const STT=['อยู่ในแอป','กำลังเล่นตอบเร็ว','กำลังเล่นเติมคำ','กำลังแข่งสด','กำลังสอบเลื่อนแรงค์','กำลังอ่านนิยาย','กำลังท่องการ์ด','กำลังดูสัตว์เลี้ยง','เปิดแอปทิ้งไว้ ไม่ได้แตะจอ','กำลังฝึกเขียน'];
 let ST={},sentC=-1,canC=-1,canT=0,touchT=Date.now(),lkKey='',unL=null,stN=0;
 for(const k of ['pointerdown','keydown','scroll','touchmove'])addEventListener(k,()=>{touchT=Date.now()},{passive:true,capture:true});
-const myC=()=>live()?3:EX?4:G&&!$('run').hidden?(G.z?2:1):Date.now()-touchT>120000?8:mode==='z'&&zk==='c'&&CP&&CP.open&&!CP.done?2:mode==='n'&&NR?5:mode==='c'?6:mode==='p'||mode==='g'?7:0;
+const myC=()=>live()?3:EX?4:G&&!$('run').hidden?(G.z?2:1):Date.now()-touchT>120000?8:mode==='z'&&zk==='c'&&CP&&CP.open&&!CP.done?2:mode==='n'&&NR?5:mode==='w'?9:mode==='c'?6:mode==='p'||mode==='g'?7:0;
 const stOf=(u,w=ST[u])=>{if(w===undefined)return ['wait',ago(pal(u,LV[u]).at)];if(!w||snow()-w.at>100000)return ['off','ออฟไลน์ · '+ago(pal(u,LV[u]).at)];const c=w.b%10;return [c===8?'idle':c>=1&&c<=4?'busy':'on',STT[c]||STT[0]]};
 const paint=e=>{const [c,t]=stOf(e.dataset.st);if(e.className!==c)e.className=c;if(e.textContent!==t)e.textContent=t};
 const stEl=(tag,u)=>{const e=el(tag);e.dataset.st=u;paint(e);return e};
@@ -1357,6 +1378,116 @@ setPk(pk);
 for(const t of ['pointerdown','keydown','scroll','touchmove'])addEventListener(t,()=>{cLast=Date.now()},{passive:true,capture:true});
 setInterval(()=>{const n=Date.now(),d=Math.min(n-cPrev,1500);cPrev=n;if(!CP||!CP.open||CP.done||!CD||mode!=='z'||zk!=='c'||document.hidden||n-cLast>CIDLE)return;CP.ms=Math.min(CMAX[CD.p[CP.i].l]*1000,CP.ms+d);cCoin();if(n%5000<1000)cKeep()},1000);
 $('zkz').onclick=()=>setZk('z');$('zkc').onclick=()=>setZk('c');setZk(zk);
+
+// ===== ฝึกเขียน =====
+// แต่งประโยค: ส่งข้อความไปตรวจที่ LanguageTool สาธารณะ (ฟรี แต่ห้ามยิงอัตโนมัติ สูงสุด 20 ครั้งต่อนาทีต่อ IP และต้องมีลิงก์กลับไป languagetool.org)
+// สะกดคำ: ตรวจในเครื่องทั้งหมด  เหรียญ: แต่งประโยค WPAY ต่อประโยคที่ผ่าน วันละไม่เกิน WCAP ประโยค, สะกดคำ SPAY ต่อคำที่ถูกตั้งแต่ครั้งแรก (ใช้ตัวใบ้ได้ SPAYH)
+var wk='w';const WSK='admwrite',WPAY=60,WCAP=30,SPAY=15,SPAYH=8,LTU='https://api.languagetool.org/v2/check',WKD={s:'สะกดผิด',g:'แกรมมาร์',w:'การใช้คำศัพท์',p:'ตัวพิมพ์และเครื่องหมาย',n:'ความเป็นธรรมชาติ'};
+let WS={},WT=null,SP=null,wLast=0,wBusy=0;try{const o=JSON.parse(localStorage.getItem(WSK)||'{}');if(o&&typeof o==='object')WS=o}catch(e){}
+if(WS.k==='s')wk='s';
+const wKeep=()=>{try{localStorage.setItem(WSK,JSON.stringify({...WS,k:wk}))}catch(e){}};
+const thDay=()=>new Date(Date.now()+252e5).toISOString().slice(0,10),wDay=()=>{if(WS.d!==thDay()){WS.d=thDay();WS.n=0;WS.h=[]}if(!Array.isArray(WS.h))WS.h=[];return WS};
+const wNorm=t=>String(t).toLowerCase().replace(/[’‘]/g,"'").replace(/'s\b/g,'').replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+const wHash=t=>{let h=7;for(const c of wNorm(t))h=(h*31+c.charCodeAt(0))|0;return h.toString(36)};
+const say2=t=>{try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;synth.speak(u)}catch(e){}};
+const SPK='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.500a5 5 0 0 1 0 7M18.500 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const spkBtn=t=>{const b=el('button','wsay');b.innerHTML=SPK;b.setAttribute('aria-label','ฟังเสียง');b.onclick=()=>say2(t);b.hidden=!synth;return b};
+// รูปผันของคำ: ใช้เช็กว่าประโยคมีคำที่ได้รับหรือยัง (ไม่ต้องตรงตัว เช่น abandoned, took off ก็นับ)
+const IRR={arise:'arose arisen',awake:'awoke awoken',bear:'bore borne born',beat:'beaten',become:'became',begin:'began begun',bend:'bent',bind:'bound',bite:'bit bitten',bleed:'bled',breed:'bred',buy:'bought',catch:'caught',choose:'chose chosen',cling:'clung',creep:'crept',deal:'dealt',dig:'dug',draw:'drew drawn',drive:'drove driven',dwell:'dwelt dwelled',eat:'ate eaten',fall:'fell fallen',feed:'fed',feel:'felt',fight:'fought',find:'found',flee:'fled',fling:'flung',fly:'flew flown flies',forbid:'forbade forbidden',forecast:'forecast',foresee:'foresaw foreseen',forget:'forgot forgotten',forgive:'forgave forgiven',forsake:'forsook forsaken',freeze:'froze frozen',get:'got gotten',give:'gave given',go:'went gone goes',grind:'ground',grow:'grew grown',hang:'hung',hide:'hid hidden',hold:'held',keep:'kept',lay:'laid',lead:'led',lean:'leant',leap:'leapt',leave:'left',lend:'lent',lie:'lay lain lying',lose:'lost',make:'made',mean:'meant',meet:'met',mislead:'misled',overcome:'overcame',overtake:'overtook overtaken',pay:'paid',ride:'rode ridden',rise:'rose risen',run:'ran',seek:'sought',sell:'sold',send:'sent',shake:'shook shaken',shed:'shed',shine:'shone',shoot:'shot',shrink:'shrank shrunk',sing:'sang sung',sink:'sank sunk',slay:'slew slain',slide:'slid',sling:'slung',sow:'sown',speak:'spoke spoken',spend:'spent',spin:'spun',spit:'spat',split:'split',spread:'spread',spring:'sprang sprung',stand:'stood',steal:'stole stolen',sting:'stung',stink:'stank stunk',strike:'struck stricken',strive:'strove striven',swear:'swore sworn',sweep:'swept',swell:'swollen',swim:'swam swum',swing:'swung',take:'took taken',teach:'taught',tear:'tore torn',tell:'told',think:'thought',throw:'threw thrown',tread:'trod trodden',undergo:'underwent undergone',undertake:'undertook undertaken',uphold:'upheld',wake:'woke woken',wear:'wore worn',weave:'wove woven',weep:'wept',win:'won',wind:'wound',withdraw:'withdrew withdrawn',withhold:'withheld',withstand:'withstood',wring:'wrung',write:'wrote written'};
+const infl=w=>{const o=[w,w+'s',w+'es',w+'ed',w+'d',w+'ing',w+'er',w+'ers',w+'est',w+'ly',...(IRR[w]?IRR[w].split(' '):[])],b=w.slice(0,-1);
+  if(/e$/.test(w))o.push(b+'ing',b+'ed',b+'er',b+'y');if(/[^aeiou]y$/.test(w))o.push(b+'ies',b+'ied',b+'ier',b+'iest',b+'ily',b+'iness');if(/le$/.test(w))o.push(b.slice(0,-1)+'ly');
+  if(/[^aeiou][aeiou][bdgklmnprt]$/.test(w))o.push(w+w.slice(-1)+'ed',w+w.slice(-1)+'ing',w+w.slice(-1)+'er');return o};
+const wHas=(i,t)=>{const s=' '+wNorm(t)+' ',ws=low(W[i][0]).toLowerCase().replace(/-/g,' ').split(' '),f=ws[0],rest=ws.slice(1).join(' '),v=new Set(infl(f));
+  if(!rest&&X&&X[i]&&X[i][1])for(const k in X[i][1])for(const x of X[i][1][k]||[])for(const y of infl(String(x).toLowerCase()))v.add(y);
+  for(const x of v)if(s.includes(' '+x+(rest?' '+rest:'')+' '))return 1;
+  if(!rest&&f.length>=6){const st=f.slice(0,-2);if(s.split(' ').some(x=>x.startsWith(st)))return 1}return 0};
+const wEx=i=>X&&X[i]&&X[i][2]?X[i][2].replace(/^_/,cap(low(W[i][0]))).replace('_',low(W[i][0])):'';
+const wKind=m=>{const r=m.rule||{},c=(r.category||{}).id||'',t=r.issueType||'';
+  if(t==='misspelling'||c==='TYPOS')return 's';
+  if(/^(STYLE|REDUNDANCY|COLLOCATIONS|REPETITIONS_STYLE|PLAIN_ENGLISH|NONSTANDARD_PHRASES|CREATIVE_WRITING|TEXT_ANALYSIS|WIKIPEDIA|GENDER_NEUTRALITY|MISUSED_TERMS_EU_PUBLICATIONS)$/.test(c)||/^(style|register|locale-violation)$/.test(t))return 'n';
+  if(/^(PUNCTUATION|TYPOGRAPHY|CASING)$/.test(c)||/^(typographical|whitespace)$/.test(t))return 'p';return 'g'};
+const ltCheck=async t=>{let r;try{r=await fetch(LTU,{method:'POST',body:new URLSearchParams({text:t,language:'en-US',level:'picky'})})}catch(e){throw {code:navigator.onLine===false?'off':'net'}}
+  if(r.status===429)throw {code:'busy'};if(!r.ok)throw {code:'http'};const j=await r.json();return (j.matches||[]).filter(m=>m&&m.length>0&&m.offset>=0&&m.offset+m.length<=t.length).map(m=>({offset:m.offset,length:m.length,msg:String(m.message||'').slice(0,240),rep:(m.replacements||[]).slice(0,4).map(x=>String(x.value)).filter(x=>x.length<60),k:wKind(m)}))};
+const wNotes=t=>{const o=[],ws=wNorm(t).split(' ').filter(Boolean),i=WT.free?null:WT.i;
+  if(i!=null&&!wHas(i,t))o.push(['w','ยังไม่เห็นคำ '+low(W[i][0])+' ในประโยค ถ้าใช้รูปอื่นของคำแล้ว ลองเช็กตัวสะกดอีกที']);
+  if(ws.length<5)o.push(['n','ประโยคสั้นไป ลองเพิ่มว่าใคร ทำอะไร ที่ไหน หรือเพราะอะไร จะเห็นชัดว่าใช้คำเป็น']);
+  if(!/[.!?]["')\]]?$/.test(t.trim()))o.push(['p','ลงท้ายประโยคด้วย . ? หรือ !']);
+  const c={};for(const w of ws)if(w.length>3)c[w]=(c[w]||0)+1;const rp=Object.keys(c).filter(k=>c[k]>2);if(rp.length)o.push(['n','ใช้คำ '+rp.join(', ')+' ซ้ำหลายครั้ง ลองใช้คำอื่นหรือ it, they แทน']);return o};
+const setWk=k=>{wk=k;document.body.dataset.wk=k;$('wkw1').setAttribute('aria-pressed',k==='w');$('wkw2').setAttribute('aria-pressed',k==='s');wKeep();if(mode==='w')drawW()};
+const drawW=()=>{if(!W.length)return;if(!X)loadX().then(v=>{if(v&&mode==='w'&&wk==='w'&&WT&&WT.res)wRes()});wk==='s'?drawSp():drawWr()};
+const wFoot=()=>{const p=el('p','wft');const a=el('a','','LanguageTool');a.href='https://languagetool.org';a.target='_blank';a.rel='noopener';p.append('ตรวจโดย ',a,' ข้อความที่พิมพ์จะถูกส่งไปตรวจที่เซิร์ฟเวอร์ของ LanguageTool อย่าพิมพ์ข้อมูลส่วนตัว ตัวตรวจอัตโนมัติจับได้หลายจุดแต่ไม่ใช่ทุกจุด');return p};
+// ---------- แต่งประโยค ----------
+const wNew=i=>{if(i==null){const a=W.map((w,j)=>j);i=a[rnd(a.length)]}WT={i,free:WT?WT.free:!!WS.fr,t:'',chk:'',res:null,ms:[],nt:[],bad:0,paid:0,fix:0};WS.wi=i;WS.wt='';wKeep()};
+const wSave=()=>{WS.wt=WT.t;WS.fr=WT.free?1:0;wKeep()};
+const drawWr=()=>{const B=$('write');if(!WT){const i=+WS.wi,t=String(WS.wt||'').slice(0,400);if(W[i]){wNew(i);WT.t=t;wSave()}else wNew()}
+  const d=wDay(),out=[el('h2','','แต่งประโยค'),el('p','p',WT.free?'เขียนอะไรก็ได้แล้วกดตรวจ ระบบจะบอกจุดที่สะกดผิด แกรมมาร์ผิด และคำที่ควรใช้ให้ฟังเป็นธรรมชาติ โหมดนี้ไม่ได้เหรียญ':'แต่งประโยคภาษาอังกฤษด้วยคำที่ได้รับ แล้วกดตรวจ ผ่านได้ '+WPAY+' เหรียญ วันนี้ได้ไปแล้ว '+d.n+' จาก '+WCAP+' ประโยค')];
+  if(!WT.free){const i=WT.i,c=el('div','wcd'),top=el('div','wtop'),en=el('span','wen',W[i][0]);top.append(en,spkBtn(W[i][0]));c.append(top,el('div','wpos',W[i][1]),el('div','wth',W[i][2]));const r=el('div','wrow');r.append(ybtn('สุ่มคำใหม่',()=>{wNew();drawWr()}),ybtn('เขียนอิสระ',()=>{WT.free=1;WT.res=null;WT.paid=0;WT.why='';wSave();drawWr()}));c.append(r);out.push(c)}
+  else{const r=el('div','wrow');r.append(ybtn('กลับไปแต่งด้วยคำศัพท์',()=>{WT.free=0;WT.res=null;WT.bad=0;wSave();drawWr()}));out.push(r)}
+  const ta=el('textarea');ta.id='wta';ta.maxLength=400;ta.rows=4;ta.value=WT.t;ta.placeholder=WT.free?'Write anything in English…':'Write a sentence with "'+low(W[WT.i][0])+'"…';ta.setAttribute('aria-label','ประโยคของคุณ');for(const [k,v] of [['autocomplete','off'],['autocorrect','off'],['autocapitalize','sentences'],['spellcheck','false']])ta.setAttribute(k,v);
+  const cnt=el('div','wcnt'),go=big('ตรวจประโยค',()=>wGo(go)),msg=el('p','wmsg2');msg.id='wmsg';const up=()=>{const n=wNorm(ta.value).split(' ').filter(Boolean).length;cnt.textContent=n+' คำ · '+ta.value.length+'/400';go.disabled=!ta.value.trim()||wBusy};
+  ta.oninput=()=>{WT.t=ta.value;wSave();up();const r=$('wres');if(r)r.classList.toggle('old',!!WT.res&&WT.t!==WT.chk)};up();
+  const res=el('div');res.id='wres';out.push(ta,cnt,go,msg,res,wFoot());B.replaceChildren(...out);if(WT.res)wRes()};
+const wGo=async go=>{const t=WT.t.trim();if(!t||wBusy)return;const m=$('wmsg'),w=4000-(Date.now()-wLast);if(w>0){m.textContent='ตรวจถี่ไป รออีก '+Math.ceil(w/1000)+' วินาที';return}
+  if(!/[a-z]/i.test(t)){m.textContent='พิมพ์เป็นภาษาอังกฤษก่อนนะ';return}
+  wBusy=1;wLast=Date.now();go.disabled=true;go.textContent='กำลังตรวจ…';m.textContent='';const me=WT;let ms;
+  try{ms=await ltCheck(t)}catch(e){wBusy=0;if(WT===me&&$('wmsg')){$('wmsg').textContent={off:'ต้องต่อเน็ตก่อนถึงจะตรวจได้',busy:'ตัวตรวจคิวเต็ม รอสักครู่แล้วกดใหม่',net:'ติดต่อตัวตรวจไม่ได้ เช็กเน็ตแล้วลองอีกครั้ง'}[e.code]||'ตัวตรวจไม่ตอบ ลองใหม่อีกครั้ง';go.textContent='ตรวจประโยค';go.disabled=false}return}
+  wBusy=0;if(WT!==me)return;WT.chk=t;WT.t=t;WT.ms=ms;WT.nt=wNotes(t);WT.fix=0;WT.res=1;wSave();wPay();if(mode==='w'&&wk==='w'){drawWr();const r=$('wres');if(r)r.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+const wHard=()=>WT.ms.filter(m=>m.k==='s'||m.k==='g').length+WT.nt.filter(n=>n[0]==='w').length;
+const wPay=()=>{WT.why='';if(WT.free||WT.paid)return;if(wHard()){WT.bad=1;return}const t=WT.chk,d=wDay(),h=wHash(t),ex=wNorm(wEx(WT.i));
+  if(wNorm(t).split(' ').length<5)WT.why='ประโยคต้องยาวอย่างน้อย 5 คำถึงจะได้เหรียญ';else if(ex&&wNorm(t).includes(ex))WT.why='ประโยคนี้เหมือนตัวอย่าง ลองแต่งเองจะได้เหรียญ';else if(d.n>=WCAP)WT.why='วันนี้ได้เหรียญครบ '+WCAP+' ประโยคแล้ว ฝึกต่อได้แต่ไม่ได้เหรียญ';else if(d.h.includes(h))WT.why='ประโยคนี้เคยได้เหรียญไปแล้ววันนี้';
+  if(WT.why)return;const soft=WT.ms.length+WT.nt.length,x=Math.round((WT.bad?WPAY/3:soft?WPAY*.75:WPAY)*cPay().x);E.c+=x;touch();WT.paid=x;d.n++;d.h=[...d.h,h].slice(-60);wKeep()};
+const wApply=(m,r)=>{const t=WT.chk,d=r.length-m.length;WT.chk=WT.t=t.slice(0,m.offset)+r+t.slice(m.offset+m.length);WT.ms=WT.ms.filter(x=>x!==m&&(x.offset+x.length<=m.offset||x.offset>=m.offset+m.length)).map(x=>x.offset>m.offset?{...x,offset:x.offset+d}:x);WT.fix=1;wSave();const a=$('wta');if(a){a.value=WT.t;a.dispatchEvent(new Event('input'))}wRes()};
+const wRes=()=>{const R=$('wres');if(!R||!WT.res)return;const t=WT.chk,ms=[...WT.ms].sort((a,b)=>a.offset-b.offset),n={s:0,g:0,w:0,p:0,n:0};for(const m of ms)n[m.k]++;for(const x of WT.nt)n[x[0]]++;
+  const hard=n.s+n.g+n.w,soft=n.p+n.n,v=el('p','wv '+(hard?'bad':'ok'),hard?'ยังมี '+hard+' จุดที่ต้องแก้':soft?'ถูกแกรมมาร์และตัวสะกดแล้ว ยังปรับให้ลื่นขึ้นได้อีกนิด':'ถูกต้องและอ่านเป็นธรรมชาติ');
+  const sum=el('div','wsum'),cell=(h,x,ok)=>{const c=el('div',ok?'ok':'no');c.append(el('b','',x),h);sum.append(c)};cell('ตัวสะกด',n.s?n.s+' จุด':'ผ่าน',!n.s);cell('แกรมมาร์',n.g+n.w?n.g+n.w+' จุด':'ผ่าน',!(n.g+n.w));cell('ความเป็นธรรมชาติ',soft?'แนะนำ '+soft+' จุด':'ดี',!soft);
+  const tx=el('div','wtx');let at=0;ms.forEach((m,j)=>{if(m.offset<at)return;tx.append(t.slice(at,m.offset));const k=el('mark','k'+m.k,t.substr(m.offset,m.length));k.append(el('sup','',j+1));tx.append(k);at=m.offset+m.length});tx.append(t.slice(at));
+  const ul=el('ul','wis');ms.forEach((m,j)=>{const li=el('li','k'+m.k),h=el('div');h.append(el('span','wk',(j+1)+' '+WKD[m.k]),el('span','wbad','“'+t.substr(m.offset,m.length)+'”'));li.append(h);if(m.msg)li.append(el('div','wmsg',m.msg));
+    if(m.rep.length){const f=el('div','wfx');f.append(el('span','wfl','ควรใช้'),...m.rep.map(r=>ybtn(r===''?'(ลบออก)':r,()=>wApply(m,r))));li.append(f)}ul.append(li)});
+  for(const x of WT.nt){const li=el('li','k'+x[0]);li.append(el('span','wk',WKD[x[0]]),el('div','wmsg wt2',x[1]));ul.append(li)}
+  const o=[v,sum,el('h3','','ประโยคที่ตรวจ'),tx];if(ul.children.length)o.push(el('h3','','จุดที่ควรแก้ แตะคำที่ควรใช้เพื่อแก้ทันที'),ul);
+  const fx=ms.filter(m=>m.rep.length&&m.k!=='n');if(fx.length>1)o.push(big('แก้ตามคำแนะนำทั้งหมด',()=>{for(const m of [...fx].sort((a,b)=>b.offset-a.offset))if(WT.ms.includes(m))wApply(m,m.rep[0])},' two'));
+  if(WT.fix)o.push(el('p','wnote','แก้แล้ว กดตรวจประโยคอีกครั้งเพื่อยืนยัน'));
+  if(WT.paid)o.push(el('p','wpay','ได้ '+nf(WT.paid)+' เหรียญ'));else if(WT.why)o.push(el('p','wnote',WT.why));else if(!WT.free&&hard&&!WT.fix)o.push(el('p','wnote','แก้ให้ถูกแล้วกดตรวจอีกครั้ง ยังได้เหรียญ '+Math.round(WPAY/3)));
+  if(!WT.free&&W[WT.i]){const i=WT.i,dt=el('details','wex'),sm=el('summary','','ดูตัวอย่างและรูปคำของ '+low(W[i][0])),b=el('div');dt.append(sm,b);const ex=wEx(i);if(ex)b.append(el('p','wexs',ex));
+    if(X&&X[i]){const f=X[i][1]||{},nm={n:'คำนาม',v:'คำกริยา',a:'คำคุณศัพท์',d:'คำวิเศษณ์'},l=Object.keys(nm).filter(k=>(f[k]||[]).length).map(k=>nm[k]+' '+f[k].join(', '));if(l.length)b.append(el('p','p','รูปคำ: '+l.join(' · ')));if((X[i][0]||[]).length)b.append(el('p','p','คำใกล้เคียง: '+X[i][0].join(', ')))}
+    if(b.children.length)o.push(dt)}
+  if(!WT.free&&(WT.paid||WT.why))o.push(big('คำถัดไป',()=>{wNew();drawWr();$('write').scrollIntoView({block:'start'})}));
+  R.replaceChildren(...o);R.classList.toggle('old',WT.t!==WT.chk)};
+// ---------- สะกดคำ ----------
+const sNorm=t=>String(t).toLowerCase().replace(/[’‘]/g,"'").replace(/[‐–—]/g,'-').replace(/\s+/g,' ').trim();
+const spPool=l=>W.map((w,i)=>i).filter(i=>l==='*'||W[i][0][0].toUpperCase()===l);
+const drawSp=()=>{const B=$('write');if(SP)return SP.end?spEnd():spPlay();const l=WS.sl&&(WS.sl==='*'||spPool(WS.sl).length)?WS.sl:'*',n=[10,20,30].includes(WS.sn)?WS.sn:10,sv=!!WS.sv,ch=el('div','dch'),ls=['*',...new Set(W.map(w=>w[0][0].toUpperCase()))].sort();
+  ch.append(...ls.map(k=>{const b=ybtn(k==='*'?'ทุกหมวด':k,()=>{WS.sl=k;wKeep();drawSp()});b.setAttribute('aria-pressed',k===l);return b}));
+  const sg=el('div','seg wsg');sg.setAttribute('role','group');sg.setAttribute('aria-label','จำนวนคำ');sg.append(...[10,20,30].map(k=>{const b=ybtn(k+' คำ',()=>{WS.sn=k;wKeep();drawSp()});b.setAttribute('aria-pressed',k===n);return b}));
+  const lb=el('label','wtg'),cb=el('input');cb.type='checkbox';cb.checked=sv;cb.onchange=()=>{WS.sv=cb.checked?1:0;wKeep()};lb.append(cb,'อ่านออกเสียงให้ฟังทุกข้อ');lb.hidden=!synth;
+  B.replaceChildren(el('h2','','สะกดคำ'),el('p','p','ดูคำแปลแล้วพิมพ์คำศัพท์ Admission ให้ถูก ถูกตั้งแต่ครั้งแรกได้ '+SPAY+' เหรียญ ถ้าใช้ตัวใบ้ได้ '+SPAYH+' ถ้าผิดต้องพิมพ์คำที่ถูกอีกครั้งถึงจะไปต่อ'),el('h3','','หมวด · '+spPool(l).length+' คำ'),ch,el('h3','','จำนวนคำต่อรอบ'),sg,lb,big('เริ่มสะกด',()=>spStart(mix(spPool(l)).slice(0,n))));
+  requestAnimationFrame(()=>{const a=ch.querySelector('[aria-pressed=true]');if(a)ch.scrollLeft=a.offsetLeft-ch.offsetLeft-40})};
+const spStart=(q,redo)=>{SP={q,at:0,ok:0,hn:0,c:0,miss:[],redo:!!redo,end:0};spQ();drawSp()};
+const spQ=()=>{SP.sh=1;SP.wr=0;SP.done=0;SP.fb=null;const w=W[SP.q[SP.at]][0];if(!/[a-z]/i.test(w[0]))SP.sh=0;if(WS.sv)setTimeout(()=>say2(w),250)};
+const spMask=()=>{const w=W[SP.q[SP.at]][0];let k=0;return [...w].map(c=>/[a-z]/i.test(c)?(k++<SP.sh||SP.done?c:'_'):c===' '?' \u2009 ':c).join(' ')};
+const spPlay=()=>{const B=$('write'),i=SP.q[SP.at],w=W[i][0],top=el('div','sptop'),c=el('div','wcd sp'),f=el('form','spf'),inp=el('input'),fb=el('div','spfb');
+  top.append(el('span','','ข้อ '+(SP.at+1)+' / '+SP.q.length),el('span','','ถูก '+SP.ok+(SP.redo?'':' · +'+nf(SP.c)+' เหรียญ')),ybtn('หยุด',()=>{SP.end=1;drawSp()},'spx'));
+  const t=el('div','wtop');t.append(el('span','wth big1',W[i][2]),spkBtn(w));c.append(el('div','wpos',W[i][1]+' · '+[...w].filter(x=>/[a-z]/i.test(x)).length+' ตัวอักษร'),t,el('div','spat',spMask()));
+  inp.id='spi';inp.type='text';inp.setAttribute('aria-label','พิมพ์คำภาษาอังกฤษ');for(const [k,v] of [['autocomplete','off'],['autocorrect','off'],['autocapitalize','off'],['spellcheck','false'],['enterkeyhint','done']])inp.setAttribute(k,v);inp.maxLength=40;inp.placeholder=SP.wr?'พิมพ์คำที่ถูกอีกครั้ง':'พิมพ์คำศัพท์';inp.disabled=!!SP.done;
+  const go=el('button','big',SP.done?'ข้อต่อไป':'ตรวจ');go.type='submit';f.append(inp,go);f.onsubmit=e=>{e.preventDefault();if(SP.done)return spNext();spCheck(inp.value)};
+  if(SP.fb)fb.append(...SP.fb);const row=el('div','wrow');if(!SP.done&&!SP.wr)row.append(ybtn('ใบ้อีก 1 ตัว',spHint),ybtn('ไม่รู้ ดูเฉลย',()=>spWrong('')));
+  B.replaceChildren(top,c,f,fb,row);if(SP.done)go.focus();else inp.focus({preventScroll:true})};
+const spDiff=(a,b)=>{const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const x=el('div','sdf'),y=el('div','sdf');let i=0,j=0;const put=(p,c,k)=>{const s=el('span',k,c===' '?'\u00a0':c);p.append(s)};
+  while(i<n||j<m){if(i<n&&j<m&&a[i]===b[j]){put(x,a[i],'');put(y,b[j],'');i++;j++}else if(j<m&&(i>=n||L[i][j+1]>=L[i+1][j])){put(y,b[j],'m');j++}else{put(x,a[i],'x');i++}}return [x,y]};
+const spCheck=v=>{const i=SP.q[SP.at],w=W[i][0],a=sNorm(v),ans=sNorm(w);if(!a)return;
+  if(a===ans){if(!SP.wr){SP.ok++;if(!SP.redo){const x=Math.round((SP.sh>1?SPAYH:SPAY)*cPay().x);SP.c+=x;E.c+=x;touch()}}if(SP.sh>1)SP.hn++;SP.done=1;SP.fb=[el('p','spok',SP.wr?'ถูกแล้ว จำไว้นะ':'ถูก! '+w)];spPlay();return}
+  const j=W.findIndex(x=>sNorm(x[0])===a);if(j>=0&&j!==i&&clash(i,j)){SP.fb=[el('p','spnote',a+' ก็แปลคล้ายกัน แต่ข้อนี้เป็นคำอื่น ดูจำนวนตัวอักษรกับตัวแรกแล้วลองใหม่')];spPlay();return}
+  spWrong(v)};
+const spWrong=v=>{const i=SP.q[SP.at],w=W[i][0];if(!SP.wr){SP.wr=1;if(!SP.miss.includes(i))SP.miss.push(i)}const o=[el('p','spbad',v?'ยังไม่ถูก':'เฉลย')];
+  if(v){const [x,y]=spDiff(sNorm(v),sNorm(w)),r1=el('div','sdr'),r2=el('div','sdr');r1.append(el('small','','คุณพิมพ์'),x);r2.append(el('small','','ที่ถูก'),y);o.push(r1,r2)}else{const r=el('div','sdr');r.append(el('small','','ที่ถูก'),el('div','sdf big2',w));o.push(r)}
+  o.push(el('p','spnote','พิมพ์ '+w+' อีกครั้งเพื่อไปข้อต่อไป'));SP.fb=o;if(WS.sv||!v)say2(w);spPlay()};
+const spHint=()=>{const w=W[SP.q[SP.at]][0],n=[...w].filter(c=>/[a-z]/i.test(c)).length;SP.sh++;SP.fb=null;if(SP.sh>=n)return spWrong('');spPlay()};
+const spNext=()=>{SP.at++;if(SP.at>=SP.q.length){SP.end=1;return drawSp()}spQ();spPlay();$('write').scrollIntoView({block:'nearest'})};
+const spEnd=()=>{const B=$('write'),s=SP,n=Math.min(s.q.length,s.at+(s.done?1:0)),fc=el('div','facts');for(const [h,x] of [['ถูกครั้งแรก',s.ok+' / '+n],['ใช้ตัวใบ้',s.hn+' คำ'],[s.redo?'รอบทวน':'เหรียญ',s.redo?'ไม่มีเหรียญ':'+'+nf(s.c)]]){const d=el('div');d.append(el('b','',x),h);fc.append(d)}
+  const o=[el('h2','','จบรอบสะกดคำ'),fc];if(s.miss.length){const ul=el('ul','spm');ul.append(...s.miss.map(i=>{const li=el('li');li.append(el('span','en',W[i][0]),el('small','',W[i][2]));return li}));o.push(el('h3','','คำที่ต้องฝึกอีก'),ul,big('ฝึกคำที่ผิดอีกรอบ (ไม่มีเหรียญ)',()=>spStart(mix(s.miss),1)))}
+  o.push(big('เริ่มรอบใหม่',()=>{SP=null;drawSp()},s.miss.length?' two':''));B.replaceChildren(...o)};
+$('wkw1').onclick=()=>setWk('w');$('wkw2').onclick=()=>setWk('s');document.body.dataset.wk=wk;$('wkw1').setAttribute('aria-pressed',wk==='w');$('wkw2').setAttribute('aria-pressed',wk==='s');
 
 // ===== นิยาย =====
 // novels.json: s = เรื่อง (ย่อหน้า = รายการ [ประโยคอังกฤษ, คำแปล]), w = คำแปลของทุกคำในเรื่อง (ตัวเลข = ลำดับใน words.json, -1 = ชื่อเฉพาะ, [รูปเดิมหรือลำดับ, คำแปล], หรือคำแปลตรงๆ), i = สำนวนที่ไฮไลต์, p = วลีทั่วไป

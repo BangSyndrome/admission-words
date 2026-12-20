@@ -170,7 +170,7 @@ service cloud.firestore {
         (mine(to) && resource.data.r == '' && request.resource.data.r is string && request.resource.data.r.matches('^[a-z]{2,8}$')
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['r']))
         || (hit(request.resource.data, to, id) && request.time > resource.data.at
-          + duration.value(resource.data.k == 'bomb' && resource.data.r == 'hit' ? 600 : 60, 's')));
+          + duration.value(resource.data.k == 'bomb' && resource.data.r == 'hit' ? 300 : 60, 's')));
       allow delete: if mine(to) || (signedIn() && resource.data.f == request.auth.uid && resource.data.r == '');
     }
     function hit(d, to, id) {
