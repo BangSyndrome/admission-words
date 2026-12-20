@@ -87,8 +87,8 @@ service cloud.firestore {
         allow read: if mine(uid) || pal(uid);
         allow create: if (mine(uid) && catOk(request.resource.data)) || swapIn(uid, id, request.resource.data);
         allow update: if mine(uid) && catOk(request.resource.data)
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n', 'cd', 'pu', 'pf', 'of']);
-        allow delete: if mine(uid) || stolen(uid, id) || given(uid, id);
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n', 'cd', 'pu', 'pf', 'of', 'bx', 'ar']);
+        allow delete: if mine(uid) || ((stolen(uid, id) || given(uid, id)) && resource.data.get('bx', 0) == 0);
       }
       // ข้อเสนอจากเพื่อน {from}: c = แมวที่จะให้ w = แมวที่ขอแลก (ว่าง = ให้ฟรี)
       match /in/{from} {
@@ -100,7 +100,10 @@ service cloud.firestore {
           && request.resource.data.g is map && request.resource.data.g.size() <= 6
           && request.resource.data.wg is map && request.resource.data.wg.size() <= 6
           && request.resource.data.at == request.time
-          && exists(/databases/$(database)/documents/gardens/$(from)/cats/$(request.resource.data.c));
+          && exists(/databases/$(database)/documents/gardens/$(from)/cats/$(request.resource.data.c))
+          && get(/databases/$(database)/documents/gardens/$(from)/cats/$(request.resource.data.c)).data.get('bx', 0) == 0
+          && (request.resource.data.w == '' || !exists(/databases/$(database)/documents/gardens/$(uid)/cats/$(request.resource.data.w))
+            || get(/databases/$(database)/documents/gardens/$(uid)/cats/$(request.resource.data.w)).data.get('bx', 0) == 0);
       }
     }
     function pal(uid) { return signedIn() && request.auth.uid != uid && exists(/databases/$(database)/documents/friends/$(pair(request.auth.uid, uid))); }
@@ -111,7 +114,7 @@ service cloud.firestore {
         && d.get('up', {}) is map && d.get('up', {}).size() <= 12;
     }
     function catOk(d) {
-      return d.keys().hasOnly(['b', 'c', 'y', 'x', 'n', 'bd', 'cd', 'pu', 'pf', 'of', 'ar']) && d.keys().hasAll(['b', 'c', 'y', 'x', 'n', 'bd', 'cd', 'pu', 'pf', 'of'])
+      return d.keys().hasOnly(['b', 'c', 'y', 'x', 'n', 'bd', 'cd', 'pu', 'pf', 'of', 'ar', 'bx']) && d.get('bx', 0) in [0, 1] && d.keys().hasAll(['b', 'c', 'y', 'x', 'n', 'bd', 'cd', 'pu', 'pf', 'of'])
         && d.b is string && d.b.matches('^[a-z]{3}$') && d.c is int && num(d.c, 20) && d.y is int && num(d.y, 20) && d.x in ['f', 'm']
         && d.n is string && d.n.size() <= 16 && d.bd is int && d.bd <= request.time.toMillis() + 600000
         && d.cd is int && d.cd <= request.time.toMillis() + 29400000 && d.pu is int && d.pu <= request.time.toMillis() + 7800000
